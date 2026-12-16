@@ -713,8 +713,10 @@ async function coletorBFS(){
  const fonte=ml?'ml':'lens',com=Object.values(itens).filter(x=>x.c&&x.c.length).length,dados={bfs3d:'mercado',v:2,fonte,em:new Date().toISOString(),total:lista.length,falhas,itens};
  say('pronto: '+com+' de '+lista.length+' peças com anúncios encontrados'+(falhas?' ('+falhas+' não carregaram)':'')+'. Envie para o painel e revise as fotos.');
  const abrir=btn('Abrir o painel e enviar','#2f6fc0'),copiar=btn('Copiar dados','#1f7a46');fechar();
- abrir.onclick=()=>{const ouvir=ev=>{if(ev.origin===ORIGEM&&ev.data&&ev.data.bfs3d==='pronto'&&ev.source){ev.source.postMessage(dados,ORIGEM);say('dados enviados. Continue no painel.');}};
-  window.addEventListener('message',ouvir);const w=window.open(PAINEL+'#mercado','bfs3d-painel');if(!w)say('o navegador bloqueou a nova aba. Libere pop-ups para este site ou use Copiar dados.');};
+ let enviado=false;
+ abrir.onclick=()=>{const ouvir=ev=>{if(ev.origin!==ORIGEM||!ev.data)return;if(ev.data.bfs3d==='pronto'&&ev.source)ev.source.postMessage(dados,ORIGEM);if(ev.data.bfs3d==='recebido'&&!enviado){enviado=true;say('dados recebidos pelo painel. Continue lá.');}};
+  window.addEventListener('message',ouvir);const w=window.open(PAINEL+'#mercado','bfs3d-painel');if(!w){say('o navegador bloqueou a nova aba. Libere pop-ups para este site ou use Copiar dados.');return;}
+  say('enviando para o painel… (se ele pedir a senha, entre)');let n=0;const t=setInterval(()=>{if(enviado||++n>180){clearInterval(t);if(!enviado)say('não consegui confirmar o envio. Use Copiar dados e cole no painel.');return;}try{w.postMessage(dados,ORIGEM);}catch(_){}},1000);};
  copiar.onclick=async()=>{const json=JSON.stringify(dados);try{await navigator.clipboard.writeText(json);say('dados copiados. No painel, em Preços de mercado > Se algo não funcionar, cole na caixa e clique em Ler dados.');}
   catch(_){const t=doc.createElement('textarea');t.value=json;t.style.cssText='display:block;width:80vw;height:120px;margin-top:10px;color:#000;background:#fff';box.appendChild(t);t.select();say('copie o texto abaixo (Ctrl+C).');}};
 }
@@ -753,7 +755,11 @@ function aplicarMk(o){
  res.innerHTML=`<p><b>${FONTE[f]}:</b> ${com} peça${com==1?'':'s'} com anúncios${sem?`, ${sem} sem nada encontrado`:''}${o.falhas?`, ${o.falhas} não carregaram (rode de novo depois)`:''}. ${P?`Agora revise as fotos: <b>${P}</b> peça${P==1?'':'s'} com anúncios novos.`:''}</p>`;
 }
 $('mk_ler').addEventListener('click',()=>{try{aplicarMk(JSON.parse($('mk_t').value));$('mk_t').value='';}catch(_){aplicarMk(null);}});
-window.addEventListener('message',ev=>{if(!(MLRE.test(ev.origin)||ev.origin==='https://serpapi.com')||!ev.data||ev.data.bfs3d!=='mercado')return;PENDMK=ev.data;if(!$('app').hidden){abrirMk();aplicarMk(PENDMK);}});
+const RECEB=new Set();
+window.addEventListener('message',ev=>{if(!(MLRE.test(ev.origin)||ev.origin==='https://serpapi.com')||!ev.data||ev.data.bfs3d!=='mercado')return;
+ try{ev.source&&ev.source.postMessage({bfs3d:'recebido'},ev.origin);}catch(_){}
+ const id=ev.data.fonte+'|'+ev.data.em;if(RECEB.has(id))return;RECEB.add(id);
+ PENDMK=ev.data;if(!$('app').hidden){abrirMk();aplicarMk(PENDMK);}});
 
 /* ===== revisão por fotos ===== */
 const revm=$('revm');let RV=null,RVL=[];
