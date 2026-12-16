@@ -391,9 +391,9 @@ const motivoTxt=r=>r.startsWith('marca:')?'tem nome de personagem ou marca conhe
 const motivoCurto=r=>r.startsWith('marca:')?'personagem ou marca':NOMEIDI[r.slice(7)]||'outro idioma';
 const cand=x=>shopVis(x)&&!S.ok[x.id]&&!!motivoAuto(x);
 const traduzir=x=>'https://translate.google.com/?sl=auto&tl=pt&op=translate&text='+encodeURIComponent((x.t||'')+'\n\n'+(x.x||''));
-const shopItem=x=>({id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:x.g,x:x.x||'',w:x.w,cl:x.cl,h:x.h,pr:Math.round(sell(x)*100)/100,u:x.u||'',i:x.i||''});
+const shopItem=x=>({id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:x.g,x:x.x||'',w:x.w,cl:x.cl,h:x.h,d:x.d||0,pr:Math.round(sell(x)*100)/100,u:x.u||'',i:x.i||''});
 const consultaItem=x=>({id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:x.g,u:x.u||'',i:x.i||''});
-const shopData=()=>{const A=V();return{itens:A.filter(shopVis).map(shopItem),consulta:A.filter(x=>!shopVis(x)).map(consultaItem)};};
+const shopData=()=>{const A=V();return{itens:A.filter(shopVis).map(shopItem).sort((a,b)=>b.d-a.d),consulta:A.filter(x=>!shopVis(x)).map(consultaItem)};};
 const shopSig=d=>JSON.stringify([d.itens,d.consulta]);
 const SITE=location.origin+location.pathname.replace(/admin\/(index\.html)?$/,'');
 const linkDe=x=>SITE+'?p='+encodeURIComponent(x.id);

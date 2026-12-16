@@ -265,7 +265,8 @@ $('df').addEventListener('submit',ev=>{ev.preventDefault();
 });
 
 function setItems(list,cons){
- IT=list;CS=Array.isArray(cons)?cons.filter(x=>x&&x.id):[];
+ /* ordem padrão da vitrine: mais baixados primeiro (d = downloads no site de origem) */
+ IT=[...list].sort((a,b)=>(b.d||0)-(a.d||0));CS=Array.isArray(cons)?cons.filter(x=>x&&x.id):[];
  byId=Object.assign(Object.create(null),Object.fromEntries(IT.map(x=>[x.id,x])));
  byAll=new Map([...CS,...IT].map(x=>[x.id,x]));
  for(const k of Object.keys(C))if(!byId[k])delete C[k];save();
