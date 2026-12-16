@@ -306,25 +306,26 @@ async function ghSha(path){const r=await fetch(GH+path+'?ref='+BR+'&t='+Date.now
 async function ghPut(path,b64,msg){
  for(let n=0;n<3;n++){const sha=await ghSha(path);const body={message:msg,content:b64,branch:BR};if(sha)body.sha=sha;
   const r=await fetch(GH+path,{method:'PUT',headers:{...hd(),'Content-Type':'application/json'},body:JSON.stringify(body)});
-  if(r.ok)return;if(r.status!=409&&r.status!=422)throw await ghErr(r);}
+  if(r.ok){try{return(await r.json()).content.sha;}catch(_){return null;}}if(r.status!=409&&r.status!=422)throw await ghErr(r);}
  throw new Error('Conflito ao salvar. Tente de novo em instantes.');}
 const utf8b64=s=>b64e(te.encode(s));
 
 /* ===== salvar ===== */
 const stateObj=()=>({v:2,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,man:M.map(({idata,...r})=>r),imp:IMP,P});
 async function doSave(){
+ if(ENCSHA){const cur=await ghSha('admin/estado.enc.json');if(cur!==ENCSHA){const e=new Error('OUTRA_JANELA');e.conflito=true;throw e;}}
  for(const m of M){if(m.idata){await ghPut('img/'+m.id+'.jpg',m.idata.split(',')[1],'Imagem: '+m.t);m.i='img/'+m.id+'.jpg?v='+Date.now();delete m.idata;}}
  const itens=V().filter(shopVis).map(shopItem);
  await ghPut('loja-itens.json',utf8b64(JSON.stringify({gerado:new Date().toISOString(),itens})),'Atualiza a vitrine ('+itens.length+' peças)');
- await ghPut('admin/estado.enc.json',utf8b64(JSON.stringify(await seal(stateObj()))),'Atualiza escolhas do painel');
+ ENCSHA=await ghPut('admin/estado.enc.json',utf8b64(JSON.stringify(await seal(stateObj()))),'Atualiza escolhas do painel');
 }
-let dirty=false,busy=false,tmr;
+let dirty=false,busy=false,tmr,ENCSHA=null,LOCK=false;
 const stat=(m,kind)=>{const s=$('sync');s.textContent=m;s.dataset.k=kind||'';s.hidden=!m;};
-const touch=()=>{dirty=true;stat('Alterações ainda não salvas…','w');clearTimeout(tmr);tmr=setTimeout(flush,1500);};
+const touch=()=>{if(LOCK)return;dirty=true;stat('Alterações ainda não salvas…','w');clearTimeout(tmr);tmr=setTimeout(flush,1500);};
 async function flush(){
  if(busy||!dirty)return;busy=true;dirty=false;stat('Salvando…','w');let bad=false;
  try{await doSave();stat('Salvo no GitHub. A vitrine atualiza em cerca de 1 minuto.','ok');}
- catch(err){dirty=true;bad=true;stat('Não salvou: '+err.message,'err');}
+ catch(err){if(err.conflito){LOCK=true;dirty=false;clearTimeout(tmr);stat('Outra janela do painel salvou mudanças mais novas. Nada foi sobrescrito, mas o que você fez aqui não foi salvo. Recarregue a página (Ctrl+F5) e refaça.','err');}else{dirty=true;bad=true;stat('Não salvou: '+err.message,'err');}}
  finally{busy=false;if(dirty){clearTimeout(tmr);tmr=setTimeout(flush,bad?10000:800);}}
 }
 window.addEventListener('beforeunload',ev=>{if(dirty||busy){ev.preventDefault();ev.returnValue='';}});
@@ -537,7 +538,7 @@ async function boot(){
 }
 $('gform').addEventListener('submit',async ev=>{ev.preventDefault();gerr.textContent='';gok.disabled=true;const rot=gok.textContent;gok.textContent='Aguarde…';
  try{
-  if(MODE=='login'){applyState(await unseal(ENC,$('gpw').value));abrir();}
+  if(MODE=='login'){applyState(await unseal(ENC,$('gpw').value));try{ENCSHA=await ghSha('admin/estado.enc.json');}catch(_){ENCSHA=null;}abrir();}
   else{
    const pw=$('gpw').value,pw2=$('gpw2').value,tk=$('gtk').value.trim();
    if(pw.length<12)throw new Error('A senha precisa ter pelo menos 12 caracteres.');
