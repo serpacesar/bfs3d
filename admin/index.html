@@ -552,7 +552,7 @@ function precoBox(x){
  const rb=nc?`<button type="button" data-act="rev" data-id="${e(x.id)}">Revisar anúncios${st.pend?` (${st.pend} nov${st.pend==1?'o':'os'})`:''}</button> · `:'';
  if(st.n){mkt=`<b>${brl(st.m)}</b>`;
   const dif=Math.round((pf/st.m-1)*100);
-  mkn=`<div class="pzn">${st.rev?`<b class="pzok">Revisado</b>: ${[st.ni?`${st.ni} igua${st.ni==1?'l':'is'}`:'',st.np?`${st.np} parecida${st.np==1?'':'s'} (peso menor)`:''].filter(Boolean).join(' + ')}`:`<b class="pzau">Automático</b> (não revisado): ${st.n} anúncio${st.n==1?'':'s'}`}${st.n>1?` · de ${brl(st.min)} a ${brl(st.max)}`:''}${S.mkd?` · ${e(dataBR(S.mkd))}`:''}<br>Sua sugestão está ${dif==0?'igual à média':`${pct(dif)} ${dif>0?'acima':'abaixo'} da média`}.<br>${rb}${qb}</div>`;}
+  mkn=`<div class="pzn">${st.rev?`<b class="pzok">Revisado</b>: ${[st.ni?`${st.ni} igua${st.ni==1?'l':'is'}`:'',st.np?`${st.np} parecida${st.np==1?'':'s'} (peso menor)`:''].filter(Boolean).join(' + ')}`:`<b class="pzau">Automático</b> (não revisado): ${st.n} anúncio${st.n==1?'':'s'}`}${S.mkd?` · ${e(dataBR(S.mkd))}`:''}<br>Sua sugestão está ${dif==0?'igual à média':`${pct(dif)} ${dif>0?'acima':'abaixo'} da média`}.<br>${rb}${qb}</div>`;}
  else if(S.mk[x.id]){mkt='<i>sem anúncios iguais</i>';mkn=`<div class="pzn">${nc?'Nenhum anúncio confirmado como a mesma peça.':'Nenhum anúncio encontrado.'}<br>${rb}${qb}</div>`;}
  else if(S.mq[x.id])mkn=`<div class="pzn">Termo de busca: "${e(S.mq[x.id])}" · ${qb}</div>`;
  return `<div class="pz">
@@ -560,7 +560,7 @@ function precoBox(x){
 <div class="pzl"><span>Preço calculado</span><b>${brl(pc)}</b></div>
 <label class="pzl pzv${ed?' ed':''}"><span>Sugestão de venda</span><span class="pin">R$<input type="number" inputmode="decimal" min="0" step="0.01" data-pv="${e(x.id)}" value="${pf.toFixed(2)}" aria-label="Sugestão de venda de ${e(x.t)}"></span></label>
 <div class="pzn">${nota}</div>
-<div class="pzl pzm"><span>Preço médio no mercado</span>${mkt}</div>${mkn}</div>`;
+<div class="pzl pzm"><span>Preço médio no mercado</span>${mkt}</div>${st.n?`<div class="pzl"><span>Menor preço no mercado</span><b>${brl(st.min)}</b></div><div class="pzl"><span>Maior preço no mercado</span><b>${brl(st.max)}</b></div>`:''}${mkn}</div>`;
 }
 function card(x){
  const off=isHid(x)&&!isEx(x),man=x.src=='man';
@@ -779,7 +779,7 @@ function drawRev(){
  RVL=[...C,...velhos].sort((a,b)=>ord(a)-ord(b));
  const im=imgSrc(x),lens=imgLens(x);
  $('rv_h').innerHTML=`${im?`<img src="${e(im)}" alt="" referrerpolicy="no-referrer">`:''}<div><h2>${e(x.t)}</h2>
-<p>Sua sugestão de venda: <b>${brl(pf)}</b> · Média do mercado: <b>${st.n?brl(st.m):'—'}</b> ${st.n?`(${st.rev?[st.ni?`iguais ${brl(st.mi)}`:'',st.np?`parecidas ${brl(st.mp)}`:''].filter(Boolean).join(' · '):'automática, ainda não revisada'})`:''}</p>
+<p>Sua sugestão de venda: <b>${brl(pf)}</b> · Média do mercado: <b>${st.n?brl(st.m):'—'}</b>${st.n?` · menor <b>${brl(st.min)}</b> · maior <b>${brl(st.max)}</b>`:''} ${st.n?`(${st.rev?[st.ni?`iguais ${brl(st.mi)}`:'',st.np?`parecidas ${brl(st.mp)}`:''].filter(Boolean).join(' · '):'automática, ainda não revisada'})`:''}</p>
 <p><b>Igual</b>: a mesma peça. <b>Parecida</b>: outra peça com propósito ou visual bem próximo (entra na média com metade do peso). <b>Diferente</b>: fica de fora. Com pelo menos um marcado como Igual ou Parecida, a média usa só os marcados.</p>
 <p>${m.u?`<a href="${e(m.u)}" target="_blank" rel="noopener">Ver a busca no Mercado Livre</a> · `:''}${lens?`<a href="${e('https://lens.google.com/uploadbyurl?url='+encodeURIComponent(lens))}" target="_blank" rel="noopener">Ver no Google Lens</a> · `:''}Termo de busca: "${e(termo(x))}"</p></div>`;
  $('rv_g').innerHTML=RVL.length?RVL.map((c,i)=>{const ok=!!R[c.k],pa=!!A[c.k],no=!!X[c.k],l=candLink(c),img=candImg(c);
