@@ -27,6 +27,7 @@ header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5p
 .cartb svg{width:22px;height:22px}
 .cartb .n{min-width:24px;height:24px;border-radius:99px;background:var(--acc);color:#fff;font-size:13px;display:grid;place-items:center;padding:0 6px}
 .cartb .n[data-z="1"]{background:rgba(255,255,255,.25)}
+body.ad:not(.vd) .cartb{display:none}
 .hero{position:relative;padding:34px 0 0;max-width:640px}
 .hero h1{font-size:clamp(30px,5.4vw,52px);line-height:1.04;margin:0 0 12px;font-weight:800;letter-spacing:-.015em}
 .hero p{margin:0;font-size:18px;opacity:.88;max-width:52ch}
@@ -68,6 +69,11 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-align:c
 .how p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--mut);font-size:15px}
 .how b{color:var(--ink)}
 footer{padding-block:26px 44px;color:var(--mut);font-size:13px}
+footer p{margin:0 0 6px}
+footer .crl{margin-top:8px}
+footer .crl summary{cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+footer .crl ul{margin:6px 0 0;padding-left:18px;line-height:1.5;columns:2 260px;column-gap:28px}
+footer .crl li{break-inside:avoid;margin-bottom:3px}
 
 /* anúncio: a página de cada peça (link direto) */
 body.ad .hero{display:none}
@@ -129,7 +135,7 @@ body.ad header.top{padding-block:16px 22px}
 </main>
 <main class="w anu" id="anu" hidden></main>
 <div class="how" id="how"><p><b>Tudo é feito sob encomenda.</b> Não temos estoque: cada peça é impressa depois do seu pedido. O valor do carrinho é uma estimativa e o valor final é confirmado pelo WhatsApp.</p></div>
-<footer class="w">Os modelos 3D são criações de terceiros, usados conforme a licença de cada um.</footer>
+<footer class="w"><p>Os modelos 3D são criações de terceiros, usados conforme a licença de cada um.</p><p id="cr" hidden></p><details class="crl" id="crl" hidden><summary>Créditos dos modelos</summary><ul id="crul"></ul></details></footer>
 
 <div class="ov" id="ov" hidden></div>
 <aside class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="dt" hidden>
@@ -182,6 +188,15 @@ const big=u=>String(u||'').replace('w_480','w_960');
 const abs=x=>location.origin+location.pathname+href(x);
 const wa=t=>`https://wa.me/${DATA.whatsapp}?text=${encodeURIComponent(t)}`;
 const voltar='<a class="vlt" href="./" data-home>← Ver todas as peças</a>';
+/* créditos no rodapé (nome do criador e licença, sem link): no anúncio, só o da peça aberta; na vitrine, a lista das peças à venda */
+const LIC_TXT={'BY':'CC BY','BY-SA':'CC BY-SA','BY-ND':'CC BY-ND','CC0':'CC0'};
+function creditos(x,anu){
+ const um=$('cr'),lst=$('crl');um.hidden=true;lst.hidden=true;
+ if(anu){if(x&&x.c){um.textContent='Modelo de '+x.c+(LIC_TXT[x.lic]?' · '+LIC_TXT[x.lic]:'');um.hidden=false;}return;}
+ const L=IT.filter(y=>y.c).sort((a,b)=>a.t.localeCompare(b.t,'pt'));
+ if(!L.length)return;
+ $('crul').innerHTML=L.map(y=>`<li>${e(y.t)}: ${e(y.c)}${LIC_TXT[y.lic]?' ('+LIC_TXT[y.lic]+')':''}</li>`).join('');lst.hidden=false;
+}
 function anuncio(x){
  const venda=!!byId[x.id];
  const img=x.i?`<img src="${e(big(x.i))}" data-fb="${e(x.i)}" alt="${e(x.t)}" referrerpolicy="no-referrer">`:'';
@@ -194,8 +209,10 @@ const pid=()=>{try{return new URLSearchParams(location.search).get('p')||''}catc
 function route(foco){
  const id=pid(),on=!!id;
  document.body.classList.toggle('ad',on);$('vit').hidden=on;$('anu').hidden=!on;
- if(!on){document.title=TIT;$('how').hidden=false;return;}
+ if(!on){document.title=TIT;$('how').hidden=false;creditos();return;}
  const x=byAll.get(id);
+ creditos(x,true);
+ document.body.classList.toggle('vd',!!x&&!!byId[x.id]);   /* só o anúncio de peça à venda mantém o carrinho no topo */
  if(x){$('anu').innerHTML=anuncio(x);document.title=x.t+' – BFS 3D';$('how').hidden=!byId[x.id];}
  else{document.title=TIT;$('how').hidden=true;$('anu').innerHTML=`${voltar}<div class="empty">${!LOADED?'Carregando…':FALHOU?'Não consegui carregar este anúncio agora. Confira a internet e tente de novo.':'Este modelo não está mais no catálogo. Veja as outras peças.'}</div>`;}
  if(foco){window.scrollTo(0,0);const h=$('ah');if(h)h.focus({preventScroll:true});}
