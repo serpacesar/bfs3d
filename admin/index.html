@@ -103,7 +103,7 @@ main{padding:20px}
 .fa .pri{background:var(--g);border-color:var(--g);color:#fff}
 .ferr{color:#c0392b;font-size:14px;margin:10px 0 0;min-height:1em}
 @media(max-width:560px){.frm .fg{grid-template-columns:1fr}}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d232a;color:#fff;padding:10px 12px 10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:20;font-size:15px;max-width:calc(100% - 24px)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d232a;color:#fff;padding:10px 12px 10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:40;font-size:15px;max-width:calc(100% - 24px)}
 .toast[hidden]{display:none}
 .toast button{font:inherit;font-weight:700;color:#7fb0ef;background:transparent;border:0;cursor:pointer;min-height:40px;padding:0 8px}
 .esc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
@@ -189,6 +189,23 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 .rva button[data-rv=pa][aria-pressed=true]{background:#d08a1a;color:#fff;border-color:#d08a1a}
 .rva button[data-rv=no][aria-pressed=true]{background:#a33;color:#fff;border-color:#a33}
 .rve{padding:30px;text-align:center;color:var(--mut);grid-column:1/-1}
+#par_abrir[hidden]{display:none}
+.rvw{margin:0;padding:8px 14px;font-size:13px;line-height:1.5;color:var(--mut);border-top:1px solid var(--line)}
+.rvw b{color:var(--ink)}
+.rvw button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:2px 10px;cursor:pointer;margin-left:4px}
+.pgp{margin:14px 0 4px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.pgp.done{opacity:.72}
+.pgp .rvg{max-height:none;overflow:visible}
+.pgp .rvt.no{opacity:.62}
+.pgp .rvt.no img{filter:grayscale(.6)}
+.pgh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 10px}
+.pgh h3{font-size:18px;margin:0}
+.pgh .cn2{flex:1 1 140px;margin:0}
+.pga{display:flex;gap:8px;flex-wrap:wrap}
+.pga button{font:inherit;font-size:13.5px;font-weight:700;min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.pga button:disabled{opacity:.45;cursor:default}
+.rva button[data-pt=keep][aria-pressed=true]{background:#1f9d55;color:#fff;border-color:#1f9d55}
+.rva button[data-pt=hide][aria-pressed=true]{background:#a33;color:#fff;border-color:#a33}
 .mks{margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
 .mks h3{font-size:16px;margin:0 0 4px}
 .mks .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
@@ -248,6 +265,7 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <nav class="tabs"><div class="w chips" id="ch" role="tablist" aria-label="Categorias"></div></nav>
 <div class="bar"><div class="w">
 <div class="sug" id="sug" role="status" hidden><span id="sug_t"></span><button type="button" id="sug_ver">Ver quais</button><button type="button" id="sug_o" class="pri">Ocultar</button></div>
+<div class="sug" id="nrv" role="status" hidden><span id="nrv_t"></span><button type="button" id="nrv_ver">Ver quais</button></div>
 <div class="qf" role="group" aria-label="Filtros rápidos"><button type="button" id="q_oc" aria-pressed="false">Ocultos <b id="n_oc">0</b></button><button type="button" id="q_li" aria-pressed="false">Com licença para vender <b id="n_li">0</b></button></div>
 <div class="row"><input id="q" type="search" name="busca_catalogo" autocomplete="off" placeholder="Buscar por nome, criador ou descrição…" aria-label="Buscar">
 <select id="so" aria-label="Ordenar"><option value="0">Ordem das curtidas</option><option value="l">Mais curtidos</option><option value="d">Mais baixados</option><option value="p">Mais impressos</option><option value="t">Nome (A–Z)</option><option value="v">Menor preço de venda</option><option value="V">Maior preço de venda</option><option value="h">Mais rápidos de imprimir</option><option value="H">Mais demorados</option></select>
@@ -258,7 +276,8 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <button type="button" id="add" class="addb">+ Inserir item manual</button>
 <button type="button" id="imp_abrir" class="addb" style="background:var(--g)">Importar curtidas</button>
 <button type="button" id="mk_abrir" class="addb" style="background:#1f7a46">Preços de mercado</button>
-<select id="vf" aria-label="Visibilidade no site"><option value="">No site e fora do site</option><option value="v">Só no site</option><option value="h">Só ocultos</option><option value="o">Só fora do site (só por link)</option><option value="c">Sugeridos para ocultar</option></select></div>
+<button type="button" id="par_abrir" class="addb" style="background:#6a4c93" hidden>Parecidos</button>
+<select id="vf" aria-label="Visibilidade no site"><option value="">No site e fora do site</option><option value="v">Só no site</option><option value="h">Só ocultos</option><option value="o">Só fora do site (só por link)</option><option value="c">Sugeridos para ocultar</option><option value="n">Sem nome revisado</option></select></div>
 </div></div>
 <section class="w cfg"><details id="cfgd"><summary>Parâmetros de preço <span id="cfgs"></span></summary>
 <div class="cg" id="cg"></div><p class="cn2">Fórmula da sua calculadora: filamento + seu tempo (valor da hora × horas de impressão) + energia + desgaste + acabamento + pintura + embalagem = custo; preço calculado = custo × (1 + margem). Em cada peça, o campo <b>Sugestão de venda</b> começa com o preço calculado; se você otimizar a impressão e quiser cobrar outro valor, digite ali (vale ao sair do campo ou apertar Enter). É esse valor que vai para o site. <b>Preço médio no mercado</b> vem da pesquisa no Mercado Livre (botão <b>Preços de mercado</b>). Ao mudar um valor, todos os preços calculados se atualizam (as sugestões que você ajustou à mão ficam como estão) e ficam salvos no painel (criptografados).</p>
@@ -266,6 +285,7 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <details id="escd" style="margin-top:10px"><summary>Vitrine, cópia de segurança e segurança <span id="escs"></span></summary>
 <p class="cn2">Tudo o que você faz aqui é gravado sozinho no repositório e a vitrine atualiza em cerca de 1 minuto. <b>Ocultar</b> tira a peça do site, mas ela continua aqui. <b>Excluir</b> tira a peça do catálogo; ela só volta pelo botão Restaurar na aba Excluídos. Peças sem licença de venda só entram no site depois que você marcar <b>Tenho licença comercial</b>.</p>
 <p class="cn2"><b>Sugestões:</b> o painel avisa quando um modelo da vitrine parece estar em outro idioma ou tem nome de personagem ou marca (a vitrine é em português). Nas importações novas esses modelos já entram ocultos. <b>Link de cada modelo:</b> todo modelo do catálogo tem um anúncio próprio. O botão <b>Copiar link</b> do cartão copia o endereço para você mandar a quem pediu. Os modelos que não estão na vitrine (sem licença de venda ou ocultos) abrem com <b>Consulte disponibilidade</b>, sem preço e sem cesta de encomendas. Os excluídos não têm anúncio.</p>
+<p class="cn2"><b>Nomes e peças parecidas:</b> o nome e a descrição em português de cada peça importada vêm de uma revisão feita com o Claude, olhando a foto. O título original fica guardado no cartão, com o botão <b>Voltar ao original</b>, e a busca de preços no Mercado Livre usa o nome revisado (vale na próxima busca). O botão <b>Parecidos</b> mostra as peças semelhantes lado a lado para você escolher quais ficam no site. Peças novas aparecem no aviso <b>sem nome revisado</b> até serem revisadas.</p>
 <div class="esc"><button type="button" id="bak">Baixar cópia de segurança</button><label class="fb">Importar escolhas<input type="file" id="imp" accept=".json,application/json"></label><button type="button" id="sec">Trocar senha ou token</button><span id="escm"></span></div></details></section>
 <main class="w" role="tabpanel"><h2 class="ct" id="ctt"></h2><p class="cnt" id="cn"></p><div class="grid" id="gr"></div></main>
 <div class="mdl" id="mdl" hidden><form class="frm" id="frm" novalidate>
@@ -317,6 +337,10 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <div class="fa"><button type="button" id="mk_can">Fechar</button></div></div></div>
 <div class="mdl" id="revm" hidden><div class="frm rev"><div class="rvh" id="rv_h"></div><div class="rvg" id="rv_g"></div>
 <div class="fa"><button type="button" id="rv_can">Fechar</button><button type="button" class="pri" id="rv_next">Próxima peça →</button></div></div></div>
+<div class="mdl" id="parm" hidden><div class="frm rev"><h2>Peças parecidas</h2>
+<p class="cn2" style="margin:2px 0 6px">Cada grupo reúne peças que se parecem. Em cada peça, escolha <b>Manter</b> (fica no site) ou <b>Ocultar</b> (sai do site, mas continua no catálogo e abre com "Consulte disponibilidade"). A etiqueta <b>sugestão: manter</b> marca as que o Claude manteria: as mais baixadas e com foto melhor. <b>Seguir a sugestão</b> oculta de uma vez as que não têm a etiqueta; <b>Deixar como está</b> encerra o grupo sem mudar nada. Cada escolha vale na hora e dá para desfazer.</p>
+<div id="par_l"></div>
+<div class="fa"><button type="button" id="par_can">Fechar</button></div></div></div>
 <div class="toast" id="toast" hidden role="status"><span id="tmsg"></span><button type="button" id="undo">Desfazer</button></div>
 <div class="mdl" id="secm" hidden><form class="frm" id="secf" novalidate><h2>Segurança</h2><p class="cn2" style="margin:0">Deixe em branco o que não quiser trocar.</p>
 <div class="fg"><label class="full">Nova senha (mínimo de 12 caracteres)<input type="password" id="s_pw" autocomplete="new-password"></label><label class="full">Repita a nova senha<input type="password" id="s_pw2" autocomplete="new-password"></label><label class="full">Novo token do GitHub<input type="password" id="s_tk" autocomplete="off"></label></div>
@@ -424,6 +448,7 @@ const LICOK=new Set(['BY','BY-SA','BY-ND','CC0','Própria','Comercial adquirida'
 let S={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},sk:''};
 let M=[];
 let IMP=[];
+let NOMES=null;
 const baseOk=x=>LICOK.has(x.lc);
 const licOk=x=>baseOk(x)||!!S.lib[x.id];
 const licTxt=x=>{
@@ -447,15 +472,19 @@ const V=()=>ALL().filter(x=>!isEx(x));
 const shopVis=x=>!isEx(x)&&!isHid(x)&&licOk(x);
 /* sugestões: personagem de marca conhecida ou texto que não está em português (a vitrine é em português) */
 const AUTOC=new Map();
-const motivoAuto=x=>{if(!x||x.src=='man')return '';const k=x.id+'|'+x.t+'|'+x.x+'|'+(x.s||'');let r=AUTOC.get(k);
+const motivoAuto0=x=>{if(!x||x.src=='man')return '';const k=x.id+'|'+x.t+'|'+x.x+'|'+(x.s||'');let r=AUTOC.get(k);
  if(r===undefined){const m=IDIOMA.marcaDe((x.t||'')+' . '+(x.x||'')+' . '+(x.s||''));
   if(m)r='marca:'+m;else{const l=IDIOMA.idiomaDe((x.t||'')+' . '+(x.x||''));r=l&&l!='pt'?'idioma:'+l:'';}
   AUTOC.set(k,r);}
  return r;};
+const motivoAuto=x=>{const r=motivoAuto0(x);if(!r||r.startsWith('idioma:')){const nr=x&&NOMES&&NOMES.itens&&NOMES.itens[x.id];if(nr&&typeof nr.m=='string'&&nr.m.trim())return 'marca:'+nr.m.trim().slice(0,60);}return r;};
 const NOMEIDI={en:'inglês',es:'espanhol',fr:'francês',de:'alemão',it:'italiano',outro:'outro idioma'};
 const motivoTxt=r=>r.startsWith('marca:')?'tem nome de personagem ou marca conhecida ('+r.slice(6)+')':'parece estar em '+(NOMEIDI[r.slice(7)]||'outro idioma');
 const motivoCurto=r=>r.startsWith('marca:')?'personagem ou marca':NOMEIDI[r.slice(7)]||'outro idioma';
 const cand=x=>shopVis(x)&&!S.ok[x.id]&&!!motivoAuto(x);
+const nomeDe=x=>NOMES&&NOMES.itens&&NOMES.itens[x.id]||null;
+/* peça importada, com licença de venda, que ainda não passou pela revisão de nome e descrição */
+const semNome=x=>!!NOMES&&!!x.imp&&!isEx(x)&&licOk(x)&&x.nv==null&&!nomeDe(x);
 const traduzir=x=>'https://translate.google.com/?sl=auto&tl=pt&op=translate&text='+encodeURIComponent((x.t||'')+'\n\n'+(x.x||''));
 const shopItem=x=>({id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:x.g,x:x.x||'',w:x.w,cl:x.cl,h:x.h,d:x.d||0,pr:price(x),u:x.u||'',i:x.i||''});
 const consultaItem=x=>({id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:x.g,u:x.u||'',i:x.i||''});
@@ -578,21 +607,27 @@ function card(x){
  const pz=isEx(x)?'':precoBox(x);
  const lib=(!man&&!baseOk(x))?`<button type="button" class="lk ${S.lib[x.id]?'on':''}" data-act="lib" data-id="${e(x.id)}">${S.lib[x.id]?'Licença comercial informada: desmarcar':'Tenho licença comercial deste modelo'}</button>`:'';
  const lnr=`<div class="lnr"><button type="button" class="cp" data-act="lnk" data-id="${e(x.id)}" title="Copia o endereço do anúncio deste modelo para você colar no WhatsApp">Copiar link</button><a href="${e(linkDe(x))}" target="_blank" rel="noopener" title="Abre o anúncio como a pessoa vai ver">Ver anúncio</a></div>`;
- const ar=S.auto[x.id],ac=!ar&&cand(x)?motivoAuto(x):'',am=ar||ac;
- const aut=am&&!isEx(x)?`<p class="aut"><b>${ar?'Ocultado automaticamente':'Sugestão: ocultar'}:</b> ${e(motivoTxt(am))}.${am.startsWith('idioma:')?` <a href="${e(traduzir(x))}" target="_blank" rel="noopener">Traduzir</a>`:''}</p>`:'';
+ const ar=S.auto[x.id],ac=!ar&&cand(x)?motivoAuto(x):'';let am=ar||ac,trd=false;
+ if(ar&&ar.startsWith('idioma:')&&x.nv){const cu=motivoAuto(x);if(cu)am=cu;else trd=true;}
+ const aut=am&&!isEx(x)?(trd?`<p class="aut"><b>Estava oculto por estar em outro idioma.</b> O nome e a descrição já foram traduzidos para o português; dá para mostrar no site.</p>`:`<p class="aut"><b>${ar?'Ocultado automaticamente':'Sugestão: ocultar'}:</b> ${e(motivoTxt(am))}.${am.startsWith('idioma:')?` <a href="${e(traduzir(x))}" target="_blank" rel="noopener">Traduzir</a>`:''}</p>`):'';
+ const nt=(nomeDe(x)||{}).nt,t0=x.t0&&x.t0!==x.t?x.t0:'';
+ const rvw=!isEx(x)&&(t0||nt)?`<p class="rvw">${t0?`<b>Título original:</b> ${e(t0)} <button type="button" data-act="nor" data-id="${e(x.id)}">Voltar ao original</button>`:''}${nt?`${t0?'<br>':''}<b>Revisão:</b> ${e(nt)}.`:''}</p>`:'';
  const keep=ac?`<button type="button" class="lk" data-act="ok" data-id="${e(x.id)}">Manter no site</button>`:'';
  const act=isEx(x)?`<button type="button" class="on" data-act="res" data-id="${e(x.id)}">Restaurar no catálogo</button>`:
   `${lnr}${keep}${lib}${man?`<button type="button" data-act="edt" data-id="${e(x.id)}">Editar</button>`:''}${x.imp?`<button type="button" data-act="txt" data-id="${e(x.id)}">Editar título e descrição</button>`:''}<button type="button" class="hd ${off?'on':''}" data-act="hid" data-id="${e(x.id)}" aria-pressed="${off}">${off?'Mostrar no site':'Ocultar do site'}</button><button type="button" class="del" data-act="del" data-id="${e(x.id)}">Excluir</button>`;
- return `<article class="card${off?' off':''}">${inner}${pz}${aut}<div class="act">${act}</div></article>`;
+ return `<article class="card${off?' off':''}">${inner}${pz}${aut}${rvw}<div class="act">${act}</div></article>`;
 }
 function draw(){
  const VV=V(),nc=VV.filter(cand).length;if(!nc&&vf.value=='c')vf.value='';
+ const nn=VV.filter(semNome).length;if(!nn&&vf.value=='n')vf.value='';
+ $('nrv').hidden=!nn;$('nrv_t').textContent=`${nn} peça${nn==1?'':'s'} com licença de venda ${nn==1?'ainda não passou':'ainda não passaram'} pela revisão de nome e descrição (as importações novas aparecem aqui). Para revisar, peça ao Claude: "revisar nomes das peças novas".`;
+ parUpdate();
  $('sug').hidden=!nc;$('sug_t').textContent=`${nc} modelo${nc==1?'':'s'} da vitrine ${nc==1?'parece':'parecem'} estar em outro idioma ou ${nc==1?'tem':'têm'} nome de personagem ou marca. A vitrine é em português.`;$('sug_o').textContent=`Ocultar ${nc==1?'este':'esses '+nc}`;
  const t=q.value.trim().toLowerCase();
- let r=(cat==EXT?ALL().filter(isEx):V().filter(x=>cat=='Todos'||x.g==cat)).filter(x=>!t||(x.t+' '+(x.c||'')+' '+x.x+' '+(x.s||'')).toLowerCase().includes(t));
+ let r=(cat==EXT?ALL().filter(isEx):V().filter(x=>cat=='Todos'||x.g==cat)).filter(x=>!t||(x.t+' '+(x.t0||'')+' '+(x.c||'')+' '+x.x+' '+(x.s||'')).toLowerCase().includes(t));
  if(tf.value){const[a,b]=tf.value.split('-').map(Number);r=r.filter(x=>x.h>a&&x.h<=b||(a==0&&x.h<=b));}
  if(af.value==='0')r=r.filter(x=>!x.a);
- if(vf.value&&cat!=EXT)r=r.filter(x=>vf.value=='v'?shopVis(x):vf.value=='h'?isHid(x):vf.value=='c'?cand(x):!shopVis(x));
+ if(vf.value&&cat!=EXT)r=r.filter(x=>vf.value=='v'?shopVis(x):vf.value=='h'?isHid(x):vf.value=='c'?cand(x):vf.value=='n'?semNome(x):!shopVis(x));
  if(lf.value)r=r.filter(x=>lf.value=='ok'?licOk(x):lf.value=='lib'?!!S.lib[x.id]:!licOk(x));
  qOc.setAttribute('aria-pressed',String(vf.value=='h'));qLi.setAttribute('aria-pressed',String(lf.value=='ok'));
  $('n_oc').textContent=VV.filter(isHid).length;$('n_li').textContent=VV.filter(licOk).length;
@@ -616,7 +651,7 @@ $('sug_o').addEventListener('click',()=>{
 });
 
 /* ===== preços de mercado: Mercado Livre (pelo nome) + Google Lens via SerpApi (pela foto), com revisão por fotos ===== */
-const termoAuto=x=>String(x.t||'').replace(/[()\[\]"“”«»]/g,' ').replace(/\s[–—-]\s/g,' ').replace(/\s+/g,' ').trim()+' 3d';
+const termoAuto=x=>{const r=nomeDe(x);if(r&&typeof r.q=='string'&&r.q.trim())return r.q.trim().slice(0,120);return String(x.t||'').replace(/[()\[\]"“”«»]/g,' ').replace(/\s[–—-]\s/g,' ').replace(/\s+/g,' ').trim()+' 3d';};
 const termo=x=>S.mq[x.id]||termoAuto(x);
 const imgLens=x=>{const u=String(x.i||'');if(/^https?:\/\//.test(u))return /bblmw\.com/.test(u)?u.replace(/\?.*$/,'')+'?x-oss-process=image/resize,w_800':u;if(u&&!u.startsWith('data:'))return SITE+u.replace(/\?.*$/,'');return '';};
 const listaMk=()=>V().filter(shopVis).map(x=>({id:x.id,q:termo(x),im:imgLens(x)}));
@@ -824,6 +859,9 @@ $('gr').addEventListener('click',ev=>{const b=ev.target.closest('button[data-act
   const mostrar=!!S.auto[id]&&!motivoAuto(x);refresh();
   if(mostrar&&confirm(`Agora o texto parece estar em português. Mostrar "${x.t}" no site?`)){delete S.hid[id];delete S.auto[id];S.ok[id]=1;refresh();say(`"${x.t}" voltou a aparecer no site.`);}
   else say('Texto atualizado.');}
+ else if(a=='nor'&&x.t0){const ant={t:x.t,x:x.x,g:x.g,t0:x.t0,x0:x.x0,g0:x.g0,ga:x.ga,na:x.na,da:x.da,nv:x.nv};
+  x.t=x.t0;x.x=x.x0||'';if(x.g0)x.g=x.g0;delete x.t0;delete x.x0;delete x.g0;delete x.ga;delete x.na;delete x.da;x.nv=0;
+  refresh();say(`"${x.t}": voltou ao título e à descrição originais.`,()=>{Object.assign(x,ant);refresh();});}
  else if(a=='lnk')copiarLink(x);
  else if(a=='edt')openForm(x);
  else if(a=='rev')abrirRev(id);
@@ -967,6 +1005,74 @@ const pronto=()=>{if(!window.opener)return;for(const o of [MWORIGIN,CCORIGIN,'ht
 pronto();window.addEventListener('hashchange',()=>{if(location.hash=='#importar'||location.hash=='#mercado')pronto();});
 document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&!impm.hidden)impm.hidden=true;});
 
+/* ===== nomes revisados e peças parecidas =====
+   nomes-bfs.json é um arquivo público que o Claude mantém (nome e descrição em português, termo de busca, grupos de peças parecidas).
+   O painel só lê esse arquivo. Nada é trocado em peça que você já editou à mão. */
+async function carregarNomes(){
+ try{
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),6000);
+  let r;try{r=await fetch('../nomes-bfs.json?t='+Date.now(),{cache:'no-store',signal:ctl.signal});}finally{clearTimeout(tm);}
+  if(!r.ok)return 0;const j=await r.json();
+  if(!j||typeof j!='object'||!j.itens||typeof j.itens!='object')return 0;
+  NOMES=j;return aplicarNomes();
+ }catch(_){return 0;}
+}
+function aplicarNomes(){
+ if(!NOMES||!NOMES.itens)return 0;const VN=Math.max(1,+NOMES.v||1);let n=0;
+ for(const x of IMP){
+  const r=NOMES.itens[x.id];if(!r||typeof r.n!='string'||!r.n.trim())continue;
+  const nova=x.nv==null&&x.t===r.o&&(x.x||'')===(r.xo||'');
+  const atual=x.nv>0&&x.nv<VN&&x.t===x.na&&(x.x||'')===(x.da||'');
+  if(!nova&&!atual)continue;
+  if(nova){x.t0=x.t;x.x0=x.x||'';}
+  x.t=r.n.trim().slice(0,160);
+  if(typeof r.d=='string'&&r.d.trim())x.x=r.d.trim().slice(0,300);
+  if(typeof r.cat=='string'&&r.cat&&x.g!==r.cat&&(nova||x.g===x.ga)){if(nova)x.g0=x.g;x.g=r.cat;x.ga=r.cat;}
+  x.na=x.t;x.da=x.x||'';x.nv=VN;n++;
+ }
+ return n;
+}
+const gruposPar=()=>{
+ if(!NOMES||!NOMES.grupos||typeof NOMES.grupos!='object')return[];const m={};
+ for(const x of ALL()){if(isEx(x)||!licOk(x))continue;const r=nomeDe(x),p=r&&r.p;if(!p||!NOMES.grupos[p])continue;(m[p]=m[p]||[]).push(x);}
+ return Object.entries(m).filter(([,L])=>L.length>=2).map(([k,L])=>{const g=NOMES.grupos[k];return{k,n:String(g.n||k),rec:new Set(Array.isArray(g.rec)?g.rec:[]),L:L.sort((a,b)=>(b.d||0)-(a.d||0))};});
+};
+const parPend=g=>!S.ok['g:'+g.k]&&g.L.filter(shopVis).length>=2;
+function parUpdate(){const b=$('par_abrir');if(!b)return;try{const G=gruposPar(),n=G.filter(parPend).length;b.hidden=!G.length;b.textContent='Parecidos'+(n?' ('+n+')':'');}catch(_){b.hidden=true;}}
+const parm=$('parm');
+function tilePar(x,g){
+ const off=isHid(x),nt=(nomeDe(x)||{}).nt,lic=(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,im=imgSrc(x);
+ return `<div class="rvt ${off?'no':'ok'}" data-id="${e(x.id)}">${im?`<img loading="lazy" src="${e(im)}" alt="${e(x.t)}" referrerpolicy="no-referrer">`:''}<div class="rvb"><span class="rvs">${off?'Oculto no site':'No site'}${g.rec.has(x.id)?' · sugestão: manter':''}</span><span class="rvn">${e(x.t)}</span><b>${brl(price(x))}</b><small>↓ ${k(x.d||0)} · ${e(lic)}</small>${nt?`<small>${e(nt)}</small>`:''}</div><div class="rva"><button type="button" data-pt="keep" aria-pressed="${!off}">Manter</button><button type="button" data-pt="hide" aria-pressed="${off}">Ocultar</button></div></div>`;
+}
+function drawPar(){
+ const G=gruposPar().sort((a,b)=>parPend(b)-parPend(a));
+ $('par_l').innerHTML=G.length?G.map(g=>{const vis=g.L.filter(shopVis).length,pend=parPend(g),dec=!!S.ok['g:'+g.k],extra=g.L.filter(x=>shopVis(x)&&!g.rec.has(x.id)).length;
+  return `<section class="pgp${pend?'':' done'}" data-k="${e(g.k)}"><div class="pgh"><h3>${e(g.n)}</h3><span class="cn2">${vis} de ${g.L.length} no site${dec?' · decidido':''}</span><div class="pga"><button type="button" data-pg="sug"${extra?'':' disabled'}>${extra?`Seguir a sugestão (ocultar ${extra})`:'Já está como sugerido'}</button><button type="button" data-pg="dec">${dec?'Reabrir':'Deixar como está'}</button></div></div><div class="rvg">${g.L.map(x=>tilePar(x,g)).join('')}</div></section>`;}).join(''):'<p class="rve">Nenhum grupo de peças parecidas no momento.</p>';
+}
+/* mesmo efeito do botão Ocultar/Mostrar do cartão; devolve a função que desfaz */
+function ocultarPar(ids,on){
+ const prev=ids.map(id=>[id,S.hid[id],S.auto[id],S.ok[id]]);
+ ids.forEach(id=>{if(on)S.hid[id]=1;else{if(S.hid[id]&&S.auto[id]){delete S.auto[id];S.ok[id]=1;}delete S.hid[id];}});
+ return()=>{prev.forEach(([id,h,a,o])=>{if(h)S.hid[id]=h;else delete S.hid[id];if(a)S.auto[id]=a;else delete S.auto[id];if(o)S.ok[id]=o;else delete S.ok[id];});refresh();drawPar();};
+}
+$('par_abrir').addEventListener('click',()=>{drawPar();parm.hidden=false;});
+$('par_can').addEventListener('click',()=>{parm.hidden=true;});
+parm.addEventListener('click',ev=>{if(ev.target===parm)parm.hidden=true;});
+document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&!parm.hidden)parm.hidden=true;});
+$('par_l').addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b||b.disabled)return;
+ const sec=b.closest('.pgp'),g=gruposPar().find(y=>y.k==(sec&&sec.dataset.k));if(!g)return;
+ if(b.dataset.pt){const t=b.closest('.rvt'),x=g.L.find(y=>y.id==(t&&t.dataset.id));if(!x)return;
+  const on=b.dataset.pt=='hide';if(on==isHid(x))return;
+  const und=ocultarPar([x.id],on);refresh();drawPar();say(on?`"${x.t}" foi ocultado do site.`:`"${x.t}" voltou a aparecer no site.`,und);}
+ else if(b.dataset.pg=='sug'){const L=g.L.filter(x=>shopVis(x)&&!g.rec.has(x.id));if(!L.length)return;
+  const old=S.ok['g:'+g.k],und=ocultarPar(L.map(x=>x.id),true);S.ok['g:'+g.k]=1;refresh();drawPar();
+  say(`${L.length} peça${L.length==1?'':'s'} de "${g.n}" ${L.length==1?'foi ocultada':'foram ocultadas'} do site.`,()=>{und();if(old)S.ok['g:'+g.k]=old;else delete S.ok['g:'+g.k];refresh();drawPar();});}
+ else if(b.dataset.pg=='dec'){const old=S.ok['g:'+g.k];if(old)delete S.ok['g:'+g.k];else S.ok['g:'+g.k]=1;refresh();drawPar();
+  say(old?`"${g.n}": grupo reaberto.`:`"${g.n}": decidido, fica como está.`,()=>{if(old)S.ok['g:'+g.k]=old;else delete S.ok['g:'+g.k];refresh();drawPar();});}
+});
+$('nrv_ver').addEventListener('click',()=>{vf.value='n';lf.value='';sf.value='';q.value='';af.value='';tf.value='';cat='Todos';drawChips();draw();$('gr').scrollIntoView({block:'start'});});
+
 /* ===== entrada (senha) ===== */
 const gin=$('gin'),gnew=$('gnew'),gerr=$('gerr'),gok=$('gok'),gmsg=$('gmsg');
 let ENC=null,MODE='';
@@ -989,7 +1095,8 @@ $('gform').addEventListener('submit',async ev=>{ev.preventDefault();gerr.textCon
  try{
   if(MODE=='login'){applyState(await unseal(ENC,$('gpw').value));BASE=JSON.parse(JSON.stringify(stateObj()));try{ENCSHA=await ghSha('admin/estado.enc.json');}catch(_){ENCSHA=null;}
    const pub=await lerLoja();if(pub)LASTSHOP=shopSig({itens:pub.itens,consulta:pub.consulta||[]});
-   abrir();if(shopSig(shopData())!==LASTSHOP)touch();}
+   const nA=await carregarNomes();
+   abrir();if(nA||shopSig(shopData())!==LASTSHOP)touch();}
   else{
    const pw=$('gpw').value,pw2=$('gpw2').value,tk=$('gtk').value.trim();
    if(pw.length<12)throw new Error('A senha precisa ter pelo menos 12 caracteres.');
