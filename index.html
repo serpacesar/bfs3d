@@ -124,6 +124,26 @@ body.ad header.top{padding-block:16px 22px}
 .er{color:#c0392b;font-size:14px;min-height:1em;margin:0}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d232a;color:#fff;padding:12px 16px;border-radius:12px;z-index:50;font-size:15px;max-width:calc(100% - 24px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .toast[hidden]{display:none}
+
+/* personalizados em destaque */
+.pers{margin:4px 0 30px}
+.pers_h h2{font-size:clamp(24px,3.4vw,32px);margin:0;font-weight:800;letter-spacing:-.01em}
+.pers_h p{margin:2px 0 14px;color:var(--mut);font-size:16px}
+.pers_g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.pc{background:var(--card);border:2px solid var(--acc);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 26px rgba(232,118,30,.14)}
+.pc_i{position:relative;aspect-ratio:16/10;background:var(--line)}
+.pc_i svg,.pc_i img{display:block;width:100%;height:100%;object-fit:cover}
+.pc_tag{position:absolute;right:10px;bottom:10px;background:rgba(12,26,44,.72);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px}
+.pc_b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pc_k{align-self:flex-start;background:var(--acc);color:#fff;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em}
+.pc h3{margin:0;font-size:22px;line-height:1.2}
+.pc p{margin:0;font-size:15.5px;opacity:.9}
+.pc_p{list-style:none;margin:4px 0 6px;padding:0;border-top:1px solid var(--line)}
+.pc_p li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pc_p b{color:var(--acc-d);white-space:nowrap}
+@media (prefers-color-scheme:dark){.pc_p b{color:#f5a25a}}
+.pc_btn{margin-top:auto}
+.pers_n{margin:10px 0 0;font-size:13.5px;color:var(--mut)}
 </style></head><body>
 <header class="top"><div class="w">
 <div class="bar"><a class="brand" href="./" data-home aria-label="BFS 3D, início"><img src="logo.svg" alt="" width="52" height="68"><b>BFS <i>3D</i></b></a>
@@ -131,6 +151,40 @@ body.ad header.top{padding-block:16px 22px}
 <div class="hero"><h1>Peças impressas em 3D, feitas sob encomenda</h1><p>Escolha as peças, monte a sua cesta de encomendas e envie pelo WhatsApp. Combinamos cores e prazo na conversa.</p></div>
 </div></header>
 <main class="w" id="vit">
+<section class="pers" id="pers" aria-labelledby="pers_t">
+<div class="pers_h"><h2 id="pers_t">Personalizados</h2><p>Para eternizar um momento: feitos a partir da sua foto.</p></div>
+<div class="pers_g">
+<article class="pc">
+<div class="pc_i"><svg viewBox="0 0 400 250" role="img" aria-label="Ilustração: uma foto vira um bonequinho 3D"><defs><linearGradient id="pg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdf1e6"/><stop offset="1" stop-color="#e6effa"/></linearGradient><clipPath id="pcb"><path d="M255 150q35-14 70 0l8 58h-86z"/></clipPath><filter id="psh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0c1a2c" flood-opacity=".22"/></filter></defs>
+<rect width="400" height="250" fill="url(#pg1)"/>
+<g transform="rotate(-7 105 125)" filter="url(#psh)"><rect x="45" y="52" width="120" height="142" rx="6" fill="#fff"/><rect x="55" y="62" width="100" height="98" rx="3" fill="#cfe0f5"/><circle cx="105" cy="100" r="19" fill="#0c1a2c"/><path d="M70 160c4-24 18-36 35-36s31 12 35 36z" fill="#0c1a2c"/></g>
+<path d="M182 118c22-20 42-20 58-4" fill="none" stroke="#e8761e" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/><path d="M236 100l8 16-17 2" fill="none" stroke="#e8761e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g filter="url(#psh)"><ellipse cx="290" cy="212" rx="62" ry="14" fill="#0c1a2c"/><path d="M255 150q35-14 70 0l8 58h-86z" fill="#2f6fc0"/><g clip-path="url(#pcb)" stroke="#fff" stroke-opacity=".18" stroke-width="2"><path d="M240 160h100M240 170h100M240 180h100M240 190h100M240 200h100"/></g>
+<rect x="239" y="152" width="16" height="42" rx="8" fill="#2f6fc0" transform="rotate(12 247 152)"/><rect x="325" y="152" width="16" height="42" rx="8" fill="#2f6fc0" transform="rotate(-12 333 152)"/>
+<circle cx="290" cy="108" r="38" fill="#f2c9a0"/><path d="M252 104c0-26 17-40 38-40s38 14 38 40c-8-12-22-18-38-18s-30 6-38 18z" fill="#0c1a2c"/><circle cx="277" cy="112" r="4" fill="#0c1a2c"/><circle cx="303" cy="112" r="4" fill="#0c1a2c"/><path d="M280 126q10 8 20 0" fill="none" stroke="#0c1a2c" stroke-width="3" stroke-linecap="round"/></g>
+</svg><span class="pc_tag">Imagem ilustrativa</span></div>
+<div class="pc_b"><span class="pc_k">Personalizado</span><h3>Bonequinho 3D a partir da sua foto</h3>
+<p>Você manda uma foto e a gente cria um bonequinho com as características da pessoa: cabelo, roupa e jeitinho. Um presente para eternizar alguém especial.</p>
+<ul class="pc_p"><li><span>1 pessoa</span><b>R$ 180</b></li><li><span>Pessoa com pet</span><b>R$ 230</b></li><li><span>Mais pessoas ou pets</span><b>sob consulta</b></li></ul>
+<a class="btn zap pc_btn" data-wa="Olá, BFS 3D! Quero um bonequinho 3D personalizado. Vou mandar a foto aqui.&#10;Quantas pessoas e pets: " target="_blank" rel="noopener" href="#">Quero personalizar pelo WhatsApp</a></div>
+</article>
+<article class="pc">
+<div class="pc_i"><svg viewBox="0 0 400 250" role="img" aria-label="Ilustração: porta-retrato com uma família em relevo"><defs><linearGradient id="pg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6effa"/><stop offset="1" stop-color="#fdf1e6"/></linearGradient><filter id="prl" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="3" dy="5" stdDeviation="3" flood-color="#0c1a2c" flood-opacity=".28"/></filter></defs>
+<rect width="400" height="250" fill="url(#pg2)"/>
+<path d="M175 222l-14 18h78l-14-18z" fill="#8a4a12"/>
+<g filter="url(#prl)"><rect x="98" y="26" width="204" height="200" rx="10" fill="#b9560a"/><rect x="114" y="42" width="172" height="168" rx="4" fill="#f4ede2"/></g>
+<g filter="url(#prl)" fill="#cfe0f5"><circle cx="200" cy="96" r="22"/><path d="M160 210c2-44 18-70 40-70s38 26 40 70z"/></g>
+<g filter="url(#prl)" fill="#7fb0ef"><circle cx="152" cy="118" r="19"/><path d="M118 210c2-38 15-60 34-60s32 22 34 60z"/></g>
+<g filter="url(#prl)" fill="#2f6fc0"><circle cx="250" cy="130" r="16"/><path d="M222 210c1-32 13-52 28-52s27 20 28 52z"/></g>
+</svg><span class="pc_tag">Imagem ilustrativa</span></div>
+<div class="pc_b"><span class="pc_k">Personalizado</span><h3>Porta-retrato 3D em relevo</h3>
+<p>Mande uma foto de família e a gente transforma num porta-retrato com relevo alto, que dá vontade de tocar. Ótimo para guardar um momento especial ou presentear.</p>
+<ul class="pc_p"><li><span>Tamanho padrão 10×15 cm</span><b>R$ 159</b></li><li><span>Tamanhos maiores</span><b>sob consulta</b></li></ul>
+<a class="btn zap pc_btn" data-wa="Olá, BFS 3D! Quero um porta-retrato 3D em relevo. Vou mandar a foto aqui.&#10;Tamanho: 10×15 cm (padrão)" target="_blank" rel="noopener" href="#">Quero personalizar pelo WhatsApp</a></div>
+</article>
+</div>
+<p class="pers_n">Esses dois são combinados direto pelo WhatsApp, onde você manda a foto. Não precisam ir para a cesta.</p>
+</section>
 <div class="tools"><div class="chips" id="ch" hidden></div><input id="q" type="search" placeholder="Buscar peça" aria-label="Buscar peça" hidden><select id="so" aria-label="Ordenar peças" hidden><option value="d">Mais baixados</option><option value="p">Menor preço</option><option value="P">Maior preço</option><option value="t">Nome (A–Z)</option></select></div>
 <p class="cnt" id="cn" role="status"></p>
 <div class="grid" id="gr"></div>
@@ -190,6 +244,7 @@ let LOADED=false,FALHOU=false,NAV=false,SY=0;
 const big=u=>String(u||'').replace('w_480','w_960');
 const abs=x=>location.origin+location.pathname+href(x);
 const wa=t=>`https://wa.me/${DATA.whatsapp}?text=${encodeURIComponent(t)}`;
+document.querySelectorAll('a[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);});
 const voltar='<a class="vlt" href="./" data-home>← Ver todas as peças</a>';
 /* créditos no rodapé (nome do criador e licença, sem link): no anúncio, só o da peça aberta; na vitrine, a lista das peças à venda */
 const LIC_TXT={'BY':'CC BY','BY-SA':'CC BY-SA','BY-ND':'CC BY-ND','CC0':'CC0'};
