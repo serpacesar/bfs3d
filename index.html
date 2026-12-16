@@ -128,7 +128,7 @@ footer{padding-block:26px 44px;color:var(--mut);font-size:13px}
 <div class="toast" id="toast" hidden role="status"></div>
 <script>
 {
-const DATA={"whatsapp": "5531988639628", "endpoint": "https://formsubmit.co/ajax/serpa.cesar@gmail.com", "itens": [{"id": "2759632", "t": "Fluxo Infinito", "c": "PB 3D", "lic": "BY-SA", "g": "Arte e esculturas", "x": "Escultura abstrata de formas fluidas entrelaçadas em volta de uma esfera central.", "w": 159, "cl": 1, "h": 25274, "pr": 39.11, "u": "https://makerworld.com/pt/models/2759632-infinite-flow", "i": "https://makerworld.bblmw.com/makerworld/model/187123128/USec9d21d35fcb89/ko3bgo7d4i/design/0a07fc7e206991da.png?x-oss-process=image/resize,w_480/format,webp"}, {"id": "2921919", "t": "Lançador de Discos \"UNITY\"", "c": "Iv Lu", "lic": "BY-SA", "g": "Brinquedos e jogos", "x": "Lançador 100% PETG, sem molas de metal nem elásticos, com ação de blowback.", "w": 248, "cl": 4, "h": 52185, "pr": 58.05, "u": "https://makerworld.com/pt/models/2921919-disk-shooter-unity-toy-gun", "i": "https://makerworld.bblmw.com/makerworld/model/USd60b9c55358391/design/71bba0c8ccb937d2.png?x-oss-process=image/resize,w_480/format,webp"}, {"id": "3275718", "t": "Mini Jesus – TioLira", "c": "Diego Lira", "lic": "BY-ND", "g": "Arte e esculturas", "x": "Mini Jesus simples e fácil de imprimir, com poucas cores; bom para lembrancinhas.", "w": 69, "cl": 5, "h": 21973, "pr": 23.34, "u": "https://makerworld.com/pt/models/3275718-mini-jesus-tiolira", "i": "https://makerworld.bblmw.com/makerworld/model/US25e20dc1c1e16d/design/f56d077d18cb34c1.jpeg?x-oss-process=image/resize,w_480/format,webp"}]};
+const DATA={"whatsapp": "5531988639628", "endpoint": "https://formsubmit.co/ajax/serpa.cesar@gmail.com", "raw": "https://raw.githubusercontent.com/serpacesar/bfs3d/main/loja-itens.json", "itens": [{"id": "2759632", "t": "Fluxo Infinito", "c": "PB 3D", "lic": "BY-SA", "g": "Arte e esculturas", "x": "Escultura abstrata de formas fluidas entrelaçadas em volta de uma esfera central.", "w": 159, "cl": 1, "h": 25274, "pr": 39.11, "u": "https://makerworld.com/pt/models/2759632-infinite-flow", "i": "https://makerworld.bblmw.com/makerworld/model/187123128/USec9d21d35fcb89/ko3bgo7d4i/design/0a07fc7e206991da.png?x-oss-process=image/resize,w_480/format,webp"}, {"id": "2921919", "t": "Lançador de Discos \"UNITY\"", "c": "Iv Lu", "lic": "BY-SA", "g": "Brinquedos e jogos", "x": "Lançador 100% PETG, sem molas de metal nem elásticos, com ação de blowback.", "w": 248, "cl": 4, "h": 52185, "pr": 58.05, "u": "https://makerworld.com/pt/models/2921919-disk-shooter-unity-toy-gun", "i": "https://makerworld.bblmw.com/makerworld/model/USd60b9c55358391/design/71bba0c8ccb937d2.png?x-oss-process=image/resize,w_480/format,webp"}, {"id": "3275718", "t": "Mini Jesus – TioLira", "c": "Diego Lira", "lic": "BY-ND", "g": "Arte e esculturas", "x": "Mini Jesus simples e fácil de imprimir, com poucas cores; bom para lembrancinhas.", "w": 69, "cl": 5, "h": 21973, "pr": 23.34, "u": "https://makerworld.com/pt/models/3275718-mini-jesus-tiolira", "i": "https://makerworld.bblmw.com/makerworld/model/US25e20dc1c1e16d/design/f56d077d18cb34c1.jpeg?x-oss-process=image/resize,w_480/format,webp"}]};
 let IT=[],byId={};
 const $=id=>document.getElementById(id);
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -200,7 +200,14 @@ function setItems(list){
  drawChips();draw();badge();
 }
 setItems(DATA.itens);
-/* a vitrine vem do arquivo loja-itens.json, que o painel atualiza; a lista embutida é só reserva */
-fetch('loja-itens.json?t='+(Date.now()/60000|0),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.itens))setItems(j.itens);}).catch(()=>{});
+/* a vitrine vem do arquivo loja-itens.json, que o painel atualiza; a lista embutida é só reserva.
+   Lê a cópia do site e a cópia direto do repositório (atualiza mais rápido) e usa a mais nova. */
+const lerJson=u=>fetch(u+'?t='+(Date.now()/60000|0),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+Promise.all([lerJson('loja-itens.json'),DATA.raw?lerJson(DATA.raw):null]).then(rs=>{
+ const ok=rs.filter(j=>j&&Array.isArray(j.itens));
+ if(!ok.length)return;
+ ok.sort((a,b)=>String(b.gerado||'').localeCompare(String(a.gerado||'')));
+ setItems(ok[0].itens);
+});
 }
 </script></body></html>

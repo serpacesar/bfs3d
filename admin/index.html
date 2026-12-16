@@ -315,11 +315,11 @@ const stateObj=()=>({v:2,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,man:M.map(({ida
 async function doSave(){
  if(ENCSHA){const cur=await ghSha('admin/estado.enc.json');if(cur!==ENCSHA){const e=new Error('OUTRA_JANELA');e.conflito=true;throw e;}}
  for(const m of M){if(m.idata){await ghPut('img/'+m.id+'.jpg',m.idata.split(',')[1],'Imagem: '+m.t);m.i='img/'+m.id+'.jpg?v='+Date.now();delete m.idata;}}
- const itens=V().filter(shopVis).map(shopItem);
- await ghPut('loja-itens.json',utf8b64(JSON.stringify({gerado:new Date().toISOString(),itens})),'Atualiza a vitrine ('+itens.length+' peças)');
+ const itens=V().filter(shopVis).map(shopItem),sj=JSON.stringify(itens);
+ if(sj!==LASTSHOP){await ghPut('loja-itens.json',utf8b64(JSON.stringify({gerado:new Date().toISOString(),itens})),'Atualiza a vitrine ('+itens.length+' peças)');LASTSHOP=sj;}
  ENCSHA=await ghPut('admin/estado.enc.json',utf8b64(JSON.stringify(await seal(stateObj()))),'Atualiza escolhas do painel');
 }
-let dirty=false,busy=false,tmr,ENCSHA=null,LOCK=false;
+let dirty=false,busy=false,tmr,ENCSHA=null,LOCK=false,LASTSHOP=null;
 const stat=(m,kind)=>{const s=$('sync');s.textContent=m;s.dataset.k=kind||'';s.hidden=!m;};
 const touch=()=>{if(LOCK)return;dirty=true;stat('Alterações ainda não salvas…','w');clearTimeout(tmr);tmr=setTimeout(flush,1500);};
 async function flush(){
