@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BFS 3D – Peças impressas em 3D sob encomenda</title>
+<meta name="description" content="Peças impressas em 3D feitas sob encomenda. Monte o carrinho e finalize pelo WhatsApp.">
+<link rel="icon" href="logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#101312);--card:light-dark(#fff,#1a1f1d);--ink:light-dark(#151a18,#eef2ef);--mut:light-dark(#566059,#9aa6a1);--line:light-dark(#e2e6e3,#2a312e);--navy:#0c1a2c;--blue:#2f6fc0;--blue-t:light-dark(#2a63ad,#7fb0ef);--acc:#e8761e;--acc-d:#b9560a;--ok:light-dark(#1d7a3c,#6fd796)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.w{max-width:1160px;margin:0 auto;padding-inline:20px}
+
+/* topo: linhas de camada, como numa impressão 3D */
+header.top{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding-block:20px 34px}
+header.top::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.055) 0 2px,transparent 2px 7px);-webkit-mask-image:linear-gradient(100deg,transparent 15%,#000 85%);mask-image:linear-gradient(100deg,transparent 15%,#000 85%)}
+header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--blue),var(--acc))}
+.bar{position:relative;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none}
+.brand img{width:64px;height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.brand b{font-size:26px;font-weight:800;letter-spacing:-.01em}
+.brand b i{font-style:normal;color:var(--acc)}
+.cartb{margin-left:auto;position:relative;font:inherit;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:12px;min-height:46px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;gap:9px}
+.cartb:hover{background:rgba(255,255,255,.2)}
+.cartb svg{width:22px;height:22px}
+.cartb .n{min-width:24px;height:24px;border-radius:99px;background:var(--acc);color:#fff;font-size:13px;display:grid;place-items:center;padding:0 6px}
+.cartb .n[data-z="1"]{background:rgba(255,255,255,.25)}
+.hero{position:relative;padding:34px 0 0;max-width:640px}
+.hero h1{font-size:clamp(30px,5.4vw,52px);line-height:1.04;margin:0 0 12px;font-weight:800;letter-spacing:-.015em}
+.hero p{margin:0;font-size:18px;opacity:.88;max-width:52ch}
+
+main{padding-block:22px 10px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font:inherit;font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;min-height:42px;padding:0 16px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}}
+input,textarea{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px;width:100%}
+#q{flex:1 1 260px;max-width:420px}
+.cnt{color:var(--mut);font-size:14px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.img{aspect-ratio:4/3;background:var(--line);position:relative;overflow:hidden}
+.img img{width:100%;height:100%;object-fit:cover;display:block}
+.bd{padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{font-size:13px;color:var(--blue-t);font-weight:600}
+h3{margin:0;font-size:18px;line-height:1.25}
+.ds{margin:0;font-size:14.5px;opacity:.9;flex:1}
+.cr{font-size:12.5px;color:var(--mut);line-height:1.4}
+.cr a{color:inherit}
+.buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+.buy .btn{flex:1 1 170px}
+.pr{font-size:22px;font-weight:800;color:var(--acc-d);white-space:nowrap}
+@media (prefers-color-scheme:dark){.pr{color:#f5a25a}}
+.pr small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.btn:hover{background:var(--acc-d)}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sec:hover{background:light-dark(#eef1f4,#232a30)}
+.btn.zap{background:#1a8f4c;width:100%;min-height:50px;font-size:17px}
+.btn.zap:hover{background:#15753e}
+.empty{padding:40px 12px;text-align:center;color:var(--mut)}
+.how{max-width:1160px;margin:26px auto 0;padding:0 20px}
+.how p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--mut);font-size:15px}
+.how b{color:var(--ink)}
+footer{padding-block:26px 44px;color:var(--mut);font-size:13px}
+
+/* carrinho */
+.ov{position:fixed;inset:0;background:rgba(5,10,18,.55);z-index:40}
+.ov[hidden]{display:none}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:41;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.35);transform:translateX(0);transition:transform .22s ease}
+.dr[hidden]{display:none}
+.dh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:20px;flex:1}
+.x{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer}
+.db{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.li{display:grid;grid-template-columns:64px 1fr;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.li img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:var(--line)}
+.li h4{margin:0;font-size:15px;line-height:1.25}
+.li .r{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}
+.qt{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.qt button{font:inherit;font-size:18px;width:40px;height:40px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.qt button:hover{background:light-dark(#eef1f4,#232a30)}
+.qt span{min-width:30px;text-align:center;font-weight:700}
+.li .sb{margin-left:auto;font-weight:700}
+.li input{min-height:38px;font-size:14px;grid-column:1/-1}
+.rm{font:inherit;font-size:13px;color:#b42318;background:transparent;border:0;cursor:pointer;min-height:36px;padding:0 4px;text-decoration:underline}
+@media (prefers-color-scheme:dark){.rm{color:#ff8a7d}}
+.df{border-top:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
+.df label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.df textarea{min-height:64px;resize:vertical}
+.tt{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+.tt b{font-size:22px}
+.nt{font-size:13px;color:var(--mut);margin:0}
+.er{color:#c0392b;font-size:14px;min-height:1em;margin:0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d232a;color:#fff;padding:12px 16px;border-radius:12px;z-index:50;font-size:15px;max-width:calc(100% - 24px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.toast[hidden]{display:none}
+</style></head><body>
+<header class="top"><div class="w">
+<div class="bar"><a class="brand" href="#" aria-label="BFS 3D, início"><img src="logo.webp" alt="" width="64" height="64"><b>BFS <i>3D</i></b></a>
+<button type="button" class="cartb" id="abrir" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L20 8H6.3"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>Carrinho <span class="n" id="nq" data-z="1">0</span></button></div>
+<div class="hero"><h1>Peças impressas em 3D, feitas sob encomenda</h1><p>Escolha as peças, monte o carrinho e finalize pelo WhatsApp. Combinamos cores e prazo na conversa.</p></div>
+</div></header>
+<main class="w">
+<div class="tools"><div class="chips" id="ch" hidden></div><input id="q" type="search" placeholder="Buscar peça" aria-label="Buscar peça" hidden></div>
+<p class="cnt" id="cn" role="status"></p>
+<div class="grid" id="gr"></div>
+</main>
+<div class="how"><p><b>Tudo é feito sob encomenda.</b> Não temos estoque: cada peça é impressa depois do seu pedido. O valor do carrinho é uma estimativa e o valor final é confirmado pelo WhatsApp.</p></div>
+<footer class="w">Os modelos 3D são criações de terceiros, usados conforme a licença de cada um. O criador de cada peça está indicado no cartão, com link para o modelo original.</footer>
+
+<div class="ov" id="ov" hidden></div>
+<aside class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="dt" hidden>
+<div class="dh"><h2 id="dt">Seu carrinho</h2><button type="button" class="x" id="fechar">Fechar</button></div>
+<div class="db" id="db"></div>
+<form class="df" id="df" novalidate>
+<div class="tt"><span>Total estimado</span><b id="tot">R$ 0,00</b></div>
+<label>Seu nome<input id="nome" autocomplete="name" maxlength="80"></label>
+<label>Observações para o pedido (opcional)<textarea id="geral" maxlength="400" placeholder="Cores desejadas, prazo, endereço de entrega…"></textarea></label>
+<p class="er" id="er" role="alert"></p>
+<button type="submit" class="btn zap">Finalizar pelo WhatsApp</button>
+<button type="button" class="btn sec" id="limpar">Esvaziar carrinho</button>
+<p class="nt">Ao finalizar, abrimos o WhatsApp com o pedido pronto para enviar.</p>
+</form>
+</aside>
+<div class="toast" id="toast" hidden role="status"></div>
+<script>
+{
+const DATA={"whatsapp": "5531988639628", "endpoint": "", "itens": [{"id": "2759632", "t": "Fluxo Infinito", "c": "PB 3D", "lic": "BY-SA", "g": "Arte e esculturas", "x": "Escultura abstrata de formas fluidas entrelaçadas em volta de uma esfera central.", "w": 159, "cl": 1, "h": 25274, "pr": 39.11, "u": "https://makerworld.com/pt/models/2759632-infinite-flow", "i": "https://makerworld.bblmw.com/makerworld/model/187123128/USec9d21d35fcb89/ko3bgo7d4i/design/0a07fc7e206991da.png?x-oss-process=image/resize,w_480/format,webp"}, {"id": "2921919", "t": "Lançador de Discos \"UNITY\"", "c": "Iv Lu", "lic": "BY-SA", "g": "Brinquedos e jogos", "x": "Lançador 100% PETG, sem molas de metal nem elásticos, com ação de blowback.", "w": 248, "cl": 4, "h": 52185, "pr": 58.05, "u": "https://makerworld.com/pt/models/2921919-disk-shooter-unity-toy-gun", "i": "https://makerworld.bblmw.com/makerworld/model/USd60b9c55358391/design/71bba0c8ccb937d2.png?x-oss-process=image/resize,w_480/format,webp"}, {"id": "3275718", "t": "Mini Jesus – TioLira", "c": "Diego Lira", "lic": "BY-ND", "g": "Arte e esculturas", "x": "Mini Jesus simples e fácil de imprimir, com poucas cores; bom para lembrancinhas.", "w": 69, "cl": 5, "h": 21973, "pr": 23.34, "u": "https://makerworld.com/pt/models/3275718-mini-jesus-tiolira", "i": "https://makerworld.bblmw.com/makerworld/model/US25e20dc1c1e16d/design/f56d077d18cb34c1.jpeg?x-oss-process=image/resize,w_480/format,webp"}]};
+const IT=DATA.itens;
+const $=id=>document.getElementById(id);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const byId=Object.fromEntries(IT.map(x=>[x.id,x]));
+const SK='bfs3dCarrinho';
+let C={};try{const v=JSON.parse(localStorage.getItem(SK)||'{}');for(const k in v)if(byId[k]&&v[k].q>0)C[k]={q:Math.min(99,v[k].q|0),o:String(v[k].o||'').slice(0,120)}}catch(_){}
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(C))}catch(_){}};
+const LIC_TXT={'BY':'CC BY','BY-SA':'CC BY-SA','BY-ND':'CC BY-ND','CC0':'CC0'};
+
+/* vitrine */
+let cat='Todas';
+const cats=['Todas',...[...new Set(IT.map(x=>x.g))].sort((a,b)=>IT.filter(x=>x.g==b).length-IT.filter(x=>x.g==a).length)];
+const ch=$('ch'),q=$('q');
+if(cats.length>2){ch.hidden=false;}
+if(IT.length>8){q.hidden=false;}
+const drawChips=()=>{ch.innerHTML=cats.map(c=>`<button type="button" data-c="${e(c)}" aria-pressed="${c==cat}">${e(c)}</button>`).join('');};
+ch.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;cat=b.dataset.c;drawChips();draw();});
+const credit=x=>x.c?`<span class="cr">Modelo de ${e(x.c)}${LIC_TXT[x.lic]?` · ${LIC_TXT[x.lic]}`:''}${x.u?` · <a href="${e(x.u)}" target="_blank" rel="noopener">modelo original</a>`:''}</span>`:'';
+const card=x=>`<article class="card"><div class="img">${x.i?`<img loading="lazy" src="${e(x.i)}" alt="${e(x.t)}" referrerpolicy="no-referrer">`:''}</div><div class="bd"><span class="tag">${e(x.g)}</span><h3>${e(x.t)}</h3><p class="ds">${e(x.x)}</p>${credit(x)}<div class="buy"><span class="pr">${brl(x.pr)}<small>por unidade</small></span><button type="button" class="btn" data-add="${e(x.id)}" aria-label="Adicionar ${e(x.t)} ao carrinho">Adicionar ao carrinho</button></div></div></article>`;
+function draw(){
+ const t=q.value.trim().toLowerCase();
+ const r=IT.filter(x=>(cat=='Todas'||x.g==cat)&&(!t||(x.t+' '+x.x+' '+x.g).toLowerCase().includes(t)));
+ $('cn').textContent=r.length+(r.length==1?' peça':' peças');
+ $('gr').innerHTML=r.length?r.map(card).join(''):'<div class="empty">Nenhuma peça encontrada. Tente outra busca ou categoria.</div>';
+}
+q.addEventListener('input',draw);
+$('gr').addEventListener('click',ev=>{const b=ev.target.closest('[data-add]');if(!b)return;const id=b.dataset.add;C[id]=C[id]||{q:0,o:''};C[id].q=Math.min(99,C[id].q+1);save();badge();say(`"${byId[id].t}" foi para o carrinho.`);});
+
+/* carrinho */
+const total=()=>Object.keys(C).reduce((s,k)=>s+byId[k].pr*C[k].q,0);
+const qtd=()=>Object.keys(C).reduce((s,k)=>s+C[k].q,0);
+const badge=()=>{const n=$('nq');n.textContent=qtd();n.dataset.z=qtd()?'0':'1';if(!$('dr').hidden)drawCart();};
+let tt;const say=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600);};
+function drawCart(){
+ const ks=Object.keys(C);
+ $('db').innerHTML=ks.length?ks.map(k=>{const x=byId[k],l=C[k];return `<div class="li">${x.i?`<img src="${e(x.i)}" alt="" referrerpolicy="no-referrer">`:'<span></span>'}<div><h4>${e(x.t)}</h4><div class="r"><span class="qt"><button type="button" data-m="${e(k)}" aria-label="Diminuir quantidade de ${e(x.t)}">−</button><span aria-live="polite">${l.q}</span><button type="button" data-p="${e(k)}" aria-label="Aumentar quantidade de ${e(x.t)}">+</button></span><span class="sb">${brl(x.pr*l.q)}</span><button type="button" class="rm" data-r="${e(k)}">Remover</button></div></div><input data-o="${e(k)}" value="${e(l.o)}" maxlength="120" placeholder="Cor ou observação desta peça" aria-label="Cor ou observação de ${e(x.t)}"></div>`}).join(''):'<div class="empty">O carrinho está vazio. Escolha uma peça para começar.</div>';
+ $('tot').textContent=brl(total());
+ $('df').querySelector('.zap').disabled=!ks.length;
+}
+let last=null;
+const abrir=()=>{last=document.activeElement;drawCart();$('ov').hidden=false;$('dr').hidden=false;$('fechar').focus();document.body.style.overflow='hidden';};
+const fechar=()=>{$('ov').hidden=true;$('dr').hidden=true;document.body.style.overflow='';if(last&&last.focus)last.focus();};
+$('abrir').addEventListener('click',abrir);$('fechar').addEventListener('click',fechar);$('ov').addEventListener('click',fechar);
+document.addEventListener('keydown',ev=>{if($('dr').hidden)return;if(ev.key=='Escape')fechar();
+ if(ev.key=='Tab'){const f=[...$('dr').querySelectorAll('button,input,textarea')].filter(n=>!n.disabled&&n.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(ev.shiftKey&&document.activeElement==a){ev.preventDefault();z.focus();}else if(!ev.shiftKey&&document.activeElement==z){ev.preventDefault();a.focus();}}});
+$('db').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.p){C[d.p].q=Math.min(99,C[d.p].q+1);}else if(d.m){C[d.m].q--;if(C[d.m].q<1)delete C[d.m];}else if(d.r){delete C[d.r];}else return;
+ save();badge();drawCart();});
+$('db').addEventListener('input',ev=>{const k=ev.target.dataset.o;if(k&&C[k]){C[k].o=ev.target.value;save();}});
+$('limpar').addEventListener('click',()=>{C={};save();badge();drawCart();});
+
+/* finalizar */
+try{$('nome').value=localStorage.getItem('bfs3dNome')||''}catch(_){}
+$('df').addEventListener('submit',ev=>{ev.preventDefault();
+ const ks=Object.keys(C),nome=$('nome').value.trim(),geral=$('geral').value.trim();
+ if(!ks.length){$('er').textContent='Adicione ao menos uma peça ao carrinho.';return;}
+ if(!nome){$('er').textContent='Informe o seu nome para enviarmos o pedido.';$('nome').focus();return;}
+ $('er').textContent='';try{localStorage.setItem('bfs3dNome',nome)}catch(_){}
+ const linhas=ks.map(k=>{const x=byId[k],l=C[k];return `• ${l.q}x ${x.t} (${brl(x.pr)} cada)${l.o?` – ${l.o}`:''}`;});
+ const msg=`Olá, BFS 3D! Quero encomendar:\n\n${linhas.join('\n')}\n\nTotal estimado: ${brl(total())}\nNome: ${nome}${geral?`\nObservações: ${geral}`:''}`;
+ if(DATA.endpoint){try{fetch(DATA.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({nome,pedido:msg,total:total().toFixed(2)}),keepalive:true}).catch(()=>{});}catch(_){}}
+ window.open(`https://wa.me/${DATA.whatsapp}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
+ say('Abrimos o WhatsApp com o seu pedido. Se não abriu, tente de novo.');
+});
+
+drawChips();draw();badge();
+}
+</script></body></html>
