@@ -164,6 +164,33 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 #imp_t,#mk_t{width:100%;min-height:90px}
 .mkr{font-size:14.5px;margin:8px 0}
 .addb small{font-weight:400;opacity:.85}
+.pzok{color:#1d7a3c}.pzau{color:#9a5a00}
+.frm.rev{max-width:1000px}
+.rvh{display:flex;gap:14px;align-items:flex-start;margin:0 0 10px}
+.rvh img{width:130px;height:98px;object-fit:cover;border-radius:10px;background:var(--line);flex:none}
+.rvh h2{font-size:21px;margin:0 0 4px}
+.rvh p{margin:2px 0;font-size:14px;color:var(--mut)}
+.rvh p b{color:var(--ink)}
+.rvh a{color:var(--g)}
+.rvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;max-height:62vh;overflow:auto;padding:2px}
+.rvt{border:2px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;background:var(--card)}
+.rvt.ok{border-color:#1f9d55;box-shadow:0 0 0 2px rgba(31,157,85,.25)}
+.rvt.no{opacity:.45}
+.rvt img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;display:block}
+.rvb{padding:6px 8px;display:flex;flex-direction:column;gap:3px;font-size:13px;flex:1}
+.rvs{font-size:11.5px;color:var(--mut);font-weight:700}
+.rvn{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+.rvb b{font-size:15px}
+.rvb small{color:var(--mut);font-size:11.5px}
+.rva{display:flex;gap:4px;padding:0 6px 6px}
+.rva button{flex:1;font:inherit;font-size:12.5px;font-weight:700;min-height:36px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;padding:0 4px}
+.rva button[data-rv=ok][aria-pressed=true]{background:#1f9d55;color:#fff;border-color:#1f9d55}
+.rva button[data-rv=no][aria-pressed=true]{background:#a33;color:#fff;border-color:#a33}
+.rve{padding:30px;text-align:center;color:var(--mut);grid-column:1/-1}
+.mks{margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.mks h3{font-size:16px;margin:0 0 4px}
+.mks .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.mks input{flex:1;min-width:200px}
 .imp .pri:disabled{opacity:.5}
 .oh.nolic{background:#7a5300}
 .topb{background:var(--card);border-bottom:1px solid var(--line);padding:8px 20px;font-size:14px}
@@ -268,16 +295,26 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <div id="imp_res" role="status"></div>
 <div class="fa"><button type="button" id="imp_can">Fechar</button><button type="button" class="pri" id="imp_ok" disabled>Adicionar</button></div></div></div>
 <div class="mdl" id="mkm" hidden><div class="frm imp"><h2>Preços de mercado</h2>
-<p class="cn2" style="margin:0">Pesquisa no Mercado Livre cada peça que está no site e calcula o preço médio dos anúncios parecidos (tira os preços muito fora da curva). Os resultados ficam guardados criptografados aqui no painel, não no site. Repita de tempos em tempos; o botão mostra há quantos dias foi a última pesquisa.</p>
-<ol class="cn2" style="margin:8px 0;padding-left:20px;line-height:1.6">
-<li>Crie o favorito (só uma vez): clique em <b>Copiar código do favorito</b>, clique com o botão direito na barra de favoritos do Chrome (Ctrl+Shift+B mostra a barra), escolha <b>Adicionar página…</b>, ponha o nome <b>Preços de mercado BFS 3D</b>, cole o código no campo do endereço (Ctrl+V) e salve. Se preferir, arraste o botão verde para a barra.</li>
-<li>Clique em <b>Abrir o Mercado Livre</b>. Na aba que abrir, clique no favorito. Ele pesquisa as <span id="mk_n">0</span> peças do site, uma por uma (leva uns 2 a 3 minutos; deixe a aba aberta).</li>
-<li>No fim, clique em <b>Abrir o painel e enviar</b> (ou <b>Copiar dados</b> e cole abaixo). Os preços aparecem em cada peça.</li></ol>
-<p style="margin:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" id="mk_copy" class="addb" style="background:var(--g)">Copiar código do favorito</button><a id="mk_bm" class="bm" href="#" draggable="true" style="background:#1f7a46">Preços de mercado BFS 3D</a><button type="button" id="mk_ml" class="addb" style="background:#e8761e">Abrir o Mercado Livre</button></p><p class="cn2" id="mk_msg" role="status" style="margin:0"></p>
-<p class="cn2" style="margin:6px 0 0">Se uma peça trouxer anúncios que não têm nada a ver, use <b>Termo de busca</b> no cartão dela para escrever a pesquisa certa. Vale na próxima pesquisa.</p>
-<details><summary class="cn2">Colar os dados manualmente</summary><textarea id="mk_t" placeholder="Cole aqui o texto copiado pelo favorito (botão Copiar dados)"></textarea><button type="button" id="mk_ler" class="fb" style="margin-top:6px;font:inherit;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer">Ler dados</button></details>
+<p class="cn2" style="margin:0">Procura anúncios das <b><span id="mk_n">0</span> peças do site</b> por dois caminhos: pelo nome no Mercado Livre e pela foto no Google Lens. Depois você revisa as fotos dos anúncios e marca só os que são a mesma peça; a média usa só esses. Tudo fica guardado criptografado aqui no painel, não no site.</p>
+<div class="mks"><h3>1. Favorito (só uma vez, ou quando o painel pedir para atualizar)</h3>
+<p class="cn2" style="margin:0">Clique em <b>Copiar código do favorito</b>, clique com o botão direito na barra de favoritos do Chrome (Ctrl+Shift+B mostra a barra), escolha <b>Adicionar página…</b> (ou <b>Editar</b> no favorito que já existe), ponha o nome <b>Preços de mercado BFS 3D</b> e cole o código no campo do endereço. O mesmo favorito serve para o Mercado Livre e para o SerpApi.</p>
+<div class="row2"><button type="button" id="mk_copy" class="addb" style="background:var(--g)">Copiar código do favorito</button><a id="mk_bm" class="bm" href="#" draggable="true" style="background:#1f7a46">Preços de mercado BFS 3D</a></div></div>
+<div class="mks"><h3>2. Busca pelo nome no Mercado Livre</h3>
+<p class="cn2" style="margin:0">Clique em <b>Abrir o Mercado Livre</b> e, na aba que abrir, clique no favorito (uns 2 a 3 minutos).</p>
+<div class="row2"><button type="button" id="mk_ml" class="addb" style="background:#e8761e">Abrir o Mercado Livre</button><span class="cn2" id="mk_dml"></span></div></div>
+<div class="mks"><h3>3. Busca pela foto no Google Lens</h3>
+<p class="cn2" style="margin:0">Usa o serviço SerpApi. Crie uma conta grátis em <a href="https://serpapi.com/users/sign_up" target="_blank" rel="noopener">serpapi.com</a> (250 buscas por mês; cada rodada gasta uma por peça), copie a chave em <a href="https://serpapi.com/manage-api-key" target="_blank" rel="noopener">Your Private API Key</a> e cole abaixo. Depois clique em <b>Abrir o SerpApi</b> e, na aba que abrir, clique no favorito. Só entram anúncios com preço em reais.</p>
+<div class="row2"><input type="password" id="mk_key" autocomplete="off" placeholder="Chave do SerpApi" aria-label="Chave do SerpApi"><button type="button" id="mk_ksv" class="addb" style="background:#3a3f45">Salvar chave</button></div>
+<div class="row2"><button type="button" id="mk_sp" class="addb" style="background:#e8761e">Abrir o SerpApi</button><span class="cn2" id="mk_dlens"></span></div></div>
+<div class="mks"><h3>4. Revisar</h3>
+<p class="cn2" style="margin:0">No fim de cada busca, clique em <b>Abrir o painel e enviar</b>. Depois revise as fotos: marque <b>Mesma peça</b> nos anúncios iguais à sua. As escolhas ficam guardadas para as próximas buscas.</p>
+<div class="row2"><button type="button" id="rv_start" class="addb" style="background:#1f7a46">Começar a revisão</button><span class="cn2" id="mk_pend"></span></div></div>
+<p class="cn2" id="mk_msg" role="status" style="margin:6px 0 0"></p>
+<details><summary class="cn2">Se algo não funcionar</summary><p class="cn2">Se o favorito disser que não recebeu a lista, clique em <b>Copiar lista</b> e cole na caixa que o favorito mostrar. Se o envio para o painel falhar, use <b>Copiar dados</b> no favorito e cole aqui embaixo.</p><button type="button" id="mk_cpl" class="fb" style="font:inherit;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer">Copiar lista</button><textarea id="mk_t" placeholder="Cole aqui o texto copiado pelo favorito (botão Copiar dados)"></textarea><button type="button" id="mk_ler" class="fb" style="margin-top:6px;font:inherit;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer">Ler dados</button></details>
 <div id="mk_res" class="mkr" role="status"></div>
 <div class="fa"><button type="button" id="mk_can">Fechar</button></div></div></div>
+<div class="mdl" id="revm" hidden><div class="frm rev"><div class="rvh" id="rv_h"></div><div class="rvg" id="rv_g"></div>
+<div class="fa"><button type="button" id="rv_next">Próxima peça para revisar →</button><button type="button" class="pri" id="rv_can">Concluir</button></div></div></div>
 <div class="toast" id="toast" hidden role="status"><span id="tmsg"></span><button type="button" id="undo">Desfazer</button></div>
 <div class="mdl" id="secm" hidden><form class="frm" id="secf" novalidate><h2>Segurança</h2><p class="cn2" style="margin:0">Deixe em branco o que não quiser trocar.</p>
 <div class="fg"><label class="full">Nova senha (mínimo de 12 caracteres)<input type="password" id="s_pw" autocomplete="new-password"></label><label class="full">Repita a nova senha<input type="password" id="s_pw2" autocomplete="new-password"></label><label class="full">Novo token do GitHub<input type="password" id="s_tk" autocomplete="off"></label></div>
@@ -382,7 +419,7 @@ const k=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.',',')+' mil':String
 
 /* licenças */
 const LICOK=new Set(['BY','BY-SA','BY-ND','CC0','Própria','Comercial adquirida']);
-let S={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{}};
+let S={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mx:{},sk:''};
 let M=[];
 let IMP=[];
 const baseOk=x=>LICOK.has(x.lc);
@@ -454,7 +491,7 @@ const utf8b64=s=>b64e(te.encode(s));
 async function lerLoja(){try{const r=await fetch(GH+'loja-itens.json?ref='+BR+'&t='+Date.now(),{headers:{...hd(),Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(!r.ok)return null;const j=await r.json();return j&&Array.isArray(j.itens)?j:null;}catch(_){return null;}}
 
 /* ===== salvar ===== */
-const stateObj=()=>({v:2,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,man:M.map(({idata,...r})=>r),imp:IMP,P});
+const stateObj=()=>({v:2,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,mr:S.mr,mx:S.mx,sk:S.sk,man:M.map(({idata,...r})=>r),imp:IMP,P});
 async function doSave(){
  if(ENCSHA){const cur=await ghSha('admin/estado.enc.json');if(cur!==ENCSHA){const e=new Error('OUTRA_JANELA');e.conflito=true;throw e;}}
  for(const m of M){if(m.idata){await ghPut('img/'+m.id+'.jpg',m.idata.split(',')[1],'Imagem: '+m.t);m.i='img/'+m.id+'.jpg?v='+Date.now();delete m.idata;}}
@@ -492,14 +529,16 @@ const q=$('q'),so=$('so'),tf=$('tf'),af=$('af'),vf=$('vf'),lf=$('lf'),sf=$('sf')
 const pct=n=>(n>0?'+':'')+n.toLocaleString('pt-BR',{maximumFractionDigits:0})+'%';
 const dataBR=s=>{const d=new Date(/^\d{4}-\d\d-\d\d$/.test(s)?s+'T12:00':s);return isNaN(d)?'':d.toLocaleDateString('pt-BR');};
 function precoBox(x){
- const c=cost(x),pc=calc(x),ed=S.pv[x.id]>0,pf=price(x),mk=S.mk[x.id],mg=c>0?Math.round((pf/c-1)*100):0;
+ const c=cost(x),pc=calc(x),ed=S.pv[x.id]>0,pf=price(x),mg=c>0?Math.round((pf/c-1)*100):0;
  const nota=(ed?`Ajustado por você · margem ${mg}% · <button type="button" data-act="pvr" data-id="${e(x.id)}">Voltar ao calculado</button>`:`Igual ao calculado (margem ${mg}%). É o preço que vai para o site.`)+(pf<c?' <b class="pzw">Abaixo do custo!</b>':'');
  let mkt='<i>sem dados ainda</i>',mkn='';
+ const st=statsMk(x.id),nc=cands(x.id).length+Object.keys(S.mr[x.id]||{}).length;
  const qb=`<button type="button" data-act="mq" data-id="${e(x.id)}">Termo de busca</button>`;
- if(mk&&mk.m>0){mkt=`<b>${brl(mk.m)}</b>`;
-  const dif=Math.round((pf/mk.m-1)*100);
-  mkn=`<div class="pzn">${mk.n} anúncio${mk.n==1?'':'s'} parecido${mk.n==1?'':'s'}${mk.n>1?` · de ${brl(mk.min)} a ${brl(mk.max)}`:''}${S.mkd?` · ${e(dataBR(S.mkd))}`:''} · <a href="${e(mk.u)}" target="_blank" rel="noopener">ver anúncios</a> · ${qb}<br>Sua sugestão está ${dif==0?'igual à média':`${pct(dif)} ${dif>0?'acima':'abaixo'} da média`}.</div>`;}
- else if(mk){mkt='<i>nada parecido</i>';mkn=`<div class="pzn">Nenhum anúncio parecido com "${e(mk.q)}". <a href="${e(mk.u)}" target="_blank" rel="noopener">ver busca</a> · ${qb}</div>`;}
+ const rb=nc?`<button type="button" data-act="rev" data-id="${e(x.id)}">Revisar anúncios${st.pend?` (${st.pend} nov${st.pend==1?'o':'os'})`:''}</button> · `:'';
+ if(st.n){mkt=`<b>${brl(st.m)}</b>`;
+  const dif=Math.round((pf/st.m-1)*100);
+  mkn=`<div class="pzn">${st.rev?`<b class="pzok">Revisado</b>: ${st.n} anúncio${st.n==1?'':'s'} confirmado${st.n==1?'':'s'}`:`<b class="pzau">Automático</b> (não revisado): ${st.n} anúncio${st.n==1?'':'s'}`}${st.n>1?` · de ${brl(st.min)} a ${brl(st.max)}`:''}${S.mkd?` · ${e(dataBR(S.mkd))}`:''}<br>Sua sugestão está ${dif==0?'igual à média':`${pct(dif)} ${dif>0?'acima':'abaixo'} da média`}.<br>${rb}${qb}</div>`;}
+ else if(S.mk[x.id]){mkt='<i>sem anúncios iguais</i>';mkn=`<div class="pzn">${nc?'Nenhum anúncio confirmado como a mesma peça.':'Nenhum anúncio encontrado.'}<br>${rb}${qb}</div>`;}
  else if(S.mq[x.id])mkn=`<div class="pzn">Termo de busca: "${e(S.mq[x.id])}" · ${qb}</div>`;
  return `<div class="pz">
 <div class="pzl"><span>Custo</span><b>${brl(c)}</b></div>
@@ -561,87 +600,179 @@ $('sug_o').addEventListener('click',()=>{
  refresh();say(`${L.length} modelo${L.length==1?'':'s'} ocultado${L.length==1?'':'s'} do site.`,()=>{prev.forEach(([id,h,a])=>{if(h)S.hid[id]=h;else delete S.hid[id];if(a)S.auto[id]=a;else delete S.auto[id];});refresh();});
 });
 
-/* ===== preços de mercado (favorito que roda no Mercado Livre) ===== */
+/* ===== preços de mercado: Mercado Livre (pelo nome) + Google Lens via SerpApi (pela foto), com revisão por fotos ===== */
 const termoAuto=x=>String(x.t||'').replace(/[()\[\]"“”«»]/g,' ').replace(/\s[–—-]\s/g,' ').replace(/\s+/g,' ').trim()+' 3d';
 const termo=x=>S.mq[x.id]||termoAuto(x);
-const listaMk=()=>V().filter(shopVis).map(x=>({id:x.id,q:termo(x)}));
+const imgLens=x=>{const u=String(x.i||'');if(/^https?:\/\//.test(u))return /bblmw\.com/.test(u)?u.replace(/\?.*$/,'')+'?x-oss-process=image/resize,w_800':u;if(u&&!u.startsWith('data:'))return SITE+u.replace(/\?.*$/,'');return '';};
+const listaMk=()=>V().filter(shopVis).map(x=>({id:x.id,q:termo(x),im:imgLens(x)}));
 const MLRE=/^https:\/\/([a-z0-9-]+\.)*mercadolivre\.com\.br$/;
+const FONTE={ml:'Mercado Livre',lens:'Google Lens'};
 const diasMk=()=>S.mkd?Math.floor((Date.now()-new Date(S.mkd))/864e5):null;
 const mkBtn=()=>{const d=diasMk();$('mk_abrir').innerHTML='Preços de mercado <small>'+(d==null?'(nunca pesquisado)':d==0?'(hoje)':d==1?'(ontem)':'(há '+d+' dias)')+'</small>';$('mk_abrir').style.background=d==null||d>30?'#a84f0f':'#1f7a46';};
-/* este código roda na página do Mercado Livre (vira favorito); não usa nada de fora dele */
-async function coletorMercadoBFS(){
+/* dados da versão antiga (só média, sem anúncios) são descartados */
+function limpaMk(o){const r={};for(const [k,v] of Object.entries(o||{}))if(v&&(Array.isArray(v.ml)||Array.isArray(v.lens)))r[k]=v;return r;}
+function cands(pid){const m=S.mk[pid]||{};return [...(m.ml||[]).map(c=>({...c,s:'ml'})),...(m.lens||[]).map(c=>({...c,s:'lens'}))];}
+const candImg=c=>c.p?'https://http2.mlstatic.com/D_Q_NP_2X_'+c.p+'-E.webp':(c.im||'');
+const candLink=c=>c.l||(c.s=='ml'&&/^MLB\d+$/.test(c.k||'')?'https://produto.mercadolivre.com.br/MLB-'+c.k.slice(3):'');
+/* média: se você confirmou anúncios, usa só eles; senão, uma estimativa automática (Lens + Mercado Livre com nome parecido) */
+function statsMk(pid){
+ const C=cands(pid),R=S.mr[pid]||{},X=S.mx[pid]||{};
+ const conf=Object.values(R).map(r=>{const c=C.find(c=>c.k==r.k);return c?{...r,v:c.v}:r;});
+ const pend=C.filter(c=>!R[c.k]&&!X[c.k]).length;
+ const rev=conf.length>0;
+ let v=(rev?conf:C.filter(c=>!X[c.k]&&(c.s=='lens'||c.r))).map(c=>+c.v).filter(n=>n>0).sort((a,b)=>a-b);
+ if(!rev&&v.length>=3){const md=v[v.length>>1];v=v.filter(n=>n>=md*.4&&n<=md*2.5);}
+ if(!v.length)return{n:0,pend,rev};
+ return{m:Math.round(v.reduce((s,n)=>s+n,0)/v.length*100)/100,n:v.length,min:v[0],max:v[v.length-1],rev,pend};
+}
+const pendentes=()=>V().filter(shopVis).filter(x=>statsMk(x.id).pend>0);
+
+/* este código vira o favorito: roda na página do Mercado Livre ou do SerpApi e não usa nada de fora dele */
+async function coletorBFS(){
  const PAINEL='https://serpacesar.github.io/bfs3d/admin/',ORIGEM='https://serpacesar.github.io',doc=document,sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const antigo=doc.getElementById('bfs3d-ml');if(antigo)antigo.remove();
  const box=doc.createElement('div');box.id='bfs3d-ml';box.style.cssText='position:fixed;z-index:2147483647;left:50%;top:14px;transform:translateX(-50%);background:#0c1a2c;color:#fff;font:600 15px/1.4 system-ui,sans-serif;padding:14px 18px;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.45);max-width:92vw;text-align:center';
  const msg=doc.createElement('div');box.appendChild(msg);doc.body.appendChild(box);
  const say=t=>{msg.textContent='BFS 3D: '+t;};
+ const limpar=()=>{[...box.children].forEach(c=>{if(c!==msg)c.remove();});};
  const btn=(t,c)=>{const b=doc.createElement('button');b.textContent=t;b.style.cssText='margin:10px 6px 0;font:700 14px system-ui,sans-serif;padding:9px 14px;border-radius:9px;border:0;cursor:pointer;color:#fff;background:'+c;box.appendChild(b);return b;};
- const fechar=()=>btn('Fechar','#3a3f45').onclick=()=>box.remove();
- if(!/(^|\.)mercadolivre\.com\.br$/.test(location.hostname)){say('abra o Mercado Livre pelo botão do painel e clique neste favorito lá.');fechar();return;}
- let lista=null;
- for(const src of [location.hash,window.name]){if(Array.isArray(lista)&&lista.length)break;try{const m=String(src||'').match(/bfs3d=([^&#]+)/);if(m)lista=JSON.parse(decodeURIComponent(m[1]));}catch(_){}}
- if(!Array.isArray(lista)||!lista.length){say('carregando a lista de peças do site…');
-  try{const r=await fetch('https://serpacesar.github.io/bfs3d/loja-itens.json?t='+Date.now());const j=await r.json();lista=(j.itens||[]).map(x=>({id:x.id,q:String(x.t||'').replace(/[()\[\]"]/g,' ').replace(/\s+/g,' ').trim()+' 3d'}));}catch(_){}}
- if(!Array.isArray(lista)||!lista.length){say('não consegui carregar a lista de peças. Abra o Mercado Livre pelo botão do painel.');fechar();return;}
- const sa=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ const fechar=()=>{btn('Fechar','#3a3f45').onclick=()=>box.remove();};
+ const ml=/(^|\.)mercadolivre\.com\.br$/.test(location.hostname),sp=/(^|\.)serpapi\.com$/.test(location.hostname);
+ if(!ml&&!sp){say('abra o Mercado Livre ou o SerpApi pelos botões do painel (Preços de mercado) e clique neste favorito lá.');fechar();return;}
+ const lerPk=t=>{const m=String(t||'').match(/bfs3d=([^&#\s]+)/);const o=JSON.parse(m?decodeURIComponent(m[1]):String(t).trim());return Array.isArray(o)?{l:o}:o;};
+ let pk=null;
+ for(const src of [window.name,location.hash]){if(pk)break;try{if(/bfs3d=/.test(src||''))pk=lerPk(src);}catch(_){}}
+ try{if(/bfs3d=/.test(window.name))window.name='';}catch(_){}
+ if((!pk||!Array.isArray(pk.l)||!pk.l.length)&&ml){say('carregando a lista de peças do site…');
+  try{const r=await fetch('https://serpacesar.github.io/bfs3d/loja-itens.json?t='+Date.now());const j=await r.json();pk={l:(j.itens||[]).map(x=>({id:x.id,q:String(x.t||'').replace(/[()\[\]"]/g,' ').replace(/\s+/g,' ').trim()+' 3d'}))};}catch(_){}}
+ if(!pk||!Array.isArray(pk.l)||!pk.l.length||(sp&&!pk.k)){
+  say('não recebi a lista de peças'+(sp?' com a chave do SerpApi':'')+'. No painel, em Preços de mercado > Se algo não funcionar, clique em Copiar lista e cole aqui:');
+  const ta=doc.createElement('textarea');ta.style.cssText='display:block;width:80vw;max-width:640px;height:80px;margin:10px auto 0;color:#000;background:#fff';box.appendChild(ta);
+  const ok=btn('Começar','#2f6fc0');fechar();
+  pk=await new Promise(res=>{ok.onclick=()=>{try{const o=lerPk(ta.value);if(Array.isArray(o.l)&&o.l.length&&(!sp||o.k))res(o);else say('essa lista não serve'+(sp?' (falta a chave do SerpApi; salve a chave no painel)':'')+'.');}catch(_){say('não reconheci a lista. Copie de novo no painel.');}};});
+  limpar();}
+ const lista=pk.l;
+ const sa=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const STOP=new Set('para com sem de da do das dos em no na nos nas um uma e o a os as por the and for with of 3d impressao impresso impressa impressora'.split(' '));
  const kws=q=>[...new Set(sa(q).split(/[^a-z0-9]+/).filter(w=>w.length>=3&&!STOP.has(w)))];
  const slug=q=>sa(q).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
- const preco=c=>{const a=[...c.querySelectorAll('.andes-money-amount')].find(a=>!a.closest('s')&&!/previous/.test(a.className));if(!a)return 0;
-  const f=((a.querySelector('.andes-money-amount__fraction')||{}).textContent||'').replace(/\D/g,''),ct=((a.querySelector('.andes-money-amount__cents')||{}).textContent||'').replace(/\D/g,'');const v=parseFloat(f+'.'+(ct||'0'));return isFinite(v)?v:0;};
- /* anúncios: o Mercado Livre manda os resultados num bloco de dados (polycard) dentro da página; os cartões em HTML ficam como reserva */
+ const DIGITAL=/\bstl\b|arquivo digital|arquivo para|download|\b3mf\b/;
+ /* Mercado Livre: os resultados vêm num bloco de dados (polycard) dentro da página; os cartões em HTML ficam como reserva */
  const anuncios=(html,d)=>{const L=[];
   const SC=[...d.querySelectorAll('script')].map(x=>x.textContent).filter(t=>t.includes('polycard')).sort((a,b)=>b.length-a.length),sc=SC.find(t=>t.includes('optimizedResponse'))||SC[0];
   if(sc){let t=sc;try{const a=sc.indexOf('("'),b=sc.lastIndexOf('")');if(a>=0&&b>a)t=JSON.parse(sc.slice(a+1,b+1));}catch(_){}
    for(const seg of t.split('"polycard"').slice(1)){let ti=(seg.match(/"type":"title","id":"title","title":\{"text":"((?:[^"\\]|\\.)*)"/)||[])[1]||'';try{ti=JSON.parse('"'+ti+'"');}catch(_){}
-    const pm=seg.match(/"current_price":\{"value":([\d.]+)/)||seg.match(/"prc":([\d.]+)/);if(ti&&pm)L.push({t:ti,v:parseFloat(pm[1])});}}
-  if(!L.length)for(const c of d.querySelectorAll('li.ui-search-layout__item, div.poly-card')){if(c.parentElement&&c.parentElement.closest('li.ui-search-layout__item, div.poly-card'))continue;const ti=(c.querySelector('.poly-component__title, .ui-search-item__title, h2, h3')||{}).textContent;if(ti)L.push({t:ti,v:preco(c)});}
+    const pm=seg.match(/"current_price":\{"value":([\d.]+)/)||seg.match(/"prc":([\d.]+)/),id=(seg.match(/"metadata":\{"id":"(MLB\d+)"/)||[])[1]||'',pic=(seg.match(/"pictures":\[\{"id":"([\w-]+)"/)||[])[1]||'';
+    if(ti&&pm)L.push({k:id||ti,t:ti,v:parseFloat(pm[1]),p:pic});}}
+  if(!L.length)for(const c of d.querySelectorAll('li.ui-search-layout__item, div.poly-card')){if(c.parentElement&&c.parentElement.closest('li.ui-search-layout__item, div.poly-card'))continue;
+   const ti=((c.querySelector('.poly-component__title, .ui-search-item__title, h2, h3')||{}).textContent||'').trim();const a=[...c.querySelectorAll('.andes-money-amount')].find(a=>!a.closest('s')&&!/previous/.test(a.className));
+   const f=a?((a.querySelector('.andes-money-amount__fraction')||{}).textContent||'').replace(/\D/g,''):'',ct=a?((a.querySelector('.andes-money-amount__cents')||{}).textContent||'').replace(/\D/g,''):'';const v=parseFloat(f+'.'+(ct||'0'));
+   const img=c.querySelector('img'),pic=((img&&(img.getAttribute('data-src')||img.getAttribute('src')))||'').match(/D_(?:Q_)?NP_(?:2X_)?([\w-]+?)-[A-Z]\.\w+$/);
+   if(ti&&v>0)L.push({k:ti,t:ti,v,p:pic?pic[1]:''});}
   return L;};
- const itens={};let falhas=0,vazias=0,parar=false;
+ const itens={};let falhas=0,vazias=0,parar=false,country=true;
  const stop=btn('Parar','#7a2a1a');stop.onclick=()=>{parar=true;stop.remove();};
- for(let i=0;i<lista.length&&!parar;i++){const it=lista[i];say('pesquisando '+(i+1)+' de '+lista.length+': '+it.q);
-  const url='https://lista.mercadolivre.com.br/'+slug(it.q);
-  try{const r=await fetch(url,{credentials:'include'});const html=await r.text();const d=new DOMParser().parseFromString(html,'text/html');
-   const ads=anuncios(html,d);
-   if(!ads.length){if(/optimizedResponse|Nenhum an[uú]ncio|N[aã]o h[aá] an[uú]ncios|n[aã]o encontramos/i.test(html))itens[it.id]={m:0,n:0,u:url,q:it.q};else{falhas++;vazias++;if(vazias>=4&&!Object.keys(itens).length){say('o Mercado Livre não devolveu resultados. Faça login ou resolva a verificação na página e clique no favorito de novo.');fechar();return;}}}
-   else{vazias=0;const K=kws(it.q),need=Math.min(2,K.length)||1,P=[],vistos=new Set();
-    for(const a of ads){const t=sa(a.t);if(!t||vistos.has(t))continue;vistos.add(t);
-     if(/\bstl\b|arquivo digital|arquivo para/.test(t))continue;if(K.filter(w=>t.includes(w)).length<need)continue;if(a.v>0)P.push(a.v);if(P.length>=20)break;}
-    if(P.length){P.sort((a,b)=>a-b);const md=P[P.length>>1],Q=P.filter(v=>v>=md*.4&&v<=md*2.5),m=Q.reduce((s,v)=>s+v,0)/Q.length;
-     itens[it.id]={m:Math.round(m*100)/100,md:Math.round(md*100)/100,n:Q.length,min:Q[0],max:Q[Q.length-1],u:url,q:it.q};}
-    else itens[it.id]={m:0,n:0,u:url,q:it.q};}
-  }catch(_){falhas++;}
-  await sleep(1200+Math.random()*900);}
+ for(let i=0;i<lista.length&&!parar;i++){const it=lista[i];
+  if(ml){say('Mercado Livre: '+(i+1)+' de '+lista.length+': '+it.q);
+   const url='https://lista.mercadolivre.com.br/'+slug(it.q);
+   try{const r=await fetch(url,{credentials:'include'});const html=await r.text();const d=new DOMParser().parseFromString(html,'text/html');const ads=anuncios(html,d);
+    if(!ads.length){if(/optimizedResponse|Nenhum an[uú]ncio|N[aã]o h[aá] an[uú]ncios|n[aã]o encontramos/i.test(html))itens[it.id]={q:it.q,u:url,c:[]};else{falhas++;vazias++;if(vazias>=4&&!Object.keys(itens).length){say('o Mercado Livre não devolveu resultados. Faça login ou resolva a verificação na página e clique no favorito de novo.');limpar();fechar();return;}}}
+    else{vazias=0;const K=kws(it.q),need=Math.min(2,K.length)||1,vistos=new Set(),C=[];
+     for(const a of ads){const t=sa(a.t);if(!t||vistos.has(a.k)||DIGITAL.test(t))continue;vistos.add(a.k);C.push({k:a.k,t:a.t.slice(0,100),v:a.v,p:a.p,r:K.filter(w=>t.includes(w)).length>=need?1:0});}
+     C.sort((a,b)=>b.r-a.r);itens[it.id]={q:it.q,u:url,c:C.slice(0,12)};}
+   }catch(_){falhas++;}
+   await sleep(1200+Math.random()*900);}
+  else{if(!it.im){itens[it.id]={c:[]};continue;}
+   say('Google Lens: '+(i+1)+' de '+lista.length+': '+it.q.replace(/ 3d$/,''));
+   try{let j;for(let t=0;t<2;t++){const r=await fetch('/search.json?engine=google_lens&hl=pt-BR'+(country?'&country=br':'')+'&url='+encodeURIComponent(it.im)+'&api_key='+encodeURIComponent(pk.k));j=await r.json();if(j&&j.error&&/country/i.test(j.error)&&country){country=false;continue;}break;}
+    if(j.error){if(/api key|invalid|account|plan|run out|limit/i.test(j.error)){say('o SerpApi recusou: '+j.error);limpar();fechar();return;}
+     if(/hasn.t returned any results|no results/i.test(j.error))itens[it.id]={c:[]};else falhas++;}
+    else{const vistos=new Set(),C=[];
+     for(const x of [...(j.exact_matches||[]),...(j.visual_matches||[])]){const pr=x.price||{},v=+pr.extracted_value,cur=String(pr.currency||'')+' '+String(pr.value||'');
+      if(!(v>0)||!/R\$|BRL/i.test(cur))continue;const l=String(x.link||''),t=String(x.title||'');
+      if(!/^https?:\/\//.test(l)||vistos.has(l)||DIGITAL.test(sa(t))||/makerworld|printables|thingiverse|cults3d|thangs|myminifactory|crealitycloud|stlflix/i.test(l))continue;
+      vistos.add(l);C.push({k:l.slice(0,300),t:t.slice(0,100),v,im:String(x.thumbnail||x.image||'').slice(0,500),l:l.slice(0,500),f:String(x.source||'').slice(0,50)});if(C.length>=10)break;}
+     itens[it.id]={c:C};}
+   }catch(_){falhas++;}
+   await sleep(400);}
+ }
  stop.remove();
- const comp=Object.values(itens).filter(x=>x.m>0).length,dados={bfs3d:'mercado',v:1,em:new Date().toISOString(),total:lista.length,falhas,itens};
- say('pronto: '+comp+' de '+lista.length+' peças com preço de mercado'+(falhas?' ('+falhas+' não carregaram)':'')+'.');
+ const fonte=ml?'ml':'lens',com=Object.values(itens).filter(x=>x.c&&x.c.length).length,dados={bfs3d:'mercado',v:2,fonte,em:new Date().toISOString(),total:lista.length,falhas,itens};
+ say('pronto: '+com+' de '+lista.length+' peças com anúncios encontrados'+(falhas?' ('+falhas+' não carregaram)':'')+'. Envie para o painel e revise as fotos.');
  const abrir=btn('Abrir o painel e enviar','#2f6fc0'),copiar=btn('Copiar dados','#1f7a46');fechar();
  abrir.onclick=()=>{const ouvir=ev=>{if(ev.origin===ORIGEM&&ev.data&&ev.data.bfs3d==='pronto'&&ev.source){ev.source.postMessage(dados,ORIGEM);say('dados enviados. Continue no painel.');}};
   window.addEventListener('message',ouvir);const w=window.open(PAINEL+'#mercado','bfs3d-painel');if(!w)say('o navegador bloqueou a nova aba. Libere pop-ups para este site ou use Copiar dados.');};
- copiar.onclick=async()=>{const json=JSON.stringify(dados);try{await navigator.clipboard.writeText(json);say('dados copiados. No painel, em Preços de mercado, cole em Colar os dados manualmente.');}
-  catch(_){const t=doc.createElement('textarea');t.value=json;t.style.cssText='display:block;width:80vw;height:120px;margin-top:10px';box.appendChild(t);t.select();say('copie o texto abaixo (Ctrl+C).');}};
+ copiar.onclick=async()=>{const json=JSON.stringify(dados);try{await navigator.clipboard.writeText(json);say('dados copiados. No painel, em Preços de mercado > Se algo não funcionar, cole na caixa e clique em Ler dados.');}
+  catch(_){const t=doc.createElement('textarea');t.value=json;t.style.cssText='display:block;width:80vw;height:120px;margin-top:10px;color:#000;background:#fff';box.appendChild(t);t.select();say('copie o texto abaixo (Ctrl+C).');}};
 }
 const mkm=$('mkm'),mkbm=$('mk_bm');let PENDMK=null;
-mkbm.href='javascript:void(('+encodeURIComponent(coletorMercadoBFS.toString())+')())';
+mkbm.href='javascript:void(('+encodeURIComponent(coletorBFS.toString())+')())';
 mkbm.addEventListener('click',ev=>{ev.preventDefault();$('mk_msg').textContent='Esse botão não funciona aqui no painel: arraste para a barra de favoritos ou use Copiar código do favorito.';});
-const abrirMk=()=>{$('mk_n').textContent=listaMk().length;mkm.hidden=false;};
+const mkInfo=()=>{const L=listaMk(),d=f=>{let t='';for(const x of L){const m=S.mk[x.id];if(m&&m['e'+f]&&m['e'+f]>t)t=m['e'+f];}return t?'Última busca: '+dataBR(t)+'.':'Ainda não buscado.';};
+ $('mk_n').textContent=L.length;$('mk_dml').textContent=d('ml');$('mk_dlens').textContent=d('lens');$('mk_key').value=S.sk||'';
+ const P=pendentes().length;$('mk_pend').textContent=P?P+' peça'+(P==1?'':'s')+' com anúncios novos para revisar.':'Nada novo para revisar.';$('rv_start').disabled=!P;};
+const abrirMk=()=>{mkInfo();mkm.hidden=false;};
 $('mk_abrir').addEventListener('click',()=>{abrirMk();if(PENDMK)aplicarMk(PENDMK);});
 $('mk_can').addEventListener('click',()=>{mkm.hidden=true;if(location.hash=='#mercado')history.replaceState(null,'',location.pathname);});
 mkm.addEventListener('click',ev=>{if(ev.target===mkm)mkm.hidden=true;});
-$('mk_copy').addEventListener('click',async()=>{const c=mkbm.getAttribute('href'),m=$('mk_msg');try{await navigator.clipboard.writeText(c);m.textContent='Código copiado. Agora crie o favorito e cole no campo do endereço.';}catch(_){m.textContent='Não consegui copiar sozinho. Arraste o botão verde para a barra de favoritos.';}});
-$('mk_ml').addEventListener('click',()=>{const L=listaMk();if(!L.length){$('mk_msg').textContent='Nenhuma peça no site para pesquisar.';return;}
- const j=encodeURIComponent(JSON.stringify(L));window.open('https://lista.mercadolivre.com.br/impressao-3d#bfs3d='+j,'bfs3d='+j);
+$('mk_copy').addEventListener('click',async()=>{const c=mkbm.getAttribute('href'),m=$('mk_msg');try{await navigator.clipboard.writeText(c);m.textContent='Código copiado. Agora crie (ou edite) o favorito e cole no campo do endereço.';}catch(_){m.textContent='Não consegui copiar sozinho. Arraste o botão verde para a barra de favoritos.';}});
+$('mk_ksv').addEventListener('click',()=>{const k=$('mk_key').value.trim();if(k&&!/^[A-Za-z0-9]{20,100}$/.test(k)){$('mk_msg').textContent='Essa chave não parece certa. Copie de novo em serpapi.com > Your Private API Key.';return;}S.sk=k;touch();$('mk_msg').textContent=k?'Chave do SerpApi salva (criptografada).':'Chave do SerpApi apagada.';});
+const pacote=comChave=>'bfs3d='+encodeURIComponent(JSON.stringify(comChave&&S.sk?{l:listaMk(),k:S.sk}:{l:listaMk()}));
+$('mk_ml').addEventListener('click',()=>{if(!listaMk().length){$('mk_msg').textContent='Nenhuma peça no site para pesquisar.';return;}
+ const p=pacote(false);window.open('https://lista.mercadolivre.com.br/impressao-3d#'+p,p);
  $('mk_msg').textContent='Mercado Livre aberto em outra aba. Clique lá no favorito Preços de mercado BFS 3D.';});
+$('mk_sp').addEventListener('click',()=>{if(!S.sk){$('mk_msg').textContent='Cole e salve a chave do SerpApi primeiro.';$('mk_key').focus();return;}if(!listaMk().length){$('mk_msg').textContent='Nenhuma peça no site para pesquisar.';return;}
+ window.open('https://serpapi.com/',pacote(true));
+ $('mk_msg').textContent='SerpApi aberto em outra aba. Clique lá no favorito Preços de mercado BFS 3D (leva uns 3 a 5 minutos).';});
+$('mk_cpl').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(pacote(true));$('mk_msg').textContent='Lista copiada'+(S.sk?' (com a chave do SerpApi)':'')+'. Cole na caixa que o favorito mostrar.';}catch(_){$('mk_msg').textContent='Não consegui copiar.';}});
 function aplicarMk(o){
- if(!o||o.bfs3d!=='mercado'||!o.itens||typeof o.itens!='object'){$('mk_res').innerHTML='<p class="ferr">Não reconheci esses dados. Use o favorito Preços de mercado BFS 3D e depois Copiar dados.</p>';return;}
- const num=v=>{v=+v;return isFinite(v)&&v>=0?Math.round(v*100)/100:0;},url=u=>/^https:\/\/([a-z0-9-]+\.)*mercadolivre\.com\.br\//.test(String(u||''))?String(u):'';
- let com=0,sem=0;
- for(const [id,r] of Object.entries(o.itens)){if(!/^[\w-]{1,40}$/.test(id)||!r)continue;const it={m:num(r.m),md:num(r.md),n:Math.max(0,parseInt(r.n)||0),min:num(r.min),max:num(r.max),u:url(r.u),q:String(r.q||'').slice(0,120)};S.mk[id]=it;if(it.m>0)com++;else sem++;}
- S.mkd=isNaN(new Date(o.em))?new Date().toISOString():o.em;PENDMK=null;refresh();
- $('mk_res').innerHTML=`<p><b>${com}</b> peça${com==1?'':'s'} com preço de mercado${sem?`, <b>${sem}</b> sem anúncios parecidos (use Termo de busca no cartão)`:''}${o.falhas?`, ${o.falhas} não carregaram (rode de novo depois)`:''}. Os preços já aparecem nos cartões.</p>`;
+ const res=$('mk_res');
+ if(!o||o.bfs3d!=='mercado'||!o.itens||typeof o.itens!='object'){res.innerHTML='<p class="ferr">Não reconheci esses dados. Use o favorito Preços de mercado BFS 3D e depois Copiar dados.</p>';return;}
+ if(o.v!==2){PENDMK=null;res.innerHTML='<p class="ferr">Esses dados vieram da versão antiga do favorito. Atualize o favorito (passo 1: Copiar código do favorito e colar no favorito que já existe) e rode a busca de novo.</p>';return;}
+ const f=o.fonte=='lens'?'lens':'ml',str=(v,n)=>String(v??'').slice(0,n),http=u=>/^https?:\/\//i.test(String(u||''))?String(u).slice(0,600):'',num=v=>{v=+v;return isFinite(v)&&v>0?Math.round(v*100)/100:0;};
+ const em=isNaN(new Date(o.em))?new Date().toISOString():o.em;let com=0,sem=0;
+ for(const [id,r] of Object.entries(o.itens)){if(!/^[\w-]{1,40}$/.test(id)||!r)continue;
+  const C=(Array.isArray(r.c)?r.c:[]).slice(0,16).map(c=>f=='ml'?{k:str(c.k,300),t:str(c.t,120),v:num(c.v),p:/^[\w-]{5,80}$/.test(c.p||'')?c.p:'',r:c.r?1:0}:{k:str(c.k,300),t:str(c.t,120),v:num(c.v),im:http(c.im),l:http(c.l),f:str(c.f,60)}).filter(c=>c.k&&c.v>0);
+  const m=S.mk[id]||{};m[f]=C;m['e'+f]=em;if(f=='ml'){if(MLRE.test(String(r.u||'').replace(/^(https:\/\/[^/]+).*$/,'$1')))m.u=String(r.u).slice(0,300);m.q=str(r.q,120);}
+  S.mk[id]=m;if(C.length)com++;else sem++;}
+ S.mkd=em;PENDMK=null;refresh();mkInfo();
+ const P=pendentes().length;
+ res.innerHTML=`<p><b>${FONTE[f]}:</b> ${com} peça${com==1?'':'s'} com anúncios${sem?`, ${sem} sem nada encontrado`:''}${o.falhas?`, ${o.falhas} não carregaram (rode de novo depois)`:''}. ${P?`Agora revise as fotos: <b>${P}</b> peça${P==1?'':'s'} com anúncios novos.`:''}</p>`;
 }
 $('mk_ler').addEventListener('click',()=>{try{aplicarMk(JSON.parse($('mk_t').value));$('mk_t').value='';}catch(_){aplicarMk(null);}});
-window.addEventListener('message',ev=>{if(!MLRE.test(ev.origin)||!ev.data||ev.data.bfs3d!=='mercado')return;PENDMK=ev.data;if(!$('app').hidden){abrirMk();aplicarMk(PENDMK);}});
+window.addEventListener('message',ev=>{if(!(MLRE.test(ev.origin)||ev.origin==='https://serpapi.com')||!ev.data||ev.data.bfs3d!=='mercado')return;PENDMK=ev.data;if(!$('app').hidden){abrirMk();aplicarMk(PENDMK);}});
+
+/* ===== revisão por fotos ===== */
+const revm=$('revm');let RV=null,RVL=[];
+function abrirRev(pid){RV=pid;drawRev();revm.hidden=false;$('rv_g').scrollTop=0;}
+function fecharRev(){revm.hidden=true;RV=null;}
+function drawRev(){
+ const x=ALL().find(d=>d.id==RV);if(!x){fecharRev();return;}
+ const C=cands(RV),R=S.mr[RV]||{},X=S.mx[RV]||{},m=S.mk[RV]||{},st=statsMk(RV),pf=price(x);
+ const velhos=Object.values(R).filter(r=>!C.some(c=>c.k==r.k)).map(r=>({...r,old:1}));
+ const ord=c=>R[c.k]?0:X[c.k]?3:(c.s=='lens'||c.r)?1:2;
+ RVL=[...C,...velhos].sort((a,b)=>ord(a)-ord(b));
+ const im=imgSrc(x),lens=imgLens(x);
+ $('rv_h').innerHTML=`${im?`<img src="${e(im)}" alt="" referrerpolicy="no-referrer">`:''}<div><h2>${e(x.t)}</h2>
+<p>Sua sugestão de venda: <b>${brl(pf)}</b> · Média do mercado: <b>${st.n?brl(st.m):'—'}</b> ${st.n?`(${st.rev?`${st.n} confirmado${st.n==1?'':'s'}`:'automática, ainda não revisada'})`:''}</p>
+<p>Marque <b>Mesma peça</b> só nos anúncios iguais à sua (mesmo modelo, tamanho parecido). Com pelo menos um marcado, a média passa a usar só os marcados.</p>
+<p>${m.u?`<a href="${e(m.u)}" target="_blank" rel="noopener">Ver a busca no Mercado Livre</a> · `:''}${lens?`<a href="${e('https://lens.google.com/uploadbyurl?url='+encodeURIComponent(lens))}" target="_blank" rel="noopener">Ver no Google Lens</a> · `:''}Termo de busca: "${e(termo(x))}"</p></div>`;
+ $('rv_g').innerHTML=RVL.length?RVL.map((c,i)=>{const ok=!!R[c.k],no=!!X[c.k],l=candLink(c),img=candImg(c);
+  return `<div class="rvt${ok?' ok':no?' no':''}">${l?`<a href="${e(l)}" target="_blank" rel="noopener">`:''}${img?`<img loading="lazy" src="${e(img)}" alt="" referrerpolicy="no-referrer">`:'<div style="aspect-ratio:1;background:var(--line)"></div>'}${l?'</a>':''}
+<div class="rvb"><span class="rvs">${c.s=='ml'?'Mercado Livre':'Google Lens · '+e(c.f||'loja')}</span><span class="rvn" title="${e(c.t)}">${e(c.t)}</span><b>${brl(+c.v||0)}</b>${c.old?'<small>de uma busca anterior</small>':''}</div>
+<div class="rva"><button type="button" data-rv="ok" data-i="${i}" aria-pressed="${ok}">✓ Mesma peça</button><button type="button" data-rv="no" data-i="${i}" aria-pressed="${no}">✗ Diferente</button></div></div>`;}).join(''):'<div class="rve">Nenhum anúncio encontrado para esta peça. Ajuste o Termo de busca no cartão ou rode a busca pela foto (Google Lens).</div>';
+ const P=pendentes().filter(p=>p.id!=RV).length;$('rv_next').disabled=!P;$('rv_next').textContent=P?`Próxima peça para revisar (${P}) →`:'Nenhuma outra peça para revisar';
+}
+$('rv_g').addEventListener('click',ev=>{const b=ev.target.closest('button[data-rv]');if(!b)return;const c=RVL[+b.dataset.i];if(!c)return;
+ const R=S.mr[RV]=S.mr[RV]||{},X=S.mx[RV]=S.mx[RV]||{},era=b.getAttribute('aria-pressed')=='true';
+ delete R[c.k];delete X[c.k];
+ if(!era){if(b.dataset.rv=='ok'){const{old,...snap}=c;R[c.k]=snap;}else X[c.k]=1;}
+ if(!Object.keys(R).length)delete S.mr[RV];if(!Object.keys(X).length)delete S.mx[RV];
+ const top=$('rv_g').scrollTop;refresh();drawRev();$('rv_g').scrollTop=top;});
+$('rv_next').addEventListener('click',()=>{const L=pendentes(),i=L.findIndex(p=>p.id==RV),n=L.filter(p=>p.id!=RV)[0]&&(L[(i+1)%L.length].id==RV?L[(i+2)%L.length]:L[(i+1)%L.length]);if(n)abrirRev(n.id);});
+$('rv_can').addEventListener('click',fecharRev);
+revm.addEventListener('click',ev=>{if(ev.target===revm)fecharRev();});
+$('rv_start').addEventListener('click',()=>{const L=pendentes();if(L.length){mkm.hidden=true;abrirRev(L[0].id);}});
 
 /* aviso rápido */
 const toast=$('toast');let undoFn=null,tt;
@@ -670,6 +801,7 @@ $('gr').addEventListener('click',ev=>{const b=ev.target.closest('button[data-act
   else say('Texto atualizado.');}
  else if(a=='lnk')copiarLink(x);
  else if(a=='edt')openForm(x);
+ else if(a=='rev')abrirRev(id);
  else if(a=='mq'){const t=prompt('Termo de busca no Mercado Livre para "'+x.t+'" (deixe vazio para usar o automático):',termo(x));if(t===null)return;const v=t.trim().slice(0,120),old=S.mq[id];
   if(!v||v==termoAuto(x))delete S.mq[id];else S.mq[id]=v;refresh();say(`Termo de busca de "${x.t}" atualizado. Vale na próxima pesquisa de preços.`,()=>{if(old)S.mq[id]=old;else delete S.mq[id];refresh();});}
  else if(a=='pvr'){const old=S.pv[id];delete S.pv[id];refresh();say(`"${x.t}" voltou ao preço calculado (${brl(calc(x))}).`,()=>{S.pv[id]=old;refresh();});}
@@ -704,7 +836,7 @@ const closeForm=()=>{mdl.hidden=true;editing=null;};
 $('add').addEventListener('click',()=>openForm());
 $('fcan').addEventListener('click',closeForm);
 mdl.addEventListener('click',ev=>{if(ev.target===mdl)closeForm();});
-document.addEventListener('keydown',ev=>{if(ev.key!='Escape')return;if(!mdl.hidden)closeForm();if(!$('secm').hidden)$('secm').hidden=true;if(!mkm.hidden)mkm.hidden=true;});
+document.addEventListener('keydown',ev=>{if(ev.key!='Escape')return;if(!mdl.hidden)closeForm();if(!$('secm').hidden)$('secm').hidden=true;if(!$('revm').hidden)fecharRev();else if(!mkm.hidden)mkm.hidden=true;});
 $('f_i').addEventListener('change',ev=>{const f=ev.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const M2=900,sc=Math.min(1,M2/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);imgData=c.toDataURL('image/jpeg',.85);$('f_ip').src=imgData;};im.onerror=()=>{$('ferr').textContent='Não consegui ler essa imagem. Tente JPG ou PNG.';};im.src=rd.result;};rd.readAsDataURL(f);});
 frm.addEventListener('submit',ev=>{ev.preventDefault();
  const num=id=>parseFloat(String($(id).value).replace(',','.'));
@@ -728,12 +860,12 @@ $('rst').addEventListener('click',()=>{P={...P0};drawCfg();stats();draw();touch(
 
 /* cópia de segurança e importação */
 const escm=$('escm');
-$('bak').addEventListener('click',()=>{try{const o=stateObj();delete o.token;const b=new Blob([JSON.stringify(o,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bfs3d-copia-de-seguranca.json';document.body.appendChild(a);a.click();a.remove();escm.textContent='Cópia de segurança baixada (sem a senha e sem o token).';}catch(_){escm.textContent='Não foi possível baixar.';}});
+$('bak').addEventListener('click',()=>{try{const o=stateObj();delete o.token;delete o.sk;const b=new Blob([JSON.stringify(o,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bfs3d-copia-de-seguranca.json';document.body.appendChild(a);a.click();a.remove();escm.textContent='Cópia de segurança baixada (sem a senha, o token e a chave do SerpApi).';}catch(_){escm.textContent='Não foi possível baixar.';}});
 $('imp').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;
  try{const o=JSON.parse(await f.text());
   if(!confirm('Importar substitui as escolhas atuais deste painel. Continuar?')){ev.target.value='';return;}
-  const ns={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{}};
-  if(o.v==2){ns.ex=o.ex||{};ns.hid=o.hid||{};ns.lib=o.lib||{};ns.auto=o.auto||{};ns.ok=o.ok||{};ns.pv=o.pv||{};ns.mk=o.mk||{};ns.mkd=o.mkd||'';ns.mq=o.mq||{};M=o.man||[];IMP=o.imp||[];if(o.P)P={...P0,...o.P};}
+  const ns={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mx:{},sk:S.sk||''};
+  if(o.v==2){ns.ex=o.ex||{};ns.hid=o.hid||{};ns.lib=o.lib||{};ns.auto=o.auto||{};ns.ok=o.ok||{};ns.pv=o.pv||{};ns.mk=limpaMk(o.mk);ns.mkd=o.mkd||'';ns.mq=o.mq||{};ns.mr=o.mr||{};ns.mx=o.mx||{};M=o.man||[];IMP=o.imp||[];if(o.P)P={...P0,...o.P};}
   else{(o.excluidos||[]).forEach(x=>ns.ex[x.id]=x.em||'importado');(o.ocultos_no_site||[]).forEach(x=>ns.hid[x.id]=1);
    if(Array.isArray(o.itens_manuais))M=o.itens_manuais.map((y,i)=>({id:y.id,src:'man',t:y.nome,g:y.categoria,s:y.subcategoria||'',x:y.descricao||'',i:'',idata:(y.imagem||'').startsWith('data:')?y.imagem:'',w:+y.peso_g||0,h:+y.tempo_s||0,cl:+y.cores||1,a:y.ams?1:0,lc:y.licenca||'Verificar',u:y.link||'',c:'BFS 3D',l:0,d:0,p:0,np:1,mn:+y.tempo_s||0,mx:+y.tempo_s||0,pf:'Manual',criado:y.criado||'',o:-1e13+i}));
    if(o.parametros_preco)P={...P0,...o.parametros_preco};}
@@ -806,7 +938,7 @@ const licOkNew=x=>LICOK.has(x.lc);
 $('imp_ok').addEventListener('click',()=>{if(!NOVOS.length)return;const n=NOVOS.length,ocu=NOVOS.filter(x=>licOkNew(x)&&motivoAuto(x));ocu.forEach(x=>{S.hid[x.id]=1;S.auto[x.id]=motivoAuto(x);});IMP=[...NOVOS,...IMP];NOVOS=[];PEND=null;$('imp_res').innerHTML=`<p><b>${n}</b> modelo${n==1?'':'s'} adicionado${n==1?'':'s'}.${ocu.length?` ${ocu.length} ${ocu.length==1?'entrou oculto':'entraram ocultos'} (outro idioma ou personagem ou marca).`:''} Só entram na vitrine os que têm licença de venda e não estão ocultos.</p>`;$('imp_ok').disabled=true;$('imp_ok').textContent='Adicionado';refresh();say(`${n} modelo${n==1?'':'s'} importado${n==1?'':'s'} das curtidas.`);});
 $('imp_ler').addEventListener('click',()=>{try{const o=JSON.parse($('imp_t').value);if(!o||o.bfs3d!=='curtidas')throw 0;PEND=o;mostrarImport(o);}catch(_){$('imp_res').innerHTML='<p class="ferr">Não reconheci esses dados. Use o favorito Coletar curtidas e depois Copiar dados.</p>';}});
 window.addEventListener('message',ev=>{if((ev.origin!==MWORIGIN&&ev.origin!==CCORIGIN)||!ev.data||ev.data.bfs3d!=='curtidas')return;PEND=ev.data;if(!$('app').hidden)mostrarImport(PEND);});
-const pronto=()=>{if(!window.opener)return;for(const o of [MWORIGIN,CCORIGIN,'https://lista.mercadolivre.com.br','https://www.mercadolivre.com.br']){try{window.opener.postMessage({bfs3d:'pronto'},o);}catch(_){}}};
+const pronto=()=>{if(!window.opener)return;for(const o of [MWORIGIN,CCORIGIN,'https://lista.mercadolivre.com.br','https://www.mercadolivre.com.br','https://serpapi.com']){try{window.opener.postMessage({bfs3d:'pronto'},o);}catch(_){}}};
 pronto();window.addEventListener('hashchange',()=>{if(location.hash=='#importar'||location.hash=='#mercado')pronto();});
 document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&!impm.hidden)impm.hidden=true;});
 
@@ -820,7 +952,7 @@ async function loadEnc(){
  if(r2.ok)return await r2.json();
  throw new Error('indisponível');
 }
-function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:s.mk||{},mkd:s.mkd||'',mq:s.mq||{}};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};M.sort((a,b)=>a.o-b.o);}
+function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mx:s.mx||{},sk:s.sk||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};M.sort((a,b)=>a.o-b.o);}
 function abrir(){$('gate').hidden=true;$('app').hidden=false;drawCfg();fromHash();stats();drawChips();draw();if(PEND||location.hash=='#importar'){abrirImp();if(PEND)mostrarImport(PEND);}else if(PENDMK||location.hash=='#mercado'){abrirMk();if(PENDMK)aplicarMk(PENDMK);}}
 async function boot(){
  try{ENC=await loadEnc();}catch(_){gmsg.textContent='Não consegui verificar o acesso agora. Confira a internet e recarregue a página.';return;}
