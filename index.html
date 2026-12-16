@@ -129,22 +129,18 @@ footer{padding-block:26px 44px;color:var(--mut);font-size:13px}
 <script>
 {
 const DATA={"whatsapp": "5531988639628", "endpoint": "https://formsubmit.co/ajax/serpa.cesar@gmail.com", "itens": [{"id": "2759632", "t": "Fluxo Infinito", "c": "PB 3D", "lic": "BY-SA", "g": "Arte e esculturas", "x": "Escultura abstrata de formas fluidas entrelaçadas em volta de uma esfera central.", "w": 159, "cl": 1, "h": 25274, "pr": 39.11, "u": "https://makerworld.com/pt/models/2759632-infinite-flow", "i": "https://makerworld.bblmw.com/makerworld/model/187123128/USec9d21d35fcb89/ko3bgo7d4i/design/0a07fc7e206991da.png?x-oss-process=image/resize,w_480/format,webp"}, {"id": "2921919", "t": "Lançador de Discos \"UNITY\"", "c": "Iv Lu", "lic": "BY-SA", "g": "Brinquedos e jogos", "x": "Lançador 100% PETG, sem molas de metal nem elásticos, com ação de blowback.", "w": 248, "cl": 4, "h": 52185, "pr": 58.05, "u": "https://makerworld.com/pt/models/2921919-disk-shooter-unity-toy-gun", "i": "https://makerworld.bblmw.com/makerworld/model/USd60b9c55358391/design/71bba0c8ccb937d2.png?x-oss-process=image/resize,w_480/format,webp"}, {"id": "3275718", "t": "Mini Jesus – TioLira", "c": "Diego Lira", "lic": "BY-ND", "g": "Arte e esculturas", "x": "Mini Jesus simples e fácil de imprimir, com poucas cores; bom para lembrancinhas.", "w": 69, "cl": 5, "h": 21973, "pr": 23.34, "u": "https://makerworld.com/pt/models/3275718-mini-jesus-tiolira", "i": "https://makerworld.bblmw.com/makerworld/model/US25e20dc1c1e16d/design/f56d077d18cb34c1.jpeg?x-oss-process=image/resize,w_480/format,webp"}]};
-const IT=DATA.itens;
+let IT=[],byId={};
 const $=id=>document.getElementById(id);
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=n=>'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const byId=Object.fromEntries(IT.map(x=>[x.id,x]));
 const SK='bfs3dCarrinho';
-let C={};try{const v=JSON.parse(localStorage.getItem(SK)||'{}');for(const k in v)if(byId[k]&&v[k].q>0)C[k]={q:Math.min(99,v[k].q|0),o:String(v[k].o||'').slice(0,120)}}catch(_){}
+let C={};try{const v=JSON.parse(localStorage.getItem(SK)||'{}');for(const k in v)if(v[k]&&v[k].q>0)C[k]={q:Math.min(99,v[k].q|0),o:String(v[k].o||'').slice(0,120)}}catch(_){}
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(C))}catch(_){}};
 const LIC_TXT={'BY':'CC BY','BY-SA':'CC BY-SA','BY-ND':'CC BY-ND','CC0':'CC0'};
 
 /* vitrine */
-let cat='Todas';
-const cats=['Todas',...[...new Set(IT.map(x=>x.g))].sort((a,b)=>IT.filter(x=>x.g==b).length-IT.filter(x=>x.g==a).length)];
+let cat='Todas',cats=['Todas'];
 const ch=$('ch'),q=$('q');
-if(cats.length>2){ch.hidden=false;}
-if(IT.length>8){q.hidden=false;}
 const drawChips=()=>{ch.innerHTML=cats.map(c=>`<button type="button" data-c="${e(c)}" aria-pressed="${c==cat}">${e(c)}</button>`).join('');};
 ch.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;cat=b.dataset.c;drawChips();draw();});
 const credit=x=>x.c?`<span class="cr">Modelo de ${e(x.c)}${LIC_TXT[x.lic]?` · ${LIC_TXT[x.lic]}`:''}${x.u?` · <a href="${e(x.u)}" target="_blank" rel="noopener">modelo original</a>`:''}</span>`:'';
@@ -153,7 +149,7 @@ function draw(){
  const t=q.value.trim().toLowerCase();
  const r=IT.filter(x=>(cat=='Todas'||x.g==cat)&&(!t||(x.t+' '+x.x+' '+x.g).toLowerCase().includes(t)));
  $('cn').textContent=r.length+(r.length==1?' peça':' peças');
- $('gr').innerHTML=r.length?r.map(card).join(''):'<div class="empty">Nenhuma peça encontrada. Tente outra busca ou categoria.</div>';
+ $('gr').innerHTML=r.length?r.map(card).join(''):IT.length?'<div class="empty">Nenhuma peça encontrada. Tente outra busca ou categoria.</div>':'<div class="empty">Estamos preparando as primeiras peças. Volte em breve.</div>';
 }
 q.addEventListener('input',draw);
 $('gr').addEventListener('click',ev=>{const b=ev.target.closest('[data-add]');if(!b)return;const id=b.dataset.add;C[id]=C[id]||{q:0,o:''};C[id].q=Math.min(99,C[id].q+1);save();badge();say(`"${byId[id].t}" foi para o carrinho.`);});
@@ -195,6 +191,16 @@ $('df').addEventListener('submit',ev=>{ev.preventDefault();
  say('Abrimos o WhatsApp com o seu pedido. Se não abriu, tente de novo.');
 });
 
-drawChips();draw();badge();
+function setItems(list){
+ IT=list;byId=Object.fromEntries(IT.map(x=>[x.id,x]));
+ for(const k of Object.keys(C))if(!byId[k])delete C[k];save();
+ cats=['Todas',...[...new Set(IT.map(x=>x.g))].sort((a,b)=>IT.filter(x=>x.g==b).length-IT.filter(x=>x.g==a).length)];
+ if(!cats.includes(cat))cat='Todas';
+ ch.hidden=!(cats.length>2);q.hidden=!(IT.length>8);
+ drawChips();draw();badge();
+}
+setItems(DATA.itens);
+/* a vitrine vem do arquivo loja-itens.json, que o painel atualiza; a lista embutida é só reserva */
+fetch('loja-itens.json?t='+(Date.now()/60000|0),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.itens))setItems(j.itens);}).catch(()=>{});
 }
 </script></body></html>
