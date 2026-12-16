@@ -51,6 +51,14 @@ main{padding:20px}
 .act .on:hover{background:#255a9e}
 .act .hd.on{background:#c62828;border-color:#c62828;color:#fff}
 .act .hd.on:hover{background:#a81f1f}
+.qf{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.qf button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 8px 0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.qf button b{font-size:13px;min-width:26px;padding:3px 8px;border-radius:99px;background:light-dark(#e8ecf0,#2a3238);text-align:center}
+.qf button:hover{background:light-dark(#eef1f4,#232a30)}
+.qf button[aria-pressed=true]{color:#fff}
+.qf #q_oc[aria-pressed=true]{background:#c62828;border-color:#c62828}
+.qf #q_li[aria-pressed=true]{background:var(--g);border-color:var(--g)}
+.qf button[aria-pressed=true] b{background:rgba(255,255,255,.28)}
 .addb{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--acc);color:#fff;cursor:pointer}
 .addb:hover{filter:brightness(1.08)}
 .badges{position:absolute;right:10px;top:10px;display:flex;gap:6px;align-items:center}
@@ -186,15 +194,16 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 </div></header>
 <nav class="tabs"><div class="w chips" id="ch" role="tablist" aria-label="Categorias"></div></nav>
 <div class="bar"><div class="w">
+<div class="qf" role="group" aria-label="Filtros rápidos"><button type="button" id="q_oc" aria-pressed="false">Ocultos <b id="n_oc">0</b></button><button type="button" id="q_li" aria-pressed="false">Com licença para vender <b id="n_li">0</b></button></div>
 <div class="row"><input id="q" type="search" placeholder="Buscar por nome, criador ou descrição…" aria-label="Buscar">
 <select id="so" aria-label="Ordenar"><option value="0">Ordem das curtidas</option><option value="l">Mais curtidos</option><option value="d">Mais baixados</option><option value="p">Mais impressos</option><option value="t">Nome (A–Z)</option><option value="v">Menor preço de venda</option><option value="V">Maior preço de venda</option><option value="h">Mais rápidos de imprimir</option><option value="H">Mais demorados</option></select>
 <select id="tf" aria-label="Tempo de impressão"><option value="">Qualquer tempo</option><option value="0-3600">Até 1 h</option><option value="3600-10800">1 a 3 h</option><option value="10800-28800">3 a 8 h</option><option value="28800-1e9">Mais de 8 h</option></select>
 <select id="af" aria-label="AMS"><option value="">Com ou sem AMS</option><option value="0">Só sem AMS</option></select>
-<select id="lf" aria-label="Licença"><option value="">Qualquer licença</option><option value="ok">Livres para venda</option><option value="no">Exigem licença comercial</option></select>
+<select id="lf" aria-label="Licença"><option value="">Qualquer licença</option><option value="ok">Com licença para vender</option><option value="lib">Licença comercial informada por mim</option><option value="no">Exigem licença comercial</option></select>
 <select id="sf" aria-label="Origem"><option value="">Todas as origens</option><option value="mw">Só do MakerWorld</option><option value="cc">Só do Creality Cloud</option><option value="man">Só inseridos manualmente</option></select>
 <button type="button" id="add" class="addb">+ Inserir item manual</button>
 <button type="button" id="imp_abrir" class="addb" style="background:var(--g)">Importar curtidas</button>
-<select id="vf" aria-label="Visibilidade no site"><option value="">No site e fora do site</option><option value="v">Só no site</option><option value="o">Só fora do site</option></select></div>
+<select id="vf" aria-label="Visibilidade no site"><option value="">No site e fora do site</option><option value="v">Só no site</option><option value="h">Só ocultos</option><option value="o">Só fora do site (ocultos ou sem licença)</option></select></div>
 </div></div>
 <section class="w cfg"><details id="cfgd"><summary>Parâmetros de preço <span id="cfgs"></span></summary>
 <div class="cg" id="cg"></div><p class="cn2">Fórmula da sua calculadora: filamento + seu tempo (valor da hora × horas de impressão) + energia + desgaste + acabamento + pintura + embalagem = custo; preço de venda = custo × (1 + margem). Ao mudar um valor, todos os preços se atualizam e ficam salvos no painel (criptografados).</p>
@@ -345,7 +354,7 @@ ch.addEventListener('keydown',ev=>{if(!['ArrowRight','ArrowLeft'].includes(ev.ke
 const fromHash=()=>{const h=location.hash.slice(1);cat=tabs().find(c=>slug(c)==h)||'Todos';};
 window.addEventListener('hashchange',()=>{fromHash();drawChips();draw();});
 
-const q=$('q'),so=$('so'),tf=$('tf'),af=$('af'),vf=$('vf'),lf=$('lf'),sf=$('sf');
+const q=$('q'),so=$('so'),tf=$('tf'),af=$('af'),vf=$('vf'),lf=$('lf'),sf=$('sf'),qOc=$('q_oc'),qLi=$('q_li');
 function card(x){
  const off=isHid(x)&&!isEx(x),man=x.src=='man';
  const src=man?`<span class="src man" title="Inserido manualmente">${IC_MAN}Manual</span>`:x.src=='cc'?`<span class="src cc" title="Importado do Creality Cloud">${IC_CC}Creality</span>`:`<span class="src mw" title="Importado do MakerWorld">${IC_MW}MakerWorld</span>`;
@@ -370,16 +379,20 @@ function draw(){
  let r=(cat==EXT?ALL().filter(isEx):V().filter(x=>cat=='Todos'||x.g==cat)).filter(x=>!t||(x.t+' '+(x.c||'')+' '+x.x+' '+(x.s||'')).toLowerCase().includes(t));
  if(tf.value){const[a,b]=tf.value.split('-').map(Number);r=r.filter(x=>x.h>a&&x.h<=b||(a==0&&x.h<=b));}
  if(af.value==='0')r=r.filter(x=>!x.a);
- if(vf.value&&cat!=EXT)r=r.filter(x=>vf.value=='v'?shopVis(x):!shopVis(x));
- if(lf.value)r=r.filter(x=>lf.value=='ok'?licOk(x):!licOk(x));
+ if(vf.value&&cat!=EXT)r=r.filter(x=>vf.value=='v'?shopVis(x):vf.value=='h'?isHid(x):!shopVis(x));
+ if(lf.value)r=r.filter(x=>lf.value=='ok'?licOk(x):lf.value=='lib'?!!S.lib[x.id]:!licOk(x));
+ qOc.setAttribute('aria-pressed',String(vf.value=='h'));qLi.setAttribute('aria-pressed',String(lf.value=='ok'));
+ const VV=V();$('n_oc').textContent=VV.filter(isHid).length;$('n_li').textContent=VV.filter(licOk).length;
  if(sf.value)r=r.filter(x=>x.src==sf.value);
  const s=so.value;
  r.sort(s=='v'?(a,b)=>sell(a)-sell(b):s=='V'?(a,b)=>sell(b)-sell(a):s=='0'?(a,b)=>a.o-b.o:s=='t'?(a,b)=>a.t.localeCompare(b.t,'pt'):s=='h'?(a,b)=>a.h-b.h:s=='H'?(a,b)=>b.h-a.h:(a,b)=>(b[s]||0)-(a[s]||0));
  $('ctt').textContent=cat=='Todos'?'Todos os modelos':cat==EXT?'Excluídos do catálogo':cat;
  $('cn').textContent=r.length+(r.length==1?' modelo':' modelos');
- $('gr').innerHTML=r.length?r.map(card).join(''):'<div class="empty">Nenhum modelo encontrado.</div>';
+ $('gr').innerHTML=r.length?r.map(card).join(''):'<div class="empty">Nenhum modelo encontrado com esses filtros.</div>';
 }
 q.addEventListener('input',draw);[so,tf,af,vf,lf,sf].forEach(el=>el.addEventListener('change',draw));
+qOc.addEventListener('click',()=>{vf.value=vf.value=='h'?'':'h';draw();});
+qLi.addEventListener('click',()=>{lf.value=lf.value=='ok'?'':'ok';draw();});
 
 /* aviso rápido */
 const toast=$('toast');let undoFn=null,tt;
