@@ -314,7 +314,7 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <div id="mk_res" class="mkr" role="status"></div>
 <div class="fa"><button type="button" id="mk_can">Fechar</button></div></div></div>
 <div class="mdl" id="revm" hidden><div class="frm rev"><div class="rvh" id="rv_h"></div><div class="rvg" id="rv_g"></div>
-<div class="fa"><button type="button" id="rv_next">Próxima peça para revisar →</button><button type="button" class="pri" id="rv_can">Concluir</button></div></div></div>
+<div class="fa"><button type="button" id="rv_can">Fechar</button><button type="button" class="pri" id="rv_next">Próxima peça →</button></div></div></div>
 <div class="toast" id="toast" hidden role="status"><span id="tmsg"></span><button type="button" id="undo">Desfazer</button></div>
 <div class="mdl" id="secm" hidden><form class="frm" id="secf" novalidate><h2>Segurança</h2><p class="cn2" style="margin:0">Deixe em branco o que não quiser trocar.</p>
 <div class="fg"><label class="full">Nova senha (mínimo de 12 caracteres)<input type="password" id="s_pw" autocomplete="new-password"></label><label class="full">Repita a nova senha<input type="password" id="s_pw2" autocomplete="new-password"></label><label class="full">Novo token do GitHub<input type="password" id="s_tk" autocomplete="off"></label></div>
@@ -774,7 +774,7 @@ function drawRev(){
   return `<div class="rvt${ok?' ok':no?' no':''}">${l?`<a href="${e(l)}" target="_blank" rel="noopener">`:''}${img?`<img loading="lazy" src="${e(img)}" alt="" referrerpolicy="no-referrer">`:'<div style="aspect-ratio:1;background:var(--line)"></div>'}${l?'</a>':''}
 <div class="rvb"><span class="rvs">${c.s=='ml'?'Mercado Livre':'Google Lens · '+e(c.f||'loja')}</span><span class="rvn" title="${e(c.t)}">${e(c.t)}</span><b>${brl(+c.v||0)}</b>${c.old?'<small>de uma busca anterior</small>':''}</div>
 <div class="rva"><button type="button" data-rv="ok" data-i="${i}" aria-pressed="${ok}">✓ Mesma peça</button><button type="button" data-rv="no" data-i="${i}" aria-pressed="${no}">✗ Diferente</button></div></div>`;}).join(''):'<div class="rve">Nenhum anúncio encontrado para esta peça. Ajuste o Termo de busca no cartão ou rode a busca pela foto (Google Lens).</div>';
- const P=pendentes().filter(p=>p.id!=RV).length;$('rv_next').disabled=!P;$('rv_next').textContent=P?`Próxima peça para revisar (${P}) →`:'Nenhuma outra peça para revisar';
+ const P=pendentes().filter(p=>p.id!=RV).length;$('rv_next').textContent=P?`Próxima peça → (faltam ${P})`:'Concluir revisão';
 }
 $('rv_g').addEventListener('click',ev=>{const b=ev.target.closest('button[data-rv]');if(!b)return;const c=RVL[+b.dataset.i];if(!c)return;
  const R=S.mr[RV]=S.mr[RV]||{},X=S.mx[RV]=S.mx[RV]||{},era=b.getAttribute('aria-pressed')=='true';
@@ -782,7 +782,7 @@ $('rv_g').addEventListener('click',ev=>{const b=ev.target.closest('button[data-r
  if(!era){if(b.dataset.rv=='ok'){const{old,...snap}=c;R[c.k]=snap;}else X[c.k]=1;}
  if(!Object.keys(R).length)delete S.mr[RV];if(!Object.keys(X).length)delete S.mx[RV];
  const top=$('rv_g').scrollTop;refresh();drawRev();$('rv_g').scrollTop=top;});
-$('rv_next').addEventListener('click',()=>{const L=pendentes(),i=L.findIndex(p=>p.id==RV),n=L.filter(p=>p.id!=RV)[0]&&(L[(i+1)%L.length].id==RV?L[(i+2)%L.length]:L[(i+1)%L.length]);if(n)abrirRev(n.id);});
+$('rv_next').addEventListener('click',()=>{if(!pendentes().filter(p=>p.id!=RV).length){fecharRev();say('Revisão concluída.');return;}const L=pendentes(),i=L.findIndex(p=>p.id==RV),n=L.filter(p=>p.id!=RV)[0]&&(L[(i+1)%L.length].id==RV?L[(i+2)%L.length]:L[(i+1)%L.length]);if(n)abrirRev(n.id);});
 $('rv_can').addEventListener('click',fecharRev);
 revm.addEventListener('click',ev=>{if(ev.target===revm)fecharRev();});
 $('rv_start').addEventListener('click',()=>{const L=pendentes();if(L.length){mkm.hidden=true;abrirRev(L[0].id);}});
