@@ -53,7 +53,7 @@ h3{margin:0;font-size:18px;line-height:1.25}
 h3 a{color:inherit;text-decoration:none}
 h3 a:hover{text-decoration:underline}
 .ds{margin:0;font-size:14.5px;opacity:.9;flex:1}
-.buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+.buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
 .buy .btn{flex:1 1 170px}
 .pr{font-size:22px;font-weight:800;color:var(--acc-d);white-space:nowrap}
 @media (prefers-color-scheme:dark){.pr{color:#f5a25a}}
@@ -171,7 +171,7 @@ const ORD={d:(a,b)=>(b.d||0)-(a.d||0),p:(a,b)=>a.pr-b.pr,P:(a,b)=>b.pr-a.pr,t:(a
 const drawChips=()=>{ch.innerHTML=cats.map(c=>`<button type="button" data-c="${e(c)}" aria-pressed="${c==cat}">${e(c)}</button>`).join('');};
 ch.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;cat=b.dataset.c;drawChips();draw();});
 const href=x=>'?p='+encodeURIComponent(x.id);
-const card=x=>`<article class="card"><a class="img" href="${href(x)}" data-p="${e(x.id)}" tabindex="-1" aria-hidden="true">${x.i?`<img loading="lazy" src="${e(x.i)}" alt="" referrerpolicy="no-referrer">`:''}</a><div class="bd"><span class="tag">${e(x.g)}</span><h3><a href="${href(x)}" data-p="${e(x.id)}">${e(x.t)}</a></h3><p class="ds">${e(x.x)}</p><div class="buy"><span class="pr">${brl(x.pr)}<small>por unidade</small></span><button type="button" class="btn" data-add="${e(x.id)}" aria-label="Adicionar ${e(x.t)} ao carrinho">Adicionar ao carrinho</button></div></div></article>`;
+const card=x=>`<article class="card"><a class="img" href="${href(x)}" data-p="${e(x.id)}" tabindex="-1" aria-hidden="true"${x.x&&x.x!=x.t?` title="${e(x.x)}"`:''}>${x.i?`<img loading="lazy" src="${e(x.i)}" alt="" referrerpolicy="no-referrer">`:''}</a><div class="bd"><span class="tag">${e(x.g)}</span><h3><a href="${href(x)}" data-p="${e(x.id)}">${e(x.t)}</a></h3><div class="buy"><span class="pr">${brl(x.pr)}<small>por unidade</small></span><button type="button" class="btn" data-add="${e(x.id)}" aria-label="Adicionar ${e(x.t)} ao carrinho">Adicionar ao carrinho</button></div></div></article>`;
 function draw(){
  const t=q.value.trim().toLowerCase();
  const r=IT.filter(x=>(cat=='Todas'||x.g==cat)&&(!t||(x.t+' '+x.x+' '+x.g).toLowerCase().includes(t))).sort(ORD[so.value]||ORD.d);
