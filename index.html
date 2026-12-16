@@ -25,6 +25,7 @@ header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5p
 .cartb{margin-left:auto;position:relative;font:inherit;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:12px;min-height:46px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;gap:9px}
 .cartb:hover{background:rgba(255,255,255,.2)}
 .cartb svg{width:22px;height:22px}
+@media (max-width:520px){.cartb .cx{display:none}}
 .cartb .n{min-width:24px;height:24px;border-radius:99px;background:var(--acc);color:#fff;font-size:13px;display:grid;place-items:center;padding:0 6px}
 .cartb .n[data-z="1"]{background:rgba(255,255,255,.25)}
 body.ad:not(.vd) .cartb{display:none}
@@ -126,8 +127,8 @@ body.ad header.top{padding-block:16px 22px}
 </style></head><body>
 <header class="top"><div class="w">
 <div class="bar"><a class="brand" href="./" data-home aria-label="BFS 3D, início"><img src="logo.svg" alt="" width="52" height="68"><b>BFS <i>3D</i></b></a>
-<button type="button" class="cartb" id="abrir" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L20 8H6.3"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>Carrinho <span class="n" id="nq" data-z="1">0</span></button></div>
-<div class="hero"><h1>Peças impressas em 3D, feitas sob encomenda</h1><p>Escolha as peças, monte o carrinho e finalize pelo WhatsApp. Combinamos cores e prazo na conversa.</p></div>
+<button type="button" class="cartb" id="abrir" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18l-1.7 9.1a2 2 0 0 1-2 1.6H6.7a2 2 0 0 1-2-1.6z"/><path d="M7.5 10 11 4M16.5 10 13 4"/><path d="M9.5 14v3.5M14.5 14v3.5"/></svg><span>Cesta<span class="cx"> de encomendas</span></span> <span class="n" id="nq" data-z="1">0</span></button></div>
+<div class="hero"><h1>Peças impressas em 3D, feitas sob encomenda</h1><p>Escolha as peças, monte a sua cesta de encomendas e envie pelo WhatsApp. Combinamos cores e prazo na conversa.</p></div>
 </div></header>
 <main class="w" id="vit">
 <div class="tools"><div class="chips" id="ch" hidden></div><input id="q" type="search" placeholder="Buscar peça" aria-label="Buscar peça" hidden><select id="so" aria-label="Ordenar peças" hidden><option value="d">Mais baixados</option><option value="p">Menor preço</option><option value="P">Maior preço</option><option value="t">Nome (A–Z)</option></select></div>
@@ -135,21 +136,21 @@ body.ad header.top{padding-block:16px 22px}
 <div class="grid" id="gr"></div>
 </main>
 <main class="w anu" id="anu" hidden></main>
-<div class="how" id="how"><p><b>Tudo é feito sob encomenda.</b> Não temos estoque: cada peça é impressa depois do seu pedido. O valor do carrinho é uma estimativa e o valor final é confirmado pelo WhatsApp.</p></div>
+<div class="how" id="how"><p><b>Tudo é feito sob encomenda.</b> Não temos estoque: cada peça é impressa depois do seu pedido. O valor da cesta é uma estimativa e o valor final é confirmado pelo WhatsApp.</p></div>
 <footer class="w"><p>Os modelos 3D são criações de terceiros, usados conforme a licença de cada um.</p><p id="cr" hidden></p><details class="crl" id="crl" hidden><summary>Créditos dos modelos</summary><ul id="crul"></ul></details></footer>
 
 <div class="ov" id="ov" hidden></div>
 <aside class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="dt" hidden>
-<div class="dh"><h2 id="dt">Seu carrinho</h2><button type="button" class="x" id="fechar">Fechar</button></div>
+<div class="dh"><h2 id="dt">Sua cesta de encomendas</h2><button type="button" class="x" id="fechar">Fechar</button></div>
 <div class="db" id="db"></div>
 <form class="df" id="df" novalidate>
 <div class="tt"><span>Total estimado</span><b id="tot">R$ 0,00</b></div>
 <label>Seu nome<input id="nome" autocomplete="name" maxlength="80"></label>
-<label>Observações para o pedido (opcional)<textarea id="geral" maxlength="400" placeholder="Cores desejadas, prazo, endereço de entrega…"></textarea></label>
+<label>Observações para a encomenda (opcional)<textarea id="geral" maxlength="400" placeholder="Cores desejadas, prazo, endereço de entrega…"></textarea></label>
 <p class="er" id="er" role="alert"></p>
-<button type="submit" class="btn zap">Finalizar pelo WhatsApp</button>
-<button type="button" class="btn sec" id="limpar">Esvaziar carrinho</button>
-<p class="nt">Ao finalizar, abrimos o WhatsApp com o pedido pronto para enviar.</p>
+<button type="submit" class="btn zap">Enviar a encomenda pelo WhatsApp</button>
+<button type="button" class="btn sec" id="limpar">Esvaziar a cesta</button>
+<p class="nt">Ao enviar, abrimos o WhatsApp com a encomenda pronta. Pode ser para você ou para presentear alguém.</p>
 </form>
 </aside>
 <div class="toast" id="toast" hidden role="status"></div>
@@ -171,7 +172,7 @@ const ORD={d:(a,b)=>(b.d||0)-(a.d||0),p:(a,b)=>a.pr-b.pr,P:(a,b)=>b.pr-a.pr,t:(a
 const drawChips=()=>{ch.innerHTML=cats.map(c=>`<button type="button" data-c="${e(c)}" aria-pressed="${c==cat}">${e(c)}</button>`).join('');};
 ch.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;cat=b.dataset.c;drawChips();draw();});
 const href=x=>'?p='+encodeURIComponent(x.id);
-const card=x=>`<article class="card"><a class="img" href="${href(x)}" data-p="${e(x.id)}" tabindex="-1" aria-hidden="true"${x.x&&x.x!=x.t?` title="${e(x.x)}"`:''}>${x.i?`<img loading="lazy" src="${e(x.i)}" alt="" referrerpolicy="no-referrer">`:''}</a><div class="bd"><span class="tag">${e(x.g)}</span><h3><a href="${href(x)}" data-p="${e(x.id)}">${e(x.t)}</a></h3><div class="buy"><span class="pr">${brl(x.pr)}<small>por unidade</small></span><button type="button" class="btn" data-add="${e(x.id)}" aria-label="Adicionar ${e(x.t)} ao carrinho">Adicionar ao carrinho</button></div></div></article>`;
+const card=x=>`<article class="card"><a class="img" href="${href(x)}" data-p="${e(x.id)}" tabindex="-1" aria-hidden="true"${x.x&&x.x!=x.t?` title="${e(x.x)}"`:''}>${x.i?`<img loading="lazy" src="${e(x.i)}" alt="" referrerpolicy="no-referrer">`:''}</a><div class="bd"><span class="tag">${e(x.g)}</span><h3><a href="${href(x)}" data-p="${e(x.id)}">${e(x.t)}</a></h3><div class="buy"><span class="pr">${brl(x.pr)}<small>por unidade</small></span><button type="button" class="btn" data-add="${e(x.id)}" aria-label="Adicionar ${e(x.t)} à cesta de encomendas">Adicionar à cesta de encomendas</button></div></div></article>`;
 function draw(){
  const t=q.value.trim().toLowerCase();
  const r=IT.filter(x=>(cat=='Todas'||x.g==cat)&&(!t||(x.t+' '+x.x+' '+x.g).toLowerCase().includes(t))).sort(ORD[so.value]||ORD.d);
@@ -179,7 +180,7 @@ function draw(){
  $('gr').innerHTML=r.length?r.map(card).join(''):IT.length?'<div class="empty">Nenhuma peça encontrada. Tente outra busca ou categoria.</div>':'<div class="empty">Estamos preparando as primeiras peças. Volte em breve.</div>';
 }
 q.addEventListener('input',draw);so.addEventListener('change',draw);
-const addH=ev=>{const b=ev.target.closest('[data-add]');if(!b)return;const id=b.dataset.add;if(!byId[id])return;C[id]=C[id]||{q:0,o:''};C[id].q=Math.min(99,C[id].q+1);save();badge();say(`"${byId[id].t}" foi para o carrinho.`);};
+const addH=ev=>{const b=ev.target.closest('[data-add]');if(!b)return;const id=b.dataset.add;if(!byId[id])return;C[id]=C[id]||{q:0,o:''};C[id].q=Math.min(99,C[id].q+1);save();badge();say(`"${byId[id].t}" foi para a cesta de encomendas.`);};
 $('gr').addEventListener('click',addH);$('anu').addEventListener('click',addH);
 
 /* anúncio: cada peça do catálogo tem um link (?p=código). As peças da vitrine mostram preço e carrinho;
@@ -203,7 +204,7 @@ function anuncio(x){
  const venda=!!byId[x.id];
  const img=x.i?`<img src="${e(big(x.i))}" data-fb="${e(x.i)}" alt="${e(x.t)}" referrerpolicy="no-referrer">`:'';
  const acao=venda
-  ?`<p class="ds">${e(x.x)}</p><div class="buy"><span class="pr">${brl(x.pr)}<small>por unidade</small></span><button type="button" class="btn" data-add="${e(x.id)}" aria-label="Adicionar ${e(x.t)} ao carrinho">Adicionar ao carrinho</button></div>`
+  ?`<p class="ds">${e(x.x)}</p><div class="buy"><span class="pr">${brl(x.pr)}<small>por unidade</small></span><button type="button" class="btn" data-add="${e(x.id)}" aria-label="Adicionar ${e(x.t)} à cesta de encomendas">Adicionar à cesta de encomendas</button></div>`
   :`<p class="ds cs">Consulte disponibilidade</p><a class="btn zap" href="${e(wa(`Olá, BFS 3D! Tenho interesse neste modelo e queria saber a disponibilidade:\n\n*${x.t}*\n${abs(x)}`))}" target="_blank" rel="noopener">Consultar pelo WhatsApp</a><p class="nt">Cada peça é impressa sob encomenda.</p>`;
  return `${voltar}<div class="pg"><div class="img">${img}</div><div class="pgi"><span class="tag">${e(x.g)}</span><h1 id="ah" tabindex="-1">${e(x.t)}</h1>${acao}</div></div>`;
 }
@@ -236,7 +237,7 @@ const badge=()=>{const n=$('nq');n.textContent=qtd();n.dataset.z=qtd()?'0':'1';i
 let tt;const say=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600);};
 function drawCart(){
  const ks=Object.keys(C);
- $('db').innerHTML=ks.length?ks.map(k=>{const x=byId[k],l=C[k];return `<div class="li">${x.i?`<img src="${e(x.i)}" alt="" referrerpolicy="no-referrer">`:'<span></span>'}<div><h4>${e(x.t)}</h4><div class="r"><span class="qt"><button type="button" data-m="${e(k)}" aria-label="Diminuir quantidade de ${e(x.t)}">−</button><span aria-live="polite">${l.q}</span><button type="button" data-p="${e(k)}" aria-label="Aumentar quantidade de ${e(x.t)}">+</button></span><span class="sb">${brl(x.pr*l.q)}</span><button type="button" class="rm" data-r="${e(k)}">Remover</button></div></div><input data-o="${e(k)}" value="${e(l.o)}" maxlength="120" placeholder="Cor ou observação desta peça" aria-label="Cor ou observação de ${e(x.t)}"></div>`}).join(''):'<div class="empty">O carrinho está vazio. Escolha uma peça para começar.</div>';
+ $('db').innerHTML=ks.length?ks.map(k=>{const x=byId[k],l=C[k];return `<div class="li">${x.i?`<img src="${e(x.i)}" alt="" referrerpolicy="no-referrer">`:'<span></span>'}<div><h4>${e(x.t)}</h4><div class="r"><span class="qt"><button type="button" data-m="${e(k)}" aria-label="Diminuir quantidade de ${e(x.t)}">−</button><span aria-live="polite">${l.q}</span><button type="button" data-p="${e(k)}" aria-label="Aumentar quantidade de ${e(x.t)}">+</button></span><span class="sb">${brl(x.pr*l.q)}</span><button type="button" class="rm" data-r="${e(k)}">Remover</button></div></div><input data-o="${e(k)}" value="${e(l.o)}" maxlength="120" placeholder="Cor ou observação desta peça" aria-label="Cor ou observação de ${e(x.t)}"></div>`}).join(''):'<div class="empty">A cesta de encomendas está vazia. Escolha uma peça para começar.</div>';
  $('tot').textContent=brl(total());
  $('df').querySelector('.zap').disabled=!ks.length;
 }
@@ -256,14 +257,14 @@ $('limpar').addEventListener('click',()=>{C={};save();badge();drawCart();});
 try{$('nome').value=localStorage.getItem('bfs3dNome')||''}catch(_){}
 $('df').addEventListener('submit',ev=>{ev.preventDefault();
  const ks=Object.keys(C),nome=$('nome').value.trim(),geral=$('geral').value.trim();
- if(!ks.length){$('er').textContent='Adicione ao menos uma peça ao carrinho.';return;}
- if(!nome){$('er').textContent='Informe o seu nome para enviarmos o pedido.';$('nome').focus();return;}
+ if(!ks.length){$('er').textContent='Adicione ao menos uma peça à cesta de encomendas.';return;}
+ if(!nome){$('er').textContent='Informe o seu nome para enviarmos a encomenda.';$('nome').focus();return;}
  $('er').textContent='';try{localStorage.setItem('bfs3dNome',nome)}catch(_){}
  const linhas=ks.map(k=>{const x=byId[k],l=C[k];return `• ${l.q}x ${x.t} (${brl(x.pr)} cada)${l.o?` – ${l.o}`:''}`;});
  const msg=`Olá, BFS 3D! Quero encomendar:\n\n${linhas.join('\n')}\n\nTotal estimado: ${brl(total())}\nNome: ${nome}${geral?`\nObservações: ${geral}`:''}`;
- if(DATA.endpoint){try{fetch(DATA.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Novo pedido BFS 3D – '+nome,_template:'table',nome,total:brl(total()),pedido:msg}),keepalive:true}).catch(()=>{});}catch(_){}}
+ if(DATA.endpoint){try{fetch(DATA.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Nova encomenda BFS 3D – '+nome,_template:'table',nome,total:brl(total()),pedido:msg}),keepalive:true}).catch(()=>{});}catch(_){}}
  window.open(`https://wa.me/${DATA.whatsapp}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
- say('Abrimos o WhatsApp com o seu pedido. Se não abriu, tente de novo.');
+ say('Abrimos o WhatsApp com a sua encomenda. Se não abriu, tente de novo.');
 });
 
 function setItems(list,cons){
