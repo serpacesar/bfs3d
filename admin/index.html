@@ -579,7 +579,7 @@ async function coletorMercadoBFS(){
  const fechar=()=>btn('Fechar','#3a3f45').onclick=()=>box.remove();
  if(!/(^|\.)mercadolivre\.com\.br$/.test(location.hostname)){say('abra o Mercado Livre pelo botão do painel e clique neste favorito lá.');fechar();return;}
  let lista=null;
- try{const m=location.hash.match(/bfs3d=([^&]+)/);if(m)lista=JSON.parse(decodeURIComponent(m[1]));}catch(_){}
+ for(const src of [location.hash,window.name]){if(Array.isArray(lista)&&lista.length)break;try{const m=String(src||'').match(/bfs3d=([^&#]+)/);if(m)lista=JSON.parse(decodeURIComponent(m[1]));}catch(_){}}
  if(!Array.isArray(lista)||!lista.length){say('carregando a lista de peças do site…');
   try{const r=await fetch('https://serpacesar.github.io/bfs3d/loja-itens.json?t='+Date.now());const j=await r.json();lista=(j.itens||[]).map(x=>({id:x.id,q:String(x.t||'').replace(/[()\[\]"]/g,' ').replace(/\s+/g,' ').trim()+' 3d'}));}catch(_){}}
  if(!Array.isArray(lista)||!lista.length){say('não consegui carregar a lista de peças. Abra o Mercado Livre pelo botão do painel.');fechar();return;}
@@ -589,16 +589,24 @@ async function coletorMercadoBFS(){
  const slug=q=>sa(q).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  const preco=c=>{const a=[...c.querySelectorAll('.andes-money-amount')].find(a=>!a.closest('s')&&!/previous/.test(a.className));if(!a)return 0;
   const f=((a.querySelector('.andes-money-amount__fraction')||{}).textContent||'').replace(/\D/g,''),ct=((a.querySelector('.andes-money-amount__cents')||{}).textContent||'').replace(/\D/g,'');const v=parseFloat(f+'.'+(ct||'0'));return isFinite(v)?v:0;};
+ /* anúncios: o Mercado Livre manda os resultados num bloco de dados (polycard) dentro da página; os cartões em HTML ficam como reserva */
+ const anuncios=(html,d)=>{const L=[];
+  const SC=[...d.querySelectorAll('script')].map(x=>x.textContent).filter(t=>t.includes('polycard')).sort((a,b)=>b.length-a.length),sc=SC.find(t=>t.includes('optimizedResponse'))||SC[0];
+  if(sc){let t=sc;try{const a=sc.indexOf('("'),b=sc.lastIndexOf('")');if(a>=0&&b>a)t=JSON.parse(sc.slice(a+1,b+1));}catch(_){}
+   for(const seg of t.split('"polycard"').slice(1)){let ti=(seg.match(/"type":"title","id":"title","title":\{"text":"((?:[^"\\]|\\.)*)"/)||[])[1]||'';try{ti=JSON.parse('"'+ti+'"');}catch(_){}
+    const pm=seg.match(/"current_price":\{"value":([\d.]+)/)||seg.match(/"prc":([\d.]+)/);if(ti&&pm)L.push({t:ti,v:parseFloat(pm[1])});}}
+  if(!L.length)for(const c of d.querySelectorAll('li.ui-search-layout__item, div.poly-card')){if(c.parentElement&&c.parentElement.closest('li.ui-search-layout__item, div.poly-card'))continue;const ti=(c.querySelector('.poly-component__title, .ui-search-item__title, h2, h3')||{}).textContent;if(ti)L.push({t:ti,v:preco(c)});}
+  return L;};
  const itens={};let falhas=0,vazias=0,parar=false;
  const stop=btn('Parar','#7a2a1a');stop.onclick=()=>{parar=true;stop.remove();};
  for(let i=0;i<lista.length&&!parar;i++){const it=lista[i];say('pesquisando '+(i+1)+' de '+lista.length+': '+it.q);
   const url='https://lista.mercadolivre.com.br/'+slug(it.q);
   try{const r=await fetch(url,{credentials:'include'});const html=await r.text();const d=new DOMParser().parseFromString(html,'text/html');
-   const cards=[...d.querySelectorAll('li.ui-search-layout__item, div.poly-card')].filter((c,k,A)=>!A.some(o=>o!==c&&o.contains(c)));
-   if(!cards.length){if(/Nenhum an[uú]ncio|N[aã]o h[aá] an[uú]ncios|n[aã]o encontramos/i.test(html))itens[it.id]={m:0,n:0,u:url,q:it.q};else{falhas++;vazias++;if(vazias>=4&&!Object.keys(itens).length){say('o Mercado Livre não devolveu resultados. Faça login ou resolva a verificação na página e clique no favorito de novo.');fechar();return;}}}
+   const ads=anuncios(html,d);
+   if(!ads.length){if(/optimizedResponse|Nenhum an[uú]ncio|N[aã]o h[aá] an[uú]ncios|n[aã]o encontramos/i.test(html))itens[it.id]={m:0,n:0,u:url,q:it.q};else{falhas++;vazias++;if(vazias>=4&&!Object.keys(itens).length){say('o Mercado Livre não devolveu resultados. Faça login ou resolva a verificação na página e clique no favorito de novo.');fechar();return;}}}
    else{vazias=0;const K=kws(it.q),need=Math.min(2,K.length)||1,P=[],vistos=new Set();
-    for(const c of cards){const t=sa((c.querySelector('.poly-component__title, .ui-search-item__title, h2, h3')||{}).textContent);if(!t||vistos.has(t))continue;vistos.add(t);
-     if(/\bstl\b|arquivo digital|arquivo para/.test(t))continue;if(K.filter(w=>t.includes(w)).length<need)continue;const v=preco(c);if(v>0)P.push(v);if(P.length>=20)break;}
+    for(const a of ads){const t=sa(a.t);if(!t||vistos.has(t))continue;vistos.add(t);
+     if(/\bstl\b|arquivo digital|arquivo para/.test(t))continue;if(K.filter(w=>t.includes(w)).length<need)continue;if(a.v>0)P.push(a.v);if(P.length>=20)break;}
     if(P.length){P.sort((a,b)=>a-b);const md=P[P.length>>1],Q=P.filter(v=>v>=md*.4&&v<=md*2.5),m=Q.reduce((s,v)=>s+v,0)/Q.length;
      itens[it.id]={m:Math.round(m*100)/100,md:Math.round(md*100)/100,n:Q.length,min:Q[0],max:Q[Q.length-1],u:url,q:it.q};}
     else itens[it.id]={m:0,n:0,u:url,q:it.q};}
@@ -622,7 +630,7 @@ $('mk_can').addEventListener('click',()=>{mkm.hidden=true;if(location.hash=='#me
 mkm.addEventListener('click',ev=>{if(ev.target===mkm)mkm.hidden=true;});
 $('mk_copy').addEventListener('click',async()=>{const c=mkbm.getAttribute('href'),m=$('mk_msg');try{await navigator.clipboard.writeText(c);m.textContent='Código copiado. Agora crie o favorito e cole no campo do endereço.';}catch(_){m.textContent='Não consegui copiar sozinho. Arraste o botão verde para a barra de favoritos.';}});
 $('mk_ml').addEventListener('click',()=>{const L=listaMk();if(!L.length){$('mk_msg').textContent='Nenhuma peça no site para pesquisar.';return;}
- window.open('https://lista.mercadolivre.com.br/impressao-3d#bfs3d='+encodeURIComponent(JSON.stringify(L)),'_blank');
+ const j=encodeURIComponent(JSON.stringify(L));window.open('https://lista.mercadolivre.com.br/impressao-3d#bfs3d='+j,'bfs3d='+j);
  $('mk_msg').textContent='Mercado Livre aberto em outra aba. Clique lá no favorito Preços de mercado BFS 3D.';});
 function aplicarMk(o){
  if(!o||o.bfs3d!=='mercado'||!o.itens||typeof o.itens!='object'){$('mk_res').innerHTML='<p class="ferr">Não reconheci esses dados. Use o favorito Preços de mercado BFS 3D e depois Copiar dados.</p>';return;}
