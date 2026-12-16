@@ -222,10 +222,10 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 </form></div>
 <div class="mdl" id="impm" hidden><div class="frm imp"><h2>Importar curtidas</h2>
 <ol class="cn2" style="margin:8px 0;padding-left:20px;line-height:1.6">
-<li>Arraste o botão laranja abaixo para a barra de favoritos do Chrome (Ctrl+Shift+B mostra a barra). Só precisa fazer isso uma vez.</li>
+<li>Crie o favorito (só uma vez): clique em <b>Copiar código do favorito</b>, depois clique com o botão direito na barra de favoritos do Chrome (Ctrl+Shift+B mostra a barra), escolha <b>Adicionar página…</b>, ponha o nome <b>Coletar curtidas BFS 3D</b>, cole o código no campo do endereço (Ctrl+V) e salve. Se preferir, tente arrastar o botão laranja para a barra.</li>
 <li>Abra a sua página de curtidas no <a id="imp_lk" target="_blank" rel="noopener">MakerWorld</a> ou no <a id="imp_lk2" target="_blank" rel="noopener">Creality Cloud</a> e clique nesse favorito. Ele lê a lista inteira, o que leva cerca de 30 segundos. O mesmo favorito serve para os dois sites.</li>
 <li>Clique em <b>Abrir o painel e enviar</b>. Os modelos novos aparecem aqui para você confirmar.</li></ol>
-<p style="margin:10px 0"><a id="bm" class="bm" href="#" draggable="true">Coletar curtidas BFS 3D</a></p>
+<p style="margin:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" id="bm_copy" class="addb" style="background:var(--g)">Copiar código do favorito</button><a id="bm" class="bm" href="#" draggable="true">Coletar curtidas BFS 3D</a></p><p class="cn2" id="bm_msg" role="status" style="margin:0"></p>
 <details><summary class="cn2">Colar os dados manualmente</summary><textarea id="imp_t" placeholder="Cole aqui o texto copiado pelo favorito (botão Copiar dados)"></textarea><button type="button" id="imp_ler" class="fb" style="margin-top:6px;font:inherit;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer">Ler dados</button></details>
 <div id="imp_res" role="status"></div>
 <div class="fa"><button type="button" id="imp_can">Fechar</button><button type="button" class="pri" id="imp_ok" disabled>Adicionar</button></div></div></div>
@@ -487,6 +487,7 @@ $('imp_abrir').addEventListener('click',()=>{abrirImp();if(PEND)mostrarImport(PE
 $('imp_can').addEventListener('click',()=>{impm.hidden=true;});
 impm.addEventListener('click',ev=>{if(ev.target===impm)impm.hidden=true;});
 const bm=$('bm');bm.href='javascript:void('+encodeURIComponent(COLETOR.trim().replace(/;$/,''))+')';
+$('bm_copy').addEventListener('click',async()=>{const c=bm.getAttribute('href'),m=$('bm_msg');try{await navigator.clipboard.writeText(c);m.textContent='Código copiado. Agora crie o favorito e cole no campo do endereço.';}catch(_){const t=document.createElement('textarea');t.value=c;t.style.cssText='width:100%;height:70px';m.textContent='Não consegui copiar sozinho. Copie o texto abaixo (Ctrl+A, Ctrl+C):';m.after(t);t.select();}});
 bm.addEventListener('click',ev=>{ev.preventDefault();say('Arraste este botão para a barra de favoritos do Chrome. Não precisa clicar nele aqui.');});
 $('imp_lk').href=MWLIKES;$('imp_lk2').href=CCLIKES;
 function mostrarImport(data){
