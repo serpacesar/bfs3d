@@ -47,8 +47,10 @@ main{padding:20px}
 .act{flex-wrap:wrap}
 .act .on{background:var(--g);border-color:var(--g);color:#fff}
 .act .lk{flex:1 1 100%;font-size:13px}
-.act .lk.on{background:transparent;color:var(--ink);border-color:var(--g)}
+.act .lk.on{background:var(--g);color:#fff;border-color:var(--g)}
 .act .on:hover{background:#255a9e}
+.act .hd.on{background:#c62828;border-color:#c62828;color:#fff}
+.act .hd.on:hover{background:#a81f1f}
 .addb{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--acc);color:#fff;cursor:pointer}
 .addb:hover{filter:brightness(1.08)}
 .badges{position:absolute;right:10px;top:10px;display:flex;gap:6px;align-items:center}
@@ -359,7 +361,7 @@ function card(x){
  const inner=x.u?`<a href="${e(x.u)}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;flex:1">${head}${body}</a>`:`<div style="display:flex;flex-direction:column;flex:1">${head}${body}</div>`;
  const lib=(!man&&!baseOk(x))?`<button type="button" class="lk ${S.lib[x.id]?'on':''}" data-act="lib" data-id="${e(x.id)}">${S.lib[x.id]?'Licença comercial informada: desmarcar':'Tenho licença comercial deste modelo'}</button>`:'';
  const act=isEx(x)?`<button type="button" class="on" data-act="res" data-id="${e(x.id)}">Restaurar no catálogo</button>`:
-  `${lib}${man?`<button type="button" data-act="edt" data-id="${e(x.id)}">Editar</button>`:''}${x.imp?`<button type="button" data-act="dsc" data-id="${e(x.id)}">Editar descrição</button>`:''}<button type="button" class="${off?'on':''}" data-act="hid" data-id="${e(x.id)}" aria-pressed="${off}">${off?'Mostrar no site':'Ocultar do site'}</button><button type="button" class="del" data-act="del" data-id="${e(x.id)}">Excluir</button>`;
+  `${lib}${man?`<button type="button" data-act="edt" data-id="${e(x.id)}">Editar</button>`:''}${x.imp?`<button type="button" data-act="dsc" data-id="${e(x.id)}">Editar descrição</button>`:''}<button type="button" class="hd ${off?'on':''}" data-act="hid" data-id="${e(x.id)}" aria-pressed="${off}">${off?'Mostrar no site':'Ocultar do site'}</button><button type="button" class="del" data-act="del" data-id="${e(x.id)}">Excluir</button>`;
  return `<article class="card${off?' off':''}">${inner}<div class="act">${act}</div></article>`;
 }
 function draw(){
