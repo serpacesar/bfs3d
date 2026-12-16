@@ -51,6 +51,11 @@ main{padding:20px}
 .act .on:hover{background:#255a9e}
 .act .hd.on{background:#c62828;border-color:#c62828;color:#fff}
 .act .hd.on:hover{background:#a81f1f}
+.act .lnr{flex:1 1 100%;display:flex;gap:8px}
+.act .lnr>*{flex:1;font:inherit;font-size:14px;font-weight:600;min-height:40px;border-radius:10px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+.act .lnr>*:hover{background:light-dark(#eef1f4,#232a30)}
+.act .lnr .cp{border-color:var(--g);color:var(--g)}
+@media (prefers-color-scheme:dark){.act .lnr .cp{color:#7fb0ef;border-color:#7fb0ef}}
 .qf{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .qf button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 8px 0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .qf button b{font-size:13px;min-width:26px;padding:3px 8px;border-radius:99px;background:light-dark(#e8ecf0,#2a3238);text-align:center}
@@ -203,13 +208,14 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <select id="sf" aria-label="Origem"><option value="">Todas as origens</option><option value="mw">Só do MakerWorld</option><option value="cc">Só do Creality Cloud</option><option value="man">Só inseridos manualmente</option></select>
 <button type="button" id="add" class="addb">+ Inserir item manual</button>
 <button type="button" id="imp_abrir" class="addb" style="background:var(--g)">Importar curtidas</button>
-<select id="vf" aria-label="Visibilidade no site"><option value="">No site e fora do site</option><option value="v">Só no site</option><option value="h">Só ocultos</option><option value="o">Só fora do site (ocultos ou sem licença)</option></select></div>
+<select id="vf" aria-label="Visibilidade no site"><option value="">No site e fora do site</option><option value="v">Só no site</option><option value="h">Só ocultos</option><option value="o">Só fora do site (só por link)</option></select></div>
 </div></div>
 <section class="w cfg"><details id="cfgd"><summary>Parâmetros de preço <span id="cfgs"></span></summary>
 <div class="cg" id="cg"></div><p class="cn2">Fórmula da sua calculadora: filamento + seu tempo (valor da hora × horas de impressão) + energia + desgaste + acabamento + pintura + embalagem = custo; preço de venda = custo × (1 + margem). Ao mudar um valor, todos os preços se atualizam e ficam salvos no painel (criptografados).</p>
 <button type="button" id="rst">Voltar aos valores padrão</button></details>
 <details id="escd" style="margin-top:10px"><summary>Vitrine, cópia de segurança e segurança <span id="escs"></span></summary>
 <p class="cn2">Tudo o que você faz aqui é gravado sozinho no repositório e a vitrine atualiza em cerca de 1 minuto. <b>Ocultar</b> tira a peça do site, mas ela continua aqui. <b>Excluir</b> tira a peça do catálogo; ela só volta pelo botão Restaurar na aba Excluídos. Peças sem licença de venda só entram no site depois que você marcar <b>Tenho licença comercial</b>.</p>
+<p class="cn2"><b>Link de cada modelo:</b> todo modelo do catálogo tem um anúncio próprio. O botão <b>Copiar link</b> do cartão copia o endereço para você mandar a quem pediu. Os modelos que não estão na vitrine (sem licença de venda ou ocultos) abrem com <b>Consulte disponibilidade</b>, sem preço e sem carrinho. Os excluídos não têm anúncio.</p>
 <div class="esc"><button type="button" id="bak">Baixar cópia de segurança</button><label class="fb">Importar escolhas<input type="file" id="imp" accept=".json,application/json"></label><button type="button" id="sec">Trocar senha ou token</button><span id="escm"></span></div></details></section>
 <main class="w" role="tabpanel"><h2 class="ct" id="ctt"></h2><p class="cnt" id="cn"></p><div class="grid" id="gr"></div></main>
 <div class="mdl" id="mdl" hidden><form class="frm" id="frm" novalidate>
@@ -291,6 +297,11 @@ const isEx=x=>!!S.ex[x.id],isHid=x=>!!S.hid[x.id];
 const V=()=>ALL().filter(x=>!isEx(x));
 const shopVis=x=>!isEx(x)&&!isHid(x)&&licOk(x);
 const shopItem=x=>({id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:x.g,x:x.x||'',w:x.w,cl:x.cl,h:x.h,pr:Math.round(sell(x)*100)/100,u:x.u||'',i:x.i||''});
+const consultaItem=x=>({id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:x.g,u:x.u||'',i:x.i||''});
+const shopData=()=>{const A=V();return{itens:A.filter(shopVis).map(shopItem),consulta:A.filter(x=>!shopVis(x)).map(consultaItem)};};
+const shopSig=d=>JSON.stringify([d.itens,d.consulta]);
+const SITE=location.origin+location.pathname.replace(/admin\/(index\.html)?$/,'');
+const linkDe=x=>SITE+'?p='+encodeURIComponent(x.id);
 const imgSrc=x=>x.idata||(x.i&&!/^(https?:|data:)/.test(x.i)?'../'+x.i:x.i||'');
 const EXT='Excluídos';
 const cats=()=>{const A=ALL();return['Todos',...[...new Set(A.map(x=>x.g))].sort((a,b)=>A.filter(x=>x.g==b).length-A.filter(x=>x.g==a).length)]};
@@ -318,14 +329,15 @@ async function ghPut(path,b64,msg){
   if(r.ok){try{return(await r.json()).content.sha;}catch(_){return null;}}if(r.status!=409&&r.status!=422)throw await ghErr(r);}
  throw new Error('Conflito ao salvar. Tente de novo em instantes.');}
 const utf8b64=s=>b64e(te.encode(s));
+async function lerLoja(){try{const r=await fetch(GH+'loja-itens.json?ref='+BR+'&t='+Date.now(),{headers:{...hd(),Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(!r.ok)return null;const j=await r.json();return j&&Array.isArray(j.itens)?j:null;}catch(_){return null;}}
 
 /* ===== salvar ===== */
 const stateObj=()=>({v:2,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,man:M.map(({idata,...r})=>r),imp:IMP,P});
 async function doSave(){
  if(ENCSHA){const cur=await ghSha('admin/estado.enc.json');if(cur!==ENCSHA){const e=new Error('OUTRA_JANELA');e.conflito=true;throw e;}}
  for(const m of M){if(m.idata){await ghPut('img/'+m.id+'.jpg',m.idata.split(',')[1],'Imagem: '+m.t);m.i='img/'+m.id+'.jpg?v='+Date.now();delete m.idata;}}
- const itens=V().filter(shopVis).map(shopItem),sj=JSON.stringify(itens);
- if(sj!==LASTSHOP){await ghPut('loja-itens.json',utf8b64(JSON.stringify({gerado:new Date().toISOString(),itens})),'Atualiza a vitrine ('+itens.length+' peças)');LASTSHOP=sj;}
+ const dd=shopData(),sj=shopSig(dd);
+ if(sj!==LASTSHOP){await ghPut('loja-itens.json',utf8b64(JSON.stringify({gerado:new Date().toISOString(),itens:dd.itens,consulta:dd.consulta})),'Atualiza a vitrine ('+dd.itens.length+' peças) e os anúncios por link ('+dd.consulta.length+')');LASTSHOP=sj;}
  ENCSHA=await ghPut('admin/estado.enc.json',utf8b64(JSON.stringify(await seal(stateObj()))),'Atualiza escolhas do painel');
 }
 let dirty=false,busy=false,tmr,ENCSHA=null,LOCK=false,LASTSHOP=null;
@@ -370,8 +382,9 @@ function card(x){
 <div class="ft">${man?`<span>Inserido em ${e(x.criado)}</span>`:`<span>♥ ${k(x.l)}</span><span>↓ ${k(x.d)}</span><span>${k(x.p)} impressões</span>`}${x.u?`<span class="go">${man?'Ver referência':'Ver modelo'} →</span>`:''}</div></div>`;
  const inner=x.u?`<a href="${e(x.u)}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;flex:1">${head}${body}</a>`:`<div style="display:flex;flex-direction:column;flex:1">${head}${body}</div>`;
  const lib=(!man&&!baseOk(x))?`<button type="button" class="lk ${S.lib[x.id]?'on':''}" data-act="lib" data-id="${e(x.id)}">${S.lib[x.id]?'Licença comercial informada: desmarcar':'Tenho licença comercial deste modelo'}</button>`:'';
+ const lnr=`<div class="lnr"><button type="button" class="cp" data-act="lnk" data-id="${e(x.id)}" title="Copia o endereço do anúncio deste modelo para você colar no WhatsApp">Copiar link</button><a href="${e(linkDe(x))}" target="_blank" rel="noopener" title="Abre o anúncio como a pessoa vai ver">Ver anúncio</a></div>`;
  const act=isEx(x)?`<button type="button" class="on" data-act="res" data-id="${e(x.id)}">Restaurar no catálogo</button>`:
-  `${lib}${man?`<button type="button" data-act="edt" data-id="${e(x.id)}">Editar</button>`:''}${x.imp?`<button type="button" data-act="dsc" data-id="${e(x.id)}">Editar descrição</button>`:''}<button type="button" class="hd ${off?'on':''}" data-act="hid" data-id="${e(x.id)}" aria-pressed="${off}">${off?'Mostrar no site':'Ocultar do site'}</button><button type="button" class="del" data-act="del" data-id="${e(x.id)}">Excluir</button>`;
+  `${lnr}${lib}${man?`<button type="button" data-act="edt" data-id="${e(x.id)}">Editar</button>`:''}${x.imp?`<button type="button" data-act="dsc" data-id="${e(x.id)}">Editar descrição</button>`:''}<button type="button" class="hd ${off?'on':''}" data-act="hid" data-id="${e(x.id)}" aria-pressed="${off}">${off?'Mostrar no site':'Ocultar do site'}</button><button type="button" class="del" data-act="del" data-id="${e(x.id)}">Excluir</button>`;
  return `<article class="card${off?' off':''}">${inner}<div class="act">${act}</div></article>`;
 }
 function draw(){
@@ -410,8 +423,16 @@ $('gr').addEventListener('click',ev=>{const b=ev.target.closest('button[data-act
  else if(a=='del'){S.ex[id]=new Date().toLocaleDateString('pt-BR');refresh();say(`"${x.t}" foi excluído do catálogo.`,()=>{delete S.ex[id];refresh();});}
  else if(a=='res'){const d=S.ex[id];delete S.ex[id];refresh();say(`"${x.t}" voltou ao catálogo.`,()=>{S.ex[id]=d;refresh();});}
  else if(a=='dsc'){const n=prompt('Descrição curta que aparece na vitrine:',x.x||'');if(n===null)return;x.x=n.trim().slice(0,300);refresh();say('Descrição atualizada.');}
+ else if(a=='lnk')copiarLink(x);
  else if(a=='edt')openForm(x);
 });
+
+async function copiarLink(x){
+ const u=linkDe(x);let ok=false;
+ try{await navigator.clipboard.writeText(u);ok=true;}catch(_){try{const t=document.createElement('textarea');t.value=u;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:-9999px';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove();}catch(_){}}
+ if(!ok){prompt('Copie o link do anúncio (Ctrl+C):',u);return;}
+ say(`Link copiado: "${x.t}". Cole no WhatsApp para enviar.${dirty||busy?' Espere o aviso "Salvo no GitHub" antes de enviar.':''}`);
+}
 
 /* formulário manual */
 const mdl=$('mdl'),frm=$('frm');let editing=null,imgData='';
@@ -551,7 +572,9 @@ async function boot(){
 }
 $('gform').addEventListener('submit',async ev=>{ev.preventDefault();gerr.textContent='';gok.disabled=true;const rot=gok.textContent;gok.textContent='Aguarde…';
  try{
-  if(MODE=='login'){applyState(await unseal(ENC,$('gpw').value));try{ENCSHA=await ghSha('admin/estado.enc.json');}catch(_){ENCSHA=null;}abrir();}
+  if(MODE=='login'){applyState(await unseal(ENC,$('gpw').value));try{ENCSHA=await ghSha('admin/estado.enc.json');}catch(_){ENCSHA=null;}
+   const pub=await lerLoja();if(pub)LASTSHOP=shopSig({itens:pub.itens,consulta:pub.consulta||[]});
+   abrir();if(shopSig(shopData())!==LASTSHOP)touch();}
   else{
    const pw=$('gpw').value,pw2=$('gpw2').value,tk=$('gtk').value.trim();
    if(pw.length<12)throw new Error('A senha precisa ter pelo menos 12 caracteres.');
