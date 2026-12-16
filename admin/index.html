@@ -247,7 +247,7 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <div class="bar"><div class="w">
 <div class="sug" id="sug" role="status" hidden><span id="sug_t"></span><button type="button" id="sug_ver">Ver quais</button><button type="button" id="sug_o" class="pri">Ocultar</button></div>
 <div class="qf" role="group" aria-label="Filtros rápidos"><button type="button" id="q_oc" aria-pressed="false">Ocultos <b id="n_oc">0</b></button><button type="button" id="q_li" aria-pressed="false">Com licença para vender <b id="n_li">0</b></button></div>
-<div class="row"><input id="q" type="search" placeholder="Buscar por nome, criador ou descrição…" aria-label="Buscar">
+<div class="row"><input id="q" type="search" name="busca_catalogo" autocomplete="off" placeholder="Buscar por nome, criador ou descrição…" aria-label="Buscar">
 <select id="so" aria-label="Ordenar"><option value="0">Ordem das curtidas</option><option value="l">Mais curtidos</option><option value="d">Mais baixados</option><option value="p">Mais impressos</option><option value="t">Nome (A–Z)</option><option value="v">Menor preço de venda</option><option value="V">Maior preço de venda</option><option value="h">Mais rápidos de imprimir</option><option value="H">Mais demorados</option></select>
 <select id="tf" aria-label="Tempo de impressão"><option value="">Qualquer tempo</option><option value="0-3600">Até 1 h</option><option value="3600-10800">1 a 3 h</option><option value="10800-28800">3 a 8 h</option><option value="28800-1e9">Mais de 8 h</option></select>
 <select id="af" aria-label="AMS"><option value="">Com ou sem AMS</option><option value="0">Só sem AMS</option></select>
@@ -493,12 +493,25 @@ async function lerLoja(){try{const r=await fetch(GH+'loja-itens.json?ref='+BR+'&
 /* ===== salvar ===== */
 const stateObj=()=>({v:2,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,mr:S.mr,mx:S.mx,sk:S.sk,man:M.map(({idata,...r})=>r),imp:IMP,P});
 async function doSave(){
- if(ENCSHA){const cur=await ghSha('admin/estado.enc.json');if(cur!==ENCSHA){const e=new Error('OUTRA_JANELA');e.conflito=true;throw e;}}
+ if(ENCSHA){const cur=await ghSha('admin/estado.enc.json');if(cur!==ENCSHA){await juntar();ENCSHA=cur;}}
  for(const m of M){if(m.idata){await ghPut('img/'+m.id+'.jpg',m.idata.split(',')[1],'Imagem: '+m.t);m.i='img/'+m.id+'.jpg?v='+Date.now();delete m.idata;}}
  const dd=shopData(),sj=shopSig(dd);
  if(sj!==LASTSHOP){await ghPut('loja-itens.json',utf8b64(JSON.stringify({gerado:new Date().toISOString(),itens:dd.itens,consulta:dd.consulta})),'Atualiza a vitrine ('+dd.itens.length+' peças) e os anúncios por link ('+dd.consulta.length+')');LASTSHOP=sj;}
- ENCSHA=await ghPut('admin/estado.enc.json',utf8b64(JSON.stringify(await seal(stateObj()))),'Atualiza escolhas do painel');
+ const obj=stateObj();ENCSHA=await ghPut('admin/estado.enc.json',utf8b64(JSON.stringify(await seal(obj))),'Atualiza escolhas do painel');BASE=JSON.parse(JSON.stringify(obj));
 }
+/* outra janela do painel salvou antes: junta as mudanças desta janela (desde a última leitura) com as de lá, em vez de travar */
+let BASE=null;
+const J=x=>JSON.stringify(x);
+function mergeMap(b,l,r){b=b||{};l=l||{};const o={...(r||{})};for(const k of new Set([...Object.keys(b),...Object.keys(l)])){if(J(b[k])===J(l[k]))continue;if(l[k]===undefined)delete o[k];else o[k]=l[k];}return o;}
+function mergeArr(b,l,r){const m=a=>Object.fromEntries((a||[]).map(x=>[x.id,x])),mm=mergeMap(m(b),m(l),m(r)),vis=new Set(),out=[];for(const x of [...(l||[]),...(r||[])])if(mm[x.id]&&!vis.has(x.id)){vis.add(x.id);out.push(mm[x.id]);}return out;}
+function merge3(b,l,r){const o={...r};for(const k of ['ex','hid','lib','auto','ok','pv','mq','mr','mx','mk','P'])o[k]=mergeMap(b[k],l[k],r[k]);for(const k of ['man','imp'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['mkd','sk'])o[k]=J(b[k])!==J(l[k])?l[k]:r[k];o.v=2;o.token=TOKEN;return o;}
+async function lerRemoto(){const r=await fetch(GH+'admin/estado.enc.json?ref='+BR+'&t='+Date.now(),{headers:{...hd(),Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(!r.ok)throw 0;const f=await r.json();if(f.salt!==b64e(SALT))throw 0;
+ return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(f.iv)},KEY,b64d(f.ct))));}
+async function juntar(){let r;try{r=await lerRemoto();}catch(_){const e=new Error('OUTRA_JANELA');e.conflito=true;throw e;}
+ const idata=Object.fromEntries(M.filter(m=>m.idata).map(m=>[m.id,m.idata]));
+ applyState(merge3(BASE||{},stateObj(),r));M.forEach(m=>{if(idata[m.id])m.idata=idata[m.id];});
+ BASE=r;LASTSHOP=null;drawCfg();stats();drawChips();draw();if(!$('revm').hidden)drawRev();
+ say('Outra janela do painel tinha salvado mudanças; juntei com as desta janela.');}
 let dirty=false,busy=false,tmr,ENCSHA=null,LOCK=false,LASTSHOP=null;
 const stat=(m,kind)=>{const s=$('sync');s.textContent=m;s.dataset.k=kind||'';s.hidden=!m;};
 const touch=()=>{if(LOCK)return;dirty=true;stat('Alterações ainda não salvas…','w');clearTimeout(tmr);tmr=setTimeout(flush,1500);};
@@ -962,7 +975,7 @@ async function boot(){
 }
 $('gform').addEventListener('submit',async ev=>{ev.preventDefault();gerr.textContent='';gok.disabled=true;const rot=gok.textContent;gok.textContent='Aguarde…';
  try{
-  if(MODE=='login'){applyState(await unseal(ENC,$('gpw').value));try{ENCSHA=await ghSha('admin/estado.enc.json');}catch(_){ENCSHA=null;}
+  if(MODE=='login'){applyState(await unseal(ENC,$('gpw').value));BASE=JSON.parse(JSON.stringify(stateObj()));try{ENCSHA=await ghSha('admin/estado.enc.json');}catch(_){ENCSHA=null;}
    const pub=await lerLoja();if(pub)LASTSHOP=shopSig({itens:pub.itens,consulta:pub.consulta||[]});
    abrir();if(shopSig(shopData())!==LASTSHOP)touch();}
   else{
@@ -975,12 +988,13 @@ $('gform').addEventListener('submit',async ev=>{ev.preventDefault();gerr.textCon
    if(r.status==401)throw new Error('Token inválido ou expirado.');
    if(!r.ok)throw new Error('Não consegui validar o token (código '+r.status+').');
    if(await ghSha('admin/estado.enc.json'))throw new Error('Já existe um acesso criado. Recarregue a página e entre com a senha.');
-   await newKey(pw);applyState({token:tk,hid:{...SEED_HID}});
+   await newKey(pw);applyState({token:tk,hid:{...SEED_HID}});BASE=null;
    await doSave();abrir();stat('Acesso criado e vitrine salva. Atualiza em cerca de 1 minuto.','ok');
   }
  }catch(err){gerr.textContent=err.message;}
  finally{gok.disabled=false;gok.textContent=rot;}
 });
+try{if(!window.name||/^bfs3d=/.test(window.name))window.name='bfs3d-painel';}catch(_){}
 boot();
 
 }
