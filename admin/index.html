@@ -141,11 +141,21 @@ h3{margin:0;font-size:17px;line-height:1.25}
 .cg input{width:100%;flex:none}
 .cn2{font-size:13px;color:var(--mut);margin:12px 0 8px}
 #rst{font:inherit;font-size:14px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:40px}
-.px{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:light-dark(#fdf1e6,#2a1d12);border-radius:8px;padding:8px 10px}
-.px small{font-size:12.5px;color:var(--mut);white-space:nowrap}
-.px span{white-space:nowrap}
-.px b{font-size:20px;color:#c25e0e}
-@media (prefers-color-scheme:dark){.px b{color:#f5a25a}}
+.pz{margin:0 14px 12px;background:light-dark(#fdf1e6,#2a1d12);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:5px;font-size:13.5px}
+.pzl{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mut)}
+.pzl b{color:var(--ink);font-size:14.5px;white-space:nowrap}
+.pzl i{font-style:normal;font-size:13px}
+.pzv{color:var(--ink);font-weight:700;border-top:1px dashed light-dark(#e9c9a8,#4a3420);padding-top:6px}
+.pin{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:#c25e0e}
+.pin input{width:96px;min-height:38px;padding:4px 8px;font-size:17px;-moz-appearance:textfield;appearance:textfield;font-weight:800;text-align:right;color:#c25e0e;border:1.5px solid light-dark(#e9b98c,#6a4524)}
+.pin input::-webkit-outer-spin-button,.pin input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.pzv.ed .pin input{border-color:var(--g);color:var(--g)}
+.pzn{font-size:12.5px;color:var(--mut);line-height:1.4}
+.pzn button{font:inherit;font-size:12.5px;font-weight:700;color:var(--g);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.pzn a{color:var(--g)}
+.pzw{color:#c0392b}
+.pzm{border-top:1px dashed light-dark(#e9c9a8,#4a3420);padding-top:6px}
+@media (prefers-color-scheme:dark){.pin,.pin input{color:#f5a25a}}
 footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 .oh.on{background:#1d7a3c}
 .bm{display:inline-block;background:var(--acc);color:#fff!important;font-weight:700;padding:10px 16px;border-radius:10px;text-decoration:none;cursor:grab}
@@ -219,7 +229,7 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <select id="vf" aria-label="Visibilidade no site"><option value="">No site e fora do site</option><option value="v">Só no site</option><option value="h">Só ocultos</option><option value="o">Só fora do site (só por link)</option><option value="c">Sugeridos para ocultar</option></select></div>
 </div></div>
 <section class="w cfg"><details id="cfgd"><summary>Parâmetros de preço <span id="cfgs"></span></summary>
-<div class="cg" id="cg"></div><p class="cn2">Fórmula da sua calculadora: filamento + seu tempo (valor da hora × horas de impressão) + energia + desgaste + acabamento + pintura + embalagem = custo; preço de venda = custo × (1 + margem). Ao mudar um valor, todos os preços se atualizam e ficam salvos no painel (criptografados).</p>
+<div class="cg" id="cg"></div><p class="cn2">Fórmula da sua calculadora: filamento + seu tempo (valor da hora × horas de impressão) + energia + desgaste + acabamento + pintura + embalagem = custo; preço calculado = custo × (1 + margem). Em cada peça, o campo <b>Sugestão de venda</b> começa com o preço calculado; se você otimizar a impressão e quiser cobrar outro valor, digite ali (vale ao sair do campo ou apertar Enter). É esse valor que vai para o site. <b>Preço médio no mercado</b> vem da rotina de pesquisa de preços. Ao mudar um valor, todos os preços calculados se atualizam (as sugestões que você ajustou à mão ficam como estão) e ficam salvos no painel (criptografados).</p>
 <button type="button" id="rst">Voltar aos valores padrão</button></details>
 <details id="escd" style="margin-top:10px"><summary>Vitrine, cópia de segurança e segurança <span id="escs"></span></summary>
 <p class="cn2">Tudo o que você faz aqui é gravado sozinho no repositório e a vitrine atualiza em cerca de 1 minuto. <b>Ocultar</b> tira a peça do site, mas ela continua aqui. <b>Excluir</b> tira a peça do catálogo; ela só volta pelo botão Restaurar na aba Excluídos. Peças sem licença de venda só entram no site depois que você marcar <b>Tenho licença comercial</b>.</p>
@@ -350,12 +360,16 @@ const PL=[['fk','Preço do filamento (R$/kg)'],['vh','Valor da sua hora (R$/h)']
 let P={...P0};
 const cost=x=>{const h=x.h/3600;return x.w/1000*P.fk+h*P.vh+P.w/1000*h*P.kwh+P.dg+P.ac+P.pt+P.em};
 const sell=x=>cost(x)*(1+P.mg/100);
+/* preço que vai para o site: a sugestão de venda ajustada por você ou, se não houver, o preço calculado */
+const calc=x=>Math.round(sell(x)*100)/100;
+const price=x=>{const v=S.pv&&S.pv[x.id];return v>0?v:calc(x);};
 const brl=n=>'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const k=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.',',')+' mil':String(n);
 
 /* licenças */
 const LICOK=new Set(['BY','BY-SA','BY-ND','CC0','Própria','Comercial adquirida']);
-let S={ex:{},hid:{},lib:{},auto:{},ok:{}};
+let S={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{}};
+let MK={},MKDATA='';
 let M=[];
 let IMP=[];
 const baseOk=x=>LICOK.has(x.lc);
@@ -391,7 +405,7 @@ const motivoTxt=r=>r.startsWith('marca:')?'tem nome de personagem ou marca conhe
 const motivoCurto=r=>r.startsWith('marca:')?'personagem ou marca':NOMEIDI[r.slice(7)]||'outro idioma';
 const cand=x=>shopVis(x)&&!S.ok[x.id]&&!!motivoAuto(x);
 const traduzir=x=>'https://translate.google.com/?sl=auto&tl=pt&op=translate&text='+encodeURIComponent((x.t||'')+'\n\n'+(x.x||''));
-const shopItem=x=>({id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:x.g,x:x.x||'',w:x.w,cl:x.cl,h:x.h,d:x.d||0,pr:Math.round(sell(x)*100)/100,u:x.u||'',i:x.i||''});
+const shopItem=x=>({id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:x.g,x:x.x||'',w:x.w,cl:x.cl,h:x.h,d:x.d||0,pr:price(x),u:x.u||'',i:x.i||''});
 const consultaItem=x=>({id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:x.g,u:x.u||'',i:x.i||''});
 const shopData=()=>{const A=V();return{itens:A.filter(shopVis).map(shopItem).sort((a,b)=>b.d-a.d),consulta:A.filter(x=>!shopVis(x)).map(consultaItem)};};
 const shopSig=d=>JSON.stringify([d.itens,d.consulta]);
@@ -424,10 +438,15 @@ async function ghPut(path,b64,msg){
   if(r.ok){try{return(await r.json()).content.sha;}catch(_){return null;}}if(r.status!=409&&r.status!=422)throw await ghErr(r);}
  throw new Error('Conflito ao salvar. Tente de novo em instantes.');}
 const utf8b64=s=>b64e(te.encode(s));
+/* preço médio de mercado: admin/mercado.json, gravado pela rotina de pesquisa de preços */
+async function lerMercado(){let j=null;
+ try{const r=await fetch(GH+'admin/mercado.json?ref='+BR+'&t='+Date.now(),{headers:{...hd(),Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(r.ok)j=await r.json();}catch(_){}
+ if(!j)try{const r=await fetch('mercado.json?t='+Date.now(),{cache:'no-store'});if(r.ok)j=await r.json();}catch(_){}
+ if(j&&j.itens&&typeof j.itens=='object'){MK=j.itens;MKDATA=j.atualizado||'';}}
 async function lerLoja(){try{const r=await fetch(GH+'loja-itens.json?ref='+BR+'&t='+Date.now(),{headers:{...hd(),Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(!r.ok)return null;const j=await r.json();return j&&Array.isArray(j.itens)?j:null;}catch(_){return null;}}
 
 /* ===== salvar ===== */
-const stateObj=()=>({v:2,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,man:M.map(({idata,...r})=>r),imp:IMP,P});
+const stateObj=()=>({v:2,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,man:M.map(({idata,...r})=>r),imp:IMP,P});
 async function doSave(){
  if(ENCSHA){const cur=await ghSha('admin/estado.enc.json');if(cur!==ENCSHA){const e=new Error('OUTRA_JANELA');e.conflito=true;throw e;}}
  for(const m of M){if(m.idata){await ghPut('img/'+m.id+'.jpg',m.idata.split(',')[1],'Imagem: '+m.t);m.i='img/'+m.id+'.jpg?v='+Date.now();delete m.idata;}}
@@ -448,7 +467,7 @@ window.addEventListener('beforeunload',ev=>{if(dirty||busy){ev.preventDefault();
 const refresh=()=>{stats();drawChips();draw();touch();};
 
 /* ===== catálogo ===== */
-const stats=()=>{const A=V(),n=A.length||1;$('st').innerHTML=[[A.length,'modelos'],[A.filter(shopVis).length,'no site de vendas'],[A.filter(licOk).length,'com licença para vender'],[hm(([...A].sort((a,b)=>a.h-b.h)[n>>1]||{h:0}).h),'tempo típico (mediana)'],[brl((A.map(sell).sort((a,b)=>a-b))[n>>1]||0),'preço de venda típico']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+const stats=()=>{const A=V(),n=A.length||1;$('st').innerHTML=[[A.length,'modelos'],[A.filter(shopVis).length,'no site de vendas'],[A.filter(licOk).length,'com licença para vender'],[hm(([...A].sort((a,b)=>a.h-b.h)[n>>1]||{h:0}).h),'tempo típico (mediana)'],[brl((A.map(price).sort((a,b)=>a-b))[n>>1]||0),'preço de venda típico']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
  const nh=A.filter(isHid).length,ne=ALL().length-A.length;$('escs').textContent=`· ${nh} ocult${nh==1?'o':'os'}, ${ne} excluíd${ne==1?'o':'os'}, ${M.length} manua${M.length==1?'l':'is'}`;};
 const ch=$('ch');
 const slug=c=>c.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -462,6 +481,22 @@ const fromHash=()=>{const h=location.hash.slice(1);cat=tabs().find(c=>slug(c)==h
 window.addEventListener('hashchange',()=>{fromHash();drawChips();draw();});
 
 const q=$('q'),so=$('so'),tf=$('tf'),af=$('af'),vf=$('vf'),lf=$('lf'),sf=$('sf'),qOc=$('q_oc'),qLi=$('q_li');
+const pct=n=>(n>0?'+':'')+n.toLocaleString('pt-BR',{maximumFractionDigits:0})+'%';
+const dataBR=s=>{const d=new Date(/^\d{4}-\d\d-\d\d$/.test(s)?s+'T12:00':s);return isNaN(d)?'':d.toLocaleDateString('pt-BR');};
+function precoBox(x){
+ const c=cost(x),pc=calc(x),ed=S.pv[x.id]>0,pf=price(x),mk=MK[x.id],mg=c>0?Math.round((pf/c-1)*100):0;
+ const nota=(ed?`Ajustado por você · margem ${mg}% · <button type="button" data-act="pvr" data-id="${e(x.id)}">Voltar ao calculado</button>`:`Igual ao calculado (margem ${mg}%). É o preço que vai para o site.`)+(pf<c?' <b class="pzw">Abaixo do custo!</b>':'');
+ let mkt='<i>sem dados ainda</i>',mkn='';
+ if(mk&&mk.m>0){mkt=`<b>${brl(mk.m)}</b>`;
+  const dif=Math.round((pf/mk.m-1)*100);
+  mkn=`<div class="pzn">${mk.n||'?'} anúncio${mk.n==1?'':'s'}${mk.min&&mk.max?` · de ${brl(mk.min)} a ${brl(mk.max)}`:''}${mk.em||MKDATA?` · ${e(dataBR(mk.em||MKDATA))}`:''}${mk.u?` · <a href="${e(mk.u)}" target="_blank" rel="noopener">ver anúncios</a>`:''}<br>Sua sugestão está ${dif==0?'igual à média':`${pct(dif)} ${dif>0?'acima':'abaixo'} da média`}.</div>`;}
+ return `<div class="pz">
+<div class="pzl"><span>Custo</span><b>${brl(c)}</b></div>
+<div class="pzl"><span>Preço calculado</span><b>${brl(pc)}</b></div>
+<label class="pzl pzv${ed?' ed':''}"><span>Sugestão de venda</span><span class="pin">R$<input type="number" inputmode="decimal" min="0" step="0.01" data-pv="${e(x.id)}" value="${pf.toFixed(2)}" aria-label="Sugestão de venda de ${e(x.t)}"></span></label>
+<div class="pzn">${nota}</div>
+<div class="pzl pzm"><span>Preço médio no mercado</span>${mkt}</div>${mkn}</div>`;
+}
 function card(x){
  const off=isHid(x)&&!isEx(x),man=x.src=='man';
  const src=man?`<span class="src man" title="Inserido manualmente">${IC_MAN}Manual</span>`:x.src=='cc'?`<span class="src cc" title="Importado do Creality Cloud">${IC_CC}Creality</span>`:`<span class="src mw" title="Importado do MakerWorld">${IC_MW}MakerWorld</span>`;
@@ -473,9 +508,9 @@ function card(x){
  const body=`<div class="bd"><span class="tag">${e(x.s||x.g)}</span><h3>${e(x.t)}</h3>${man?'':`<span class="by">por ${e(x.c)}</span>`}<p class="ds">${e(x.x)}</p>
 <div class="lic ${licOk(x)?'ok':'no'}">${licOk(x)?OK:TRI}<span><b>${licOk(x)?'Pode vender':'Atenção'}:</b> ${e(licTxt(x))}</span></div>
 <div class="pr"><b>${hm(x.h)}</b> · ${x.w} g de filamento · ${x.cl} ${x.cl>1?'cores':'cor'}${man?'':`<br>Perfil: ${e(x.pf)}${x.np>1?`<br>${x.np} perfis: de ${hm(x.mn)} a ${hm(x.mx)}`:''}`}</div>
-<div class="px"><small>Custo ${brl(cost(x))}</small><span><small>Venda </small><b>${brl(sell(x))}</b></span></div>
 <div class="ft">${man?`<span>Inserido em ${e(x.criado)}</span>`:`<span>♥ ${k(x.l)}</span><span>↓ ${k(x.d)}</span><span>${k(x.p)} impressões</span>`}${x.u?`<span class="go">${man?'Ver referência':'Ver modelo'} →</span>`:''}</div></div>`;
  const inner=x.u?`<a href="${e(x.u)}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;flex:1">${head}${body}</a>`:`<div style="display:flex;flex-direction:column;flex:1">${head}${body}</div>`;
+ const pz=isEx(x)?'':precoBox(x);
  const lib=(!man&&!baseOk(x))?`<button type="button" class="lk ${S.lib[x.id]?'on':''}" data-act="lib" data-id="${e(x.id)}">${S.lib[x.id]?'Licença comercial informada: desmarcar':'Tenho licença comercial deste modelo'}</button>`:'';
  const lnr=`<div class="lnr"><button type="button" class="cp" data-act="lnk" data-id="${e(x.id)}" title="Copia o endereço do anúncio deste modelo para você colar no WhatsApp">Copiar link</button><a href="${e(linkDe(x))}" target="_blank" rel="noopener" title="Abre o anúncio como a pessoa vai ver">Ver anúncio</a></div>`;
  const ar=S.auto[x.id],ac=!ar&&cand(x)?motivoAuto(x):'',am=ar||ac;
@@ -483,7 +518,7 @@ function card(x){
  const keep=ac?`<button type="button" class="lk" data-act="ok" data-id="${e(x.id)}">Manter no site</button>`:'';
  const act=isEx(x)?`<button type="button" class="on" data-act="res" data-id="${e(x.id)}">Restaurar no catálogo</button>`:
   `${lnr}${keep}${lib}${man?`<button type="button" data-act="edt" data-id="${e(x.id)}">Editar</button>`:''}${x.imp?`<button type="button" data-act="txt" data-id="${e(x.id)}">Editar título e descrição</button>`:''}<button type="button" class="hd ${off?'on':''}" data-act="hid" data-id="${e(x.id)}" aria-pressed="${off}">${off?'Mostrar no site':'Ocultar do site'}</button><button type="button" class="del" data-act="del" data-id="${e(x.id)}">Excluir</button>`;
- return `<article class="card${off?' off':''}">${inner}${aut}<div class="act">${act}</div></article>`;
+ return `<article class="card${off?' off':''}">${inner}${pz}${aut}<div class="act">${act}</div></article>`;
 }
 function draw(){
  const VV=V(),nc=VV.filter(cand).length;if(!nc&&vf.value=='c')vf.value='';
@@ -498,7 +533,7 @@ function draw(){
  $('n_oc').textContent=VV.filter(isHid).length;$('n_li').textContent=VV.filter(licOk).length;
  if(sf.value)r=r.filter(x=>x.src==sf.value);
  const s=so.value;
- r.sort(s=='v'?(a,b)=>sell(a)-sell(b):s=='V'?(a,b)=>sell(b)-sell(a):s=='0'?(a,b)=>a.o-b.o:s=='t'?(a,b)=>a.t.localeCompare(b.t,'pt'):s=='h'?(a,b)=>a.h-b.h:s=='H'?(a,b)=>b.h-a.h:(a,b)=>(b[s]||0)-(a[s]||0));
+ r.sort(s=='v'?(a,b)=>price(a)-price(b):s=='V'?(a,b)=>price(b)-price(a):s=='0'?(a,b)=>a.o-b.o:s=='t'?(a,b)=>a.t.localeCompare(b.t,'pt'):s=='h'?(a,b)=>a.h-b.h:s=='H'?(a,b)=>b.h-a.h:(a,b)=>(b[s]||0)-(a[s]||0));
  $('ctt').textContent=cat=='Todos'?'Todos os modelos':cat==EXT?'Excluídos do catálogo':cat;
  $('cn').textContent=r.length+(r.length==1?' modelo':' modelos');
  $('gr').innerHTML=r.length?r.map(card).join(''):'<div class="empty">Nenhum modelo encontrado com esses filtros.</div>';
@@ -542,6 +577,15 @@ $('gr').addEventListener('click',ev=>{const b=ev.target.closest('button[data-act
   else say('Texto atualizado.');}
  else if(a=='lnk')copiarLink(x);
  else if(a=='edt')openForm(x);
+ else if(a=='pvr'){const old=S.pv[id];delete S.pv[id];refresh();say(`"${x.t}" voltou ao preço calculado (${brl(calc(x))}).`,()=>{S.pv[id]=old;refresh();});}
+});
+/* sugestão de venda: vale ao sair do campo ou apertar Enter */
+$('gr').addEventListener('keydown',ev=>{if(ev.key=='Enter'&&ev.target.matches('input[data-pv]')){ev.preventDefault();ev.target.blur();}});
+$('gr').addEventListener('change',ev=>{const inp=ev.target.closest('input[data-pv]');if(!inp)return;const id=inp.dataset.pv,x=ALL().find(d=>d.id==id);if(!x)return;
+ const v=Math.round(parseFloat(String(inp.value).replace(',','.'))*100)/100,old=S.pv[id];
+ if(!(v>0)||Math.abs(v-calc(x))<0.005)delete S.pv[id];else S.pv[id]=v;
+ if(S.pv[id]===old)return draw();
+ refresh();say(S.pv[id]?`Sugestão de venda de "${x.t}": ${brl(v)}${v<cost(x)?' (abaixo do custo!)':''}.`:`"${x.t}" voltou ao preço calculado.`,()=>{if(old)S.pv[id]=old;else delete S.pv[id];refresh();});
 });
 
 async function copiarLink(x){
@@ -593,8 +637,8 @@ $('bak').addEventListener('click',()=>{try{const o=stateObj();delete o.token;con
 $('imp').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;
  try{const o=JSON.parse(await f.text());
   if(!confirm('Importar substitui as escolhas atuais deste painel. Continuar?')){ev.target.value='';return;}
-  const ns={ex:{},hid:{},lib:{},auto:{},ok:{}};
-  if(o.v==2){ns.ex=o.ex||{};ns.hid=o.hid||{};ns.lib=o.lib||{};ns.auto=o.auto||{};ns.ok=o.ok||{};M=o.man||[];IMP=o.imp||[];if(o.P)P={...P0,...o.P};}
+  const ns={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{}};
+  if(o.v==2){ns.ex=o.ex||{};ns.hid=o.hid||{};ns.lib=o.lib||{};ns.auto=o.auto||{};ns.ok=o.ok||{};ns.pv=o.pv||{};M=o.man||[];IMP=o.imp||[];if(o.P)P={...P0,...o.P};}
   else{(o.excluidos||[]).forEach(x=>ns.ex[x.id]=x.em||'importado');(o.ocultos_no_site||[]).forEach(x=>ns.hid[x.id]=1);
    if(Array.isArray(o.itens_manuais))M=o.itens_manuais.map((y,i)=>({id:y.id,src:'man',t:y.nome,g:y.categoria,s:y.subcategoria||'',x:y.descricao||'',i:'',idata:(y.imagem||'').startsWith('data:')?y.imagem:'',w:+y.peso_g||0,h:+y.tempo_s||0,cl:+y.cores||1,a:y.ams?1:0,lc:y.licenca||'Verificar',u:y.link||'',c:'BFS 3D',l:0,d:0,p:0,np:1,mn:+y.tempo_s||0,mx:+y.tempo_s||0,pf:'Manual',criado:y.criado||'',o:-1e13+i}));
    if(o.parametros_preco)P={...P0,...o.parametros_preco};}
@@ -681,7 +725,7 @@ async function loadEnc(){
  if(r2.ok)return await r2.json();
  throw new Error('indisponível');
 }
-function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{}};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};M.sort((a,b)=>a.o-b.o);}
+function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{}};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};M.sort((a,b)=>a.o-b.o);}
 function abrir(){$('gate').hidden=true;$('app').hidden=false;drawCfg();fromHash();stats();drawChips();draw();if(PEND||location.hash=='#importar'){abrirImp();if(PEND)mostrarImport(PEND);}}
 async function boot(){
  try{ENC=await loadEnc();}catch(_){gmsg.textContent='Não consegui verificar o acesso agora. Confira a internet e recarregue a página.';return;}
@@ -692,7 +736,7 @@ async function boot(){
 $('gform').addEventListener('submit',async ev=>{ev.preventDefault();gerr.textContent='';gok.disabled=true;const rot=gok.textContent;gok.textContent='Aguarde…';
  try{
   if(MODE=='login'){applyState(await unseal(ENC,$('gpw').value));try{ENCSHA=await ghSha('admin/estado.enc.json');}catch(_){ENCSHA=null;}
-   const pub=await lerLoja();if(pub)LASTSHOP=shopSig({itens:pub.itens,consulta:pub.consulta||[]});
+   await lerMercado();const pub=await lerLoja();if(pub)LASTSHOP=shopSig({itens:pub.itens,consulta:pub.consulta||[]});
    abrir();if(shopSig(shopData())!==LASTSHOP)touch();}
   else{
    const pw=$('gpw').value,pw2=$('gpw2').value,tk=$('gtk').value.trim();
