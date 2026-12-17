@@ -52,7 +52,8 @@
    "xo": "🎄 Árvore de Natal – Impressão Rápida Adicione um pouco de charme festivo à sua casa com esta árvore de Natal minimalista impressa em 3D!",
    "n": "Árvore de Natal minimalista",
    "d": "Árvore de Natal minimalista, de impressão rápida, para dar um toque festivo à casa.",
-   "q": "árvore de natal minimalista 3d"
+   "q": "árvore de natal minimalista 3d",
+   "p": "arvores-natal"
   },
   "68ae2b01bec27c6914a7e992": {
    "o": "Articulated Snakedragon ca.75cm",
@@ -275,7 +276,8 @@
    "xo": "Esta aranha assustadora é totalmente articulada e pode até pendurar em uma teia de filamento!",
    "n": "Aranha articulada de Halloween",
    "d": "Aranha assustadora totalmente articulada, que pode até ficar pendurada em uma teia de filamento.",
-   "q": "aranha articulada 3d"
+   "q": "aranha articulada 3d",
+   "p": "aranhas"
   },
   "6ada61b0ccf026ab3bb8af64": {
    "o": "dragão articulado",
@@ -357,6 +359,133 @@
    "d": "Vaso inspirado em uma concha do mar, com superfície texturizada.",
    "q": "vaso concha decorativo 3d",
    "p": "vasos"
+  },
+  "68b59e1d1b5946f4ee5e35c5": {
+   "o": "Log Cabin Birder feeder, support free design",
+   "n": "Comedouro para pássaros em formato de cabana de troncos, sem suportes",
+   "q": "comedouro pássaros cabana 3d",
+   "nt": "Nome feito só pelo título; foto e descrição ainda não conferidas"
+  },
+  "649b38c304ff2413921cf6ca": {
+   "o": "Flying Helicopter Toy (OLD)",
+   "n": "Helicóptero de brinquedo que voa",
+   "q": "helicóptero brinquedo voador 3d",
+   "nt": "Nome feito só pelo título (que diz OLD, versão antiga); foto e descrição ainda não conferidas"
+  },
+  "68a06c7616f725616759ffff": {
+   "o": "Funko Pop Groot",
+   "n": "Groot estilo Funko Pop (personagem)",
+   "q": "groot funko pop 3d",
+   "nt": "Nome feito só pelo título; foto e descrição ainda não conferidas"
+  },
+  "675272af10bc2ce5f62bc216": {
+   "o": "Christmas Tree",
+   "n": "Árvore de Natal decorativa",
+   "q": "árvore de natal decorativa 3d",
+   "p": "arvores-natal",
+   "nt": "Nome feito só pelo título; foto e descrição ainda não conferidas"
+  },
+  "6809264f83894a7c17eb8cd0": {
+   "o": "Realistic human skull",
+   "n": "Crânio humano realista",
+   "q": "crânio humano realista 3d",
+   "nt": "Nome feito só pelo título; foto e descrição ainda não conferidas"
+  },
+  "69a431bd4931ccd36533f284": {
+   "o": "DINOSAURIO ESQUELETO 10",
+   "n": "Esqueleto de dinossauro fofo (modelo 10)",
+   "q": "esqueleto dinossauro fofo 3d",
+   "p": "esqueletos-trex",
+   "nt": "Nome feito só pelo título (mesma série da peça \"Esqueleto de dinossauro fofo\" do site); foto e descrição ainda não conferidas"
+  },
+  "69a428c7bb1972ee3f36a4e8": {
+   "o": "ESQUELETO DINOSAURIO 6",
+   "n": "Esqueleto de dinossauro fofo (modelo 6)",
+   "q": "esqueleto dinossauro fofo 3d",
+   "p": "esqueletos-trex",
+   "nt": "Nome feito só pelo título (mesma série da peça \"Esqueleto de dinossauro fofo\" do site); foto e descrição ainda não conferidas"
+  },
+  "6998f92cb58ce6ac1f77c28c": {
+   "o": "Articulated Jaw Shark",
+   "n": "Tubarão articulado com mandíbula móvel",
+   "q": "tubarão articulado 3d",
+   "nt": "Nome feito só pelo título; foto e descrição ainda não conferidas"
+  },
+  "6a2de7feed916fdc388f70d3": {
+   "o": "Flexi Articulated Dragon",
+   "n": "Dragão flexi articulado",
+   "q": "dragão articulado flexi 3d",
+   "p": "dragoes-articulados",
+   "nt": "Nome feito só pelo título; foto e descrição ainda não conferidas"
+  },
+  "67f9aeb095d0713596e3d592": {
+   "o": "Articulated Orca",
+   "n": "Orca articulada",
+   "q": "orca articulada 3d",
+   "nt": "Nome feito só pelo título; foto e descrição ainda não conferidas"
+  },
+  "681fbe09f4b422c43de4cbbf": {
+   "o": "Articulated Spider",
+   "n": "Aranha articulada",
+   "q": "aranha articulada 3d",
+   "p": "aranhas",
+   "nt": "Nome feito só pelo título; foto e descrição ainda não conferidas"
+  },
+  "66d792cbd164d01a74ebd3c9": {
+   "o": "Articulated Sea Dragon",
+   "n": "Dragão-marinho articulado",
+   "q": "dragão marinho articulado 3d",
+   "p": "dragoes-articulados",
+   "nt": "Nome feito só pelo título; confira na foto se é um dragão mítico ou o animal marinho; descrição ainda não conferida"
+  },
+  "67ebf646964e766409bb151f": {
+   "o": "Manati articulado",
+   "n": "Peixe-boi articulado",
+   "q": "peixe-boi articulado 3d",
+   "nt": "Nome feito só pelo título; foto e descrição ainda não conferidas"
+  },
+  "6813e3c0bf737a7e52c79abc": {
+   "o": "Enderman Articulado (minecraft)",
+   "n": "Enderman articulado (personagem do Minecraft)",
+   "q": "enderman articulado minecraft 3d",
+   "nt": "Nome feito só pelo título; foto e descrição ainda não conferidas"
+  },
+  "69d06b65dbf3226746c51556": {
+   "o": "Quetzalcóatl articulado (sin soportes)",
+   "n": "Quetzalcóatl articulado, sem suportes",
+   "q": "dragão serpente articulado 3d",
+   "p": "dragoes-articulados",
+   "nt": "Nome feito só pelo título; foto e descrição ainda não conferidas"
+  },
+  "6990b77eb58ce6ac1f3648ca": {
+   "o": "dragón articulado",
+   "n": "Dragão articulado",
+   "q": "dragão articulado 3d",
+   "p": "dragoes-articulados",
+   "cat": "Brinquedos e jogos",
+   "nt": "Nome feito só pelo título; foto e descrição ainda não conferidas"
+  },
+  "63c01511c4dce386225aab9d": {
+   "o": "Woody articulado",
+   "n": "Woody articulado (personagem)",
+   "q": "woody articulado 3d",
+   "nt": "Nome feito só pelo título; foto e descrição ainda não conferidas"
+  },
+  "6a924c0f239afa5e803598fd": {
+   "o": "Roadrunner - On parts - NO CFS",
+   "n": "Papa-Léguas (Roadrunner), impresso em partes, sem CFS",
+   "q": "papa léguas 3d",
+   "nt": "Nome feito só pelo título; confira na foto se é o personagem ou o pássaro; descrição ainda não conferida"
+  },
+  "6a4bf6c3041019b801a6d759": {
+   "o": "Heihei the chicken – Moana's rooster - Multicolor",
+   "n": "Heihei, o galo da Moana (personagem), multicolor",
+   "q": "heihei galo moana 3d",
+   "nt": "Nome feito só pelo título; foto e descrição ainda não conferidas"
+  },
+  "2146865": {
+   "o": "Olaf o Boneco de Neve (sem AMS) V2",
+   "q": "olaf boneco de neve 3d"
   }
  },
  "grupos": {
@@ -369,7 +498,7 @@
    ]
   },
   "esqueletos-trex": {
-   "n": "Esqueletos de T-Rex",
+   "n": "Esqueletos de dinossauro",
    "rec": [
     "68fc9c69a44c74d51a22ac9f"
    ]
@@ -393,6 +522,18 @@
    "n": "Letreiros HOME",
    "rec": [
     "66aab2957b754e638d2b8472"
+   ]
+  },
+  "aranhas": {
+   "n": "Aranhas articuladas",
+   "rec": [
+    "6ac24315faee9c1a1951728d"
+   ]
+  },
+  "arvores-natal": {
+   "n": "Árvores de Natal",
+   "rec": [
+    "6ae378e59ec5138bb60a176e"
    ]
   }
  }

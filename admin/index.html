@@ -608,7 +608,7 @@ function card(x){
  const lib=(!man&&!baseOk(x))?`<button type="button" class="lk ${S.lib[x.id]?'on':''}" data-act="lib" data-id="${e(x.id)}">${S.lib[x.id]?'Licença comercial informada: desmarcar':'Tenho licença comercial deste modelo'}</button>`:'';
  const lnr=`<div class="lnr"><button type="button" class="cp" data-act="lnk" data-id="${e(x.id)}" title="Copia o endereço do anúncio deste modelo para você colar no WhatsApp">Copiar link</button><a href="${e(linkDe(x))}" target="_blank" rel="noopener" title="Abre o anúncio como a pessoa vai ver">Ver anúncio</a></div>`;
  const ar=S.auto[x.id],ac=!ar&&cand(x)?motivoAuto(x):'';let am=ar||ac,trd=false;
- if(ar&&ar.startsWith('idioma:')&&x.nv){const cu=motivoAuto(x);if(cu)am=cu;else trd=true;}
+ if(ar&&ar.startsWith('idioma:')&&x.nv){const cu=motivoAuto(x);if(cu)am=cu;else if(!(x.x||'').trim()||x.x!==(x.x0||''))trd=true;}
  const aut=am&&!isEx(x)?(trd?`<p class="aut"><b>Estava oculto por estar em outro idioma.</b> O nome e a descrição já foram traduzidos para o português; dá para mostrar no site.</p>`:`<p class="aut"><b>${ar?'Ocultado automaticamente':'Sugestão: ocultar'}:</b> ${e(motivoTxt(am))}.${am.startsWith('idioma:')?` <a href="${e(traduzir(x))}" target="_blank" rel="noopener">Traduzir</a>`:''}</p>`):'';
  const nt=(nomeDe(x)||{}).nt,t0=x.t0&&x.t0!==x.t?x.t0:'';
  const rvw=!isEx(x)&&(t0||nt)?`<p class="rvw">${t0?`<b>Título original:</b> ${e(t0)} <button type="button" data-act="nor" data-id="${e(x.id)}">Voltar ao original</button>`:''}${nt?`${t0?'<br>':''}<b>Revisão:</b> ${e(nt)}.`:''}</p>`:'';
@@ -1021,7 +1021,7 @@ function aplicarNomes(){
  if(!NOMES||!NOMES.itens)return 0;const VN=Math.max(1,+NOMES.v||1);let n=0;
  for(const x of IMP){
   const r=NOMES.itens[x.id];if(!r||typeof r.n!='string'||!r.n.trim())continue;
-  const nova=x.nv==null&&x.t===r.o&&(x.x||'')===(r.xo||'');
+  const nova=x.nv==null&&x.t===r.o&&(r.xo===undefined||(x.x||'')===r.xo);
   const atual=x.nv>0&&x.nv<VN&&x.t===x.na&&(x.x||'')===(x.da||'');
   if(!nova&&!atual)continue;
   if(nova){x.t0=x.t;x.x0=x.x||'';}
