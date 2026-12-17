@@ -522,7 +522,10 @@ const utf8b64=s=>b64e(te.encode(s));
 async function lerLoja(){try{const r=await fetch(GH+'loja-itens.json?ref='+BR+'&t='+Date.now(),{headers:{...hd(),Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(!r.ok)return null;const j=await r.json();return j&&Array.isArray(j.itens)?j:null;}catch(_){return null;}}
 
 /* ===== salvar ===== */
-const stateObj=()=>({v:2,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,mr:S.mr,mp:S.mp,mx:S.mx,sk:S.sk,man:M.map(({idata,...r})=>r),imp:IMP,P});
+/* versão do formato das escolhas guardadas: aumentar sempre que o painel passar a guardar um campo novo.
+   Uma página mais antiga que os dados já salvos se recusa a gravar (senão apagaria o que ela não conhece). */
+const BUILD=1;
+const stateObj=()=>({v:2,ver:BUILD,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,mr:S.mr,mp:S.mp,mx:S.mx,sk:S.sk,man:M.map(({idata,...r})=>r),imp:IMP,P});
 async function doSave(){
  if(ENCSHA){const cur=await ghSha('admin/estado.enc.json');if(cur!==ENCSHA){await juntar();ENCSHA=cur;}}
  for(const m of M){if(m.idata){await ghPut('img/'+m.id+'.jpg',m.idata.split(',')[1],'Imagem: '+m.t);m.i='img/'+m.id+'.jpg?v='+Date.now();delete m.idata;}}
@@ -537,8 +540,10 @@ function mergeMap(b,l,r){b=b||{};l=l||{};const o={...(r||{})};for(const k of new
 function mergeArr(b,l,r){const m=a=>Object.fromEntries((a||[]).map(x=>[x.id,x])),mm=mergeMap(m(b),m(l),m(r)),vis=new Set(),out=[];for(const x of [...(l||[]),...(r||[])])if(mm[x.id]&&!vis.has(x.id)){vis.add(x.id);out.push(mm[x.id]);}return out;}
 function merge3(b,l,r){const o={...r};for(const k of ['ex','hid','lib','auto','ok','pv','mq','mr','mp','mx','mk','P'])o[k]=mergeMap(b[k],l[k],r[k]);for(const k of ['man','imp'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['mkd','sk'])o[k]=J(b[k])!==J(l[k])?l[k]:r[k];o.v=2;o.token=TOKEN;return o;}
 async function lerRemoto(){const r=await fetch(GH+'admin/estado.enc.json?ref='+BR+'&t='+Date.now(),{headers:{...hd(),Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(!r.ok)throw 0;const f=await r.json();if(f.salt!==b64e(SALT))throw 0;
- return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(f.iv)},KEY,b64d(f.ct))));}
-async function juntar(){let r;try{r=await lerRemoto();}catch(_){const e=new Error('OUTRA_JANELA');e.conflito=true;throw e;}
+ const o=JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(f.iv)},KEY,b64d(f.ct))));
+ if((o.ver||0)>BUILD){const e=new Error('PAGINA_ANTIGA');e.antiga=true;throw e;}
+ return o;}
+async function juntar(){let r;try{r=await lerRemoto();}catch(e0){const e=new Error(e0&&e0.antiga?'PAGINA_ANTIGA':'OUTRA_JANELA');e.conflito=true;e.antiga=!!(e0&&e0.antiga);throw e;}
  const idata=Object.fromEntries(M.filter(m=>m.idata).map(m=>[m.id,m.idata]));
  applyState(merge3(BASE||{},stateObj(),r));M.forEach(m=>{if(idata[m.id])m.idata=idata[m.id];});
  BASE=r;LASTSHOP=null;drawCfg();stats();drawChips();draw();if(!$('revm').hidden)drawRev();
@@ -549,7 +554,7 @@ const touch=()=>{if(LOCK)return;dirty=true;stat('Alterações ainda não salvas�
 async function flush(){
  if(busy||!dirty)return;busy=true;dirty=false;stat('Salvando…','w');let bad=false;
  try{await doSave();stat('Salvo no GitHub. A vitrine atualiza em cerca de 1 minuto.','ok');}
- catch(err){if(err.conflito){LOCK=true;dirty=false;clearTimeout(tmr);stat('Outra janela do painel salvou mudanças mais novas. Nada foi sobrescrito, mas o que você fez aqui não foi salvo. Recarregue a página (Ctrl+F5) e refaça.','err');}else{dirty=true;bad=true;stat('Não salvou: '+err.message,'err');}}
+ catch(err){if(err.conflito){LOCK=true;dirty=false;clearTimeout(tmr);stat(err.antiga?'Esta página do painel está desatualizada e não salvou, para não apagar dados mais novos. Feche e abra o painel de novo (recarregue a página) e refaça o que fez aqui.':'Outra janela do painel salvou mudanças mais novas. Nada foi sobrescrito, mas o que você fez aqui não foi salvo. Recarregue a página (Ctrl+F5) e refaça.','err');}else{dirty=true;bad=true;stat('Não salvou: '+err.message,'err');}}
  finally{busy=false;if(dirty){clearTimeout(tmr);tmr=setTimeout(flush,bad?10000:800);}}
 }
 window.addEventListener('beforeunload',ev=>{if(dirty||busy){ev.preventDefault();ev.returnValue='';}});
@@ -1075,13 +1080,25 @@ $('nrv_ver').addEventListener('click',()=>{vf.value='n';lf.value='';sf.value='';
 
 /* ===== entrada (senha) ===== */
 const gin=$('gin'),gnew=$('gnew'),gerr=$('gerr'),gok=$('gok'),gmsg=$('gmsg');
-let ENC=null,MODE='';
+let ENC=null,ENCTXT='',MODE='';
 async function loadEnc(){
  try{const r=await fetch('https://api.github.com/repos/'+REPO+'/contents/admin/estado.enc.json?ref='+BR+'&t='+Date.now(),{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'});
-  if(r.status==404)return null;if(r.ok)return await r.json();}catch(_){}
+  if(r.status==404)return null;if(r.ok){const t=await r.text(),j=JSON.parse(t);ENCTXT=t;return j;}}catch(_){}
  const r2=await fetch('estado.enc.json?t='+Date.now(),{cache:'no-store'});
- if(r2.ok)return await r2.json();
+ if(r2.ok){const t=await r2.text(),j=JSON.parse(t);ENCTXT=t;return j;}
  throw new Error('indisponível');
+}
+/* número (sha) que o GitHub dá ao arquivo, calculado do próprio texto lido: só vale para os dados que esta janela realmente leu */
+async function blobSha(txt){const b=te.encode(txt),h=te.encode('blob '+b.length+'\0'),all=new Uint8Array(h.length+b.length);all.set(h);all.set(b,h.length);return[...new Uint8Array(await crypto.subtle.digest('SHA-1',all))].map(x=>x.toString(16).padStart(2,'0')).join('');}
+const MSG_ANTIGA='Esta página do painel é mais antiga que os dados salvos. Feche e abra o painel de novo (recarregue a página) e entre outra vez.';
+/* a cópia lida ao abrir a página pode estar velha (página aberta há tempo, ou lida do site e não do GitHub): se já existe gravação mais nova, usa a mais nova antes de mostrar qualquer coisa */
+async function sincronizarNaEntrada(){
+ let cur=null;try{cur=await ghSha('admin/estado.enc.json');}catch(_){}
+ if(!cur)return;
+ if(!ENCSHA){ENCSHA=cur;return;}
+ if(cur===ENCSHA)return;
+ let r;try{r=await lerRemoto();}catch(e){throw new Error(e&&e.antiga?MSG_ANTIGA:'Não consegui carregar os dados mais novos do GitHub. Tente de novo em instantes.');}
+ applyState(r);BASE=JSON.parse(JSON.stringify(stateObj()));ENCSHA=cur;
 }
 function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mp:s.mp||{},mx:s.mx||{},sk:s.sk||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};M.sort((a,b)=>a.o-b.o);}
 function abrir(){$('gate').hidden=true;$('app').hidden=false;drawCfg();fromHash();stats();drawChips();draw();if(PEND||location.hash=='#importar'){abrirImp();if(PEND)mostrarImport(PEND);}else if(PENDMK||location.hash=='#mercado'){abrirMk();if(PENDMK)aplicarMk(PENDMK);}}
@@ -1093,7 +1110,11 @@ async function boot(){
 }
 $('gform').addEventListener('submit',async ev=>{ev.preventDefault();gerr.textContent='';gok.disabled=true;const rot=gok.textContent;gok.textContent='Aguarde…';
  try{
-  if(MODE=='login'){applyState(await unseal(ENC,$('gpw').value));BASE=JSON.parse(JSON.stringify(stateObj()));try{ENCSHA=await ghSha('admin/estado.enc.json');}catch(_){ENCSHA=null;}
+  if(MODE=='login'){const s0=await unseal(ENC,$('gpw').value);
+   if((s0.ver||0)>BUILD)throw new Error(MSG_ANTIGA);
+   applyState(s0);BASE=JSON.parse(JSON.stringify(stateObj()));
+   try{ENCSHA=ENCTXT?await blobSha(ENCTXT):null;}catch(_){ENCSHA=null;}
+   await sincronizarNaEntrada();
    const pub=await lerLoja();if(pub)LASTSHOP=shopSig({itens:pub.itens,consulta:pub.consulta||[]});
    const nA=await carregarNomes();
    abrir();if(nA||shopSig(shopData())!==LASTSHOP)touch();}
