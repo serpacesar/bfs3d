@@ -852,6 +852,266 @@
    "n": "Porta-velas escultural para velas pequenas (tealight)",
    "d": "Porta-velas modernos e esculturais, que trazem um brilho quente e arquitetônico para qualquer ambiente.",
    "q": "porta velas tealight decorativo 3d"
+  },
+  "3832639": {
+   "o": "Trio de vasos em espiral",
+   "n": "Trio de vasos em espiral",
+   "d": "Três vasos que combinam entre si, com estrias curvas e borda ondulada levemente aberta. Ficam bem sozinhos ou juntos, em trio, na estante, na mesa ou no aparador.",
+   "q": "vaso espiral decorativo trio 3d",
+   "cat": "Casa e decoração",
+   "nt": "Descrição traduzida do alemão"
+  },
+  "3828170": {
+   "o": "Vaso alto com estrias em espiral",
+   "n": "Vaso alto com estrias em espiral",
+   "d": "Vaso alto e calmo, com 72 estrias que giram devagar pelo corpo e somem antes da borda levemente aberta. Impresso em PLA fosco, parece cerâmica e combina com capim-dos-pampas ou galhos secos.",
+   "q": "vaso alto estriado decorativo 3d",
+   "cat": "Casa e decoração"
+  },
+  "3839460": {
+   "o": "Cachepô em espiral com suporte tripé",
+   "n": "Cachepô em espiral com suporte tripé",
+   "d": "Cachepô em formato de ovo, com estrias em espiral que somem antes da borda, apoiado em um tripé fino que o ergue 30 mm da mesa. Mede Ø 124 × 100 mm e não tem furo de dreno: o vaso da planta fica dentro.",
+   "q": "cachepô vaso espiral suporte 3d",
+   "cat": "Casa e decoração"
+  },
+  "3837001": {
+   "o": "Vaso estriado com dreno e vaso interno",
+   "n": "Vaso estriado com dreno e vaso interno",
+   "d": "Vaso pequeno de janela com vaso interno removível e uma onda mais baixa na frente, que facilita pegar e levar à pia. Tem 7 furos de drenagem e mede cerca de 98 mm de largura por 92 mm de altura, bom para uma suculenta pequena.",
+   "q": "vaso suculenta estriado dreno 3d",
+   "cat": "Casa e decoração"
+  },
+  "3829693": {
+   "o": "Bandejas decorativas Céu",
+   "n": "Bandejas decorativas Céu",
+   "d": "Quatro bandejas decorativas inspiradas na nuvem, na lua, na estrela e no nascer do sol, com paredes texturizadas e relevos delicados. Servem para guardar joias e pequenos acessórios e enfeitar o seu cantinho favorito.",
+   "q": "bandeja decorativa joias lua nuvem 3d",
+   "cat": "Casa e decoração",
+   "nt": "A ficha do criador traz 105 g e 4 h; confira se isso cobre as quatro bandejas"
+  },
+  "3852236": {
+   "o": "Bandeja de joias acolchoada com detalhes dourados",
+   "n": "Bandeja de joias acolchoada com detalhes dourados",
+   "d": "Bandeja de joias de ar luxuoso, inspirada no estofado capitonê, com losangos esculpidos e botões dourados em contraste por fora e por dentro.",
+   "q": "bandeja joias decorativa dourada 3d",
+   "cat": "Casa e decoração"
+  },
+  "3832114": {
+   "o": "Bandeja de girassol",
+   "n": "Bandeja de girassol",
+   "d": "Bandeja de 180 × 20 mm com borda ondulada aberta e um girassol multicolorido no fundo, boa para joias, chaves e moedas.",
+   "q": "bandeja girassol joias chaves 3d",
+   "cat": "Casa e decoração"
+  },
+  "3819783": {
+   "o": "Tigela decorativa vaquinha Highland",
+   "n": "Tigela decorativa vaquinha Highland",
+   "d": "Vaquinha Highland de pelos felpudos, chifres curvos e carinha simpática, segurando entre as patas uma tigela estriada. Serve para doces, chaves, moedas, anéis ou só como enfeite.",
+   "q": "tigela decorativa vaca highland 3d",
+   "cat": "Casa e decoração"
+  },
+  "3842915": {
+   "o": "Tigela porta-trecos com passarinho",
+   "n": "Tigela porta-trecos com passarinho",
+   "d": "Passarinho de penas em camadas e cauda erguida ao lado de uma tigela em forma de folha com nervuras, com uma florzinha e folhagem na base. Guarda anéis, brincos, chaves, moedas e pequenos acessórios.",
+   "q": "tigela porta joias passarinho folha 3d",
+   "cat": "Casa e decoração"
+  },
+  "3842826": {
+   "o": "Tigela porta-trecos com coruja",
+   "n": "Tigela porta-trecos com coruja",
+   "d": "Coruja de penas texturizadas, olhos expressivos e garras firmes na borda, vigiando a tigela. Uma montanha e uma floresta em relevo contornam a peça. Serve para chaves, moedas, joias e doces embalados.",
+   "q": "tigela porta chaves coruja 3d",
+   "cat": "Casa e decoração"
+  },
+  "3842558": {
+   "o": "Porta-vela flor de lótus",
+   "n": "Porta-vela flor de lótus",
+   "d": "Flor de lótus de pétalas em camadas sobre uma base redonda estável, com o centro rebaixado para uma vela LED pequena (tealight) ou para guardar joias e pequenos objetos.",
+   "q": "porta vela flor de lótus 3d",
+   "cat": "Casa e decoração"
+  },
+  "3844805": {
+   "o": "Porta-vela com cardeal",
+   "n": "Porta-vela com cardeal",
+   "d": "Porta-vela decorativo com um cardeal vermelho de perfil sobre uma base preta. Imprime em 3 partes, que se unem com cola.",
+   "q": "porta vela decorativo cardeal passaro 3d",
+   "cat": "Casa e decoração",
+   "nt": "Para vela de verdade, avise o cliente que o PLA amolece com o calor; prefira vela LED"
+  },
+  "3825734": {
+   "o": "Árvore porta-joias",
+   "n": "Árvore porta-joias",
+   "d": "Árvore para pendurar colares e pulseiras nas folhas, com uma plataforma na base para os anéis. Vem dividida em 3 partes com encaixes, o que facilita a impressão.",
+   "q": "árvore porta joias colares 3d",
+   "cat": "Casa e decoração"
+  },
+  "3822581": {
+   "o": "Porta-guardanapo em formato de aliança",
+   "n": "Porta-guardanapo em formato de aliança",
+   "d": "Porta-guardanapo de corpo abaulado, em formato de aliança, com aro dourado nas duas pontas e o corpo na cor que você quiser. Bom para casamentos, aniversários, Natal e mesa posta. Diâmetro externo de 50,4 mm.",
+   "q": "porta guardanapo aliança casamento",
+   "cat": "Casa e decoração"
+  },
+  "3817068": {
+   "o": "Kit de banheiro estriado com 7 peças",
+   "n": "Kit de banheiro estriado com 7 peças",
+   "d": "Saboneteira com escoamento, dispensador de sabão, porta-escovas, pote com tampa de rosca, porta-cotonetes, copo e bandeja redonda, todos com estrias verticais finas. O dispensador usa uma bomba de 28 mm, comprada à parte.",
+   "q": "kit banheiro estriado saboneteira 3d",
+   "cat": "Casa e decoração",
+   "nt": "Kit completo de 669 g e cerca de 32 h, em 9 placas (4 em verde-sálvia e 5 em branco); dá para vender só algumas peças"
+  },
+  "3836494": {
+   "o": "Porta-papel-toalha estilo japandi",
+   "n": "Porta-papel-toalha estilo japandi",
+   "d": "Suporte de rolo de papel-toalha para deixar à mostra na bancada, com estrias em torção e abertura curva na frente que facilita puxar a folha. Imprime em duas peças que se rosqueiam, para ter dois tons sem trocar de filamento.",
+   "q": "porta papel toalha bancada cozinha 3d",
+   "cat": "Casa e decoração"
+  },
+  "3845269": {
+   "o": "Organizador de pia para sabão e esponja",
+   "n": "Organizador de pia para sabão e esponja",
+   "d": "Organizador compacto para a pia da cozinha, para sabão e esponja, com fundo elevado que deixa a água escorrer e ajuda a manter a área seca. Existe em 15, 20 e 25 cm.",
+   "q": "organizador pia esponja sabão escorredor",
+   "cat": "Casa e decoração",
+   "nt": "O preço usa o perfil do tamanho menor (153 g); as versões de 20 e 25 cm pesam 177 g e 215 g"
+  },
+  "3836580": {
+   "o": "Porta-lenços de papel com nuvens",
+   "n": "Porta-lenços de papel com nuvens",
+   "d": "Capa para caixa de lenços com nuvens em camadas, lua crescente e estrelas, boa para quarto de bebê ou infantil. A tampa sai fácil para trocar a caixa. Cabe caixa retangular de até 234 × 126 × 96 mm, então meça a sua antes.",
+   "q": "capa porta lenços de papel nuvem 3d",
+   "cat": "Casa e decoração"
+  },
+  "3835971": {
+   "o": "Porta-controles estriado",
+   "n": "Porta-controles estriado",
+   "d": "Porta-controle remoto com acabamento estriado e topo inclinado, que deixa TV, som e streaming juntos e à vista. Fica bem na mesa de centro ou no rack.",
+   "q": "porta controle remoto organizador estriado",
+   "cat": "Ferramentas e organização"
+  },
+  "3849106": {
+   "o": "Porta-cartas e organizador de mesa com arco",
+   "n": "Porta-cartas e organizador de mesa com arco",
+   "d": "Organizador minimalista de inspiração japonesa e escandinava, com silhueta de quarto de círculo e relevo de arcos em degraus. Guarda cartas, cadernos e pequenos itens na mesa ou na entrada de casa. Imprime sem suportes.",
+   "q": "porta cartas organizador mesa escritório 3d",
+   "cat": "Ferramentas e organização"
+  },
+  "3824223": {
+   "o": "Porta-canetas estriado com divisória",
+   "n": "Porta-canetas estriado com divisória",
+   "d": "Copo para canetas com estrias verticais finas e divisória removível, para canetas, tesouras e marcadores não ficarem misturados. O arquivo pronto tem três compartimentos iguais.",
+   "q": "porta canetas estriado divisória 3d",
+   "cat": "Ferramentas e organização"
+  },
+  "3869835": {
+   "o": "Organizador espiral inclinado",
+   "n": "Organizador espiral inclinado",
+   "d": "Porta-lápis escultural, com exterior torcido em espiral e abertura inclinada, que dá personalidade à mesa e mantém tudo organizado.",
+   "q": "porta lápis espiral 3d",
+   "cat": "Ferramentas e organização"
+  },
+  "3815816": {
+   "o": "Organizador de cabeceira para celular e controle",
+   "n": "Organizador de cabeceira para celular e controle",
+   "d": "Suporte para a cabeceira que guarda celular e controle remoto, com espaço também para estojos de fones de ouvido. Comporta celular com capa grossa.",
+   "q": "organizador cabeceira celular controle 3d",
+   "cat": "Ferramentas e organização",
+   "nt": "O criador recomenda cor escura: a peça tem só duas paredes e o preenchimento aparece em cores claras"
+  },
+  "3825810": {
+   "o": "Suporte de mesa para celular",
+   "n": "Suporte de mesa para celular",
+   "d": "Suporte simples de ângulo fixo que mantém o celular em pé, com apoio inclinado atrás e borda elevada na frente para segurá-lo. No teste do criador, o celular com capa ficou firme ao tocar na tela.",
+   "q": "suporte celular mesa 3d",
+   "cat": "Ferramentas e organização"
+  },
+  "3817406": {
+   "o": "Gatinho dorminhoco para monitor",
+   "n": "Gatinho dorminhoco para monitor",
+   "d": "Gatinha dorminhoca que descansa na borda de cima do monitor e dá personalidade e aconchego à mesa de trabalho.",
+   "q": "gato dormindo enfeite monitor 3d",
+   "cat": "Casa e decoração"
+  },
+  "3844149": {
+   "o": "Tartaruga marinha escultural",
+   "n": "Tartaruga marinha escultural",
+   "d": "Tartaruga marinha esculpida, com contornos fluidos, cristas em camadas e casco com padrão de ondas. Traz a calma do oceano para a decoração da casa.",
+   "q": "tartaruga marinha escultura decorativa 3d",
+   "cat": "Arte e esculturas"
+  },
+  "3857591": {
+   "o": "Cervo em pé",
+   "n": "Cervo em pé",
+   "d": "Escultura realista de cervo em pé sobre uma pequena base oval com grama, com pelagem texturizada, pescoço longo, orelhas pontudas e chifres ramificados.",
+   "q": "cervo escultura decorativa 3d",
+   "cat": "Arte e esculturas"
+  },
+  "3842720": {
+   "o": "Gato low poly",
+   "n": "Gato low poly",
+   "d": "Escultura de gato em faces geométricas, de visual moderno e minimalista. A luz muda o jeito como as superfícies angulares aparecem. Boa decoração e presente para quem ama gatos.",
+   "q": "gato geométrico escultura low poly",
+   "cat": "Arte e esculturas",
+   "nt": "Título e descrição traduzidos do alemão"
+  },
+  "3842671": {
+   "o": "Dupla de pinguins low poly",
+   "n": "Dupla de pinguins low poly",
+   "d": "Pinguim grande e filhote lado a lado, em faces geométricas que ficam suaves ou bem contrastadas conforme o filamento. Escultura pequena para estante ou mesa.",
+   "q": "pinguim geométrico escultura low poly",
+   "cat": "Arte e esculturas",
+   "nt": "Título e descrição traduzidos do alemão"
+  },
+  "3844694": {
+   "o": "Raposa fenec estilo tricô",
+   "n": "Raposa fenec estilo tricô",
+   "d": "Raposa-do-deserto (fenec) com textura que imita tricô. Dá para imprimir em uma peça só ou em partes coladas, sem precisar de impressão multicolor.",
+   "q": "raposa fenec miniatura 3d",
+   "cat": "Arte e esculturas"
+  },
+  "3825349": {
+   "o": "Telefone de brinquedo com 12 botões móveis",
+   "n": "Telefone de brinquedo com 12 botões móveis",
+   "d": "Telefone de mentirinha do tamanho da palma da mão (60 × 124 × 12,4 mm), com doze botões que se mexem e ícones em relevo, como câmera, nota musical, foguete e patinha. Não tem pilhas, eletrônica nem som.",
+   "q": "telefone de brinquedo botões 3d",
+   "cat": "Brinquedos e jogos"
+  },
+  "3825438": {
+   "o": "Jogo da velha com tampa que abre e fecha",
+   "n": "Jogo da velha com tampa que abre e fecha",
+   "d": "Jogo da velha compacto, com tampa que abre e fecha.",
+   "q": "jogo da velha com tampa 3d",
+   "cat": "Brinquedos e jogos"
+  },
+  "3819887": {
+   "o": "Quebra-cabeça mecânico de três peças",
+   "n": "Quebra-cabeça mecânico de três peças",
+   "d": "Quebra-cabeça mecânico de três peças e um segredo, descrito desde 1893 e feito antes em madeira nas aulas das escolas. Exercita o raciocínio espacial.",
+   "q": "quebra cabeça mecânico três peças",
+   "cat": "Brinquedos e jogos"
+  },
+  "3819043": {
+   "o": "Chaveiro de pug",
+   "n": "Chaveiro de pug",
+   "d": "Chaveiro em formato de pug, bem fofinho.",
+   "q": "chaveiro pug 3d",
+   "cat": "Moda"
+  },
+  "3817233": {
+   "o": "Chaveiro de bailarina",
+   "n": "Chaveiro de bailarina",
+   "d": "Chaveiro elegante em duas cores, inspirado no salto grand jeté do balé. Serve de chaveiro, enfeite de bolsa ou lembrancinha para quem ama dança. Tem 70 mm de largura.",
+   "q": "chaveiro bailarina balé 3d",
+   "cat": "Moda"
+  },
+  "3826795": {
+   "o": "Chaveiro de suculenta",
+   "n": "Chaveiro de suculenta",
+   "d": "Pingente em formato de suculenta, com o furo para a argola já previsto no desenho. Serve de chaveiro ou enfeite de bolsa.",
+   "q": "chaveiro suculenta 3d",
+   "cat": "Moda"
   }
  },
  "grupos": {

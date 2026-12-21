@@ -161,6 +161,16 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 .bm{display:inline-block;background:var(--acc);color:#fff!important;font-weight:700;padding:10px 16px;border-radius:10px;text-decoration:none;cursor:grab}
 .il{margin:6px 0;padding-left:20px;max-height:220px;overflow:auto;font-size:14.5px}
 .il small{color:var(--mut)}
+.sugb{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0 12px}
+.sugb p{margin:4px 0}
+.sgl{list-style:none;margin:6px 0;padding:0;max-height:min(50vh,430px);overflow:auto;border-top:1px solid var(--line)}
+.sgl li{border-bottom:1px solid var(--line)}
+.frm .sgl label.ck{padding:8px 2px;cursor:pointer;font-weight:400;font-size:14.5px;gap:10px}
+.frm .sgl input{flex:none}
+.sgl img{width:60px;height:60px;object-fit:cover;border-radius:8px;flex:none;background:var(--line)}
+.sgl span{display:flex;flex-direction:column;min-width:0}
+.sgl small{color:var(--mut)}
+.sgb{background:none;border:0;padding:0;font:inherit;color:var(--g);text-decoration:underline;cursor:pointer}
 #imp_t,#mk_t{width:100%;min-height:90px}
 .mkr{font-size:14.5px;margin:8px 0}
 .addb small{font-weight:400;opacity:.85}
@@ -325,6 +335,7 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <div class="fa"><button type="button" id="fcan">Cancelar</button><button type="submit" class="pri" id="fok">Salvar item</button></div>
 </form></div>
 <div class="mdl" id="impm" hidden><div class="frm imp"><h2>Importar curtidas</h2>
+<div class="sugb"><b>Sugestões com licença liberada</b><p class="cn2">Modelos escolhidos pelo Claude com licença CC0, BY, BY-SA ou BY-ND (as que permitem vender), sem personagens nem marcas e com nome e descrição em português. Você escolhe quais entram no catálogo.</p><p style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 0"><button type="button" id="imp_sug" class="addb" style="background:var(--g)">Ver sugestões</button><span class="cn2" id="imp_sugm" role="status"></span></p></div>
 <ol class="cn2" style="margin:8px 0;padding-left:20px;line-height:1.6">
 <li>Crie o favorito (só uma vez): clique em <b>Copiar código do favorito</b>, depois clique com o botão direito na barra de favoritos do Chrome (Ctrl+Shift+B mostra a barra), escolha <b>Adicionar página…</b>, ponha o nome <b>Coletar curtidas BFS 3D</b>, cole o código no campo do endereço (Ctrl+V) e salve. Se preferir, tente arrastar o botão laranja para a barra. <b>Já tem o favorito antigo?</b> Clique nele com o botão direito, escolha <b>Editar</b> e cole o código novo no lugar do endereço: só o novo traz as fotos extras de cada modelo.</li>
 <li>Abra a sua página de curtidas no <a id="imp_lk" target="_blank" rel="noopener">MakerWorld</a> ou no <a id="imp_lk2" target="_blank" rel="noopener">Creality Cloud</a> e clique nesse favorito. Ele lê a lista inteira, o que leva cerca de 30 segundos. O mesmo favorito serve para os dois sites.</li>
@@ -993,7 +1004,7 @@ $('secf').addEventListener('submit',async ev=>{ev.preventDefault();
  secm.hidden=true;dirty=true;clearTimeout(tmr);flush();say('Atualizando senha e token…');});
 
 /* ===== importar curtidas ===== */
-let PEND=null,NOVOS=[],ATUAL=[];
+let PEND=null,NOVOS=[],ATUAL=[],SUGSEL=null;
 const MAPC={'Morada':'Casa e decoração','Brinquedos e jogos':'Brinquedos e jogos','Hobbies e faça você mesmo':'Hobbies e DIY','Miniaturas':'Miniaturas','Ferramentas':'Ferramentas e organização','Arte':'Arte e esculturas','Moda':'Moda','Impressora 3D':'Acessórios para impressora 3D','Adereços e Cosplays':'Brinquedos e jogos'};
 const MAPCC={'Toys & Games':'Brinquedos e jogos','Miniatures':'Miniaturas','Household':'Casa e decoração','3D Printers':'Acessórios para impressora 3D','Art & Design':'Arte e esculturas','Fashion':'Moda','Hobbies & DIY':'Hobbies e DIY','Education':'Educação','Tools':'Ferramentas e organização'};
 const SUBCC={'Board Games & Card Games':'Jogos de tabuleiro','Characters & Creatures':'Personagens e criaturas','Construction Toys':'Brinquedos de montar','Props & Terrain':'Cenários e adereços','Home Decorations & Ornaments':'Decoração e enfeites','Sculptures & Artworks':'Esculturas e obras de arte','Game Props':'Adereços de jogos','Miniature Games & Accessories':'Jogos de miniaturas','Cosplay':'Cosplay','Personal Accessories':'Acessórios pessoais','Drones & Aircraft':'Drones e aeronaves','Robots & Mechs':'Robôs e mechas','Educational Aids':'Material didático','3D Printer Parts':'Peças de impressora 3D','Tools & Spare Parts':'Ferramentas e peças'};
@@ -1023,12 +1034,29 @@ const bm=$('bm');bm.href='javascript:void('+encodeURIComponent(COLETOR.trim().re
 $('bm_copy').addEventListener('click',async()=>{const c=bm.getAttribute('href'),m=$('bm_msg');try{await navigator.clipboard.writeText(c);m.textContent='Código copiado. Agora crie o favorito e cole no campo do endereço.';}catch(_){const t=document.createElement('textarea');t.value=c;t.style.cssText='width:100%;height:70px';m.textContent='Não consegui copiar sozinho. Copie o texto abaixo (Ctrl+A, Ctrl+C):';m.after(t);t.select();}});
 bm.addEventListener('click',ev=>{ev.preventDefault();say('Arraste este botão para a barra de favoritos do Chrome. Não precisa clicar nele aqui.');});
 $('imp_lk').href=MWLIKES;$('imp_lk2').href=CCLIKES;
+/* sugestões com licença liberada: lista com fotos e caixas de seleção; só entra o que estiver marcado quando você clicar em Adicionar */
+function sugBtn(){const k=SUGSEL?SUGSEL.size:0;$('imp_ok').disabled=!k;$('imp_ok').textContent=k?`Adicionar ${k} ao catálogo`:(NOVOS.length?'Marque ao menos uma':'Nada novo para adicionar');}
+function drawSug(total){
+ const n=NOVOS.length,ja=total-n;
+ let h=n?`<p><b>${n}</b> ${n==1?'sugestão nova':'sugestões novas'}, todas com licença que permite venda.${ja>0?` ${ja} ${ja==1?'já está no catálogo e não aparece':'já estão no catálogo e não aparecem'} aqui.`:''} Desmarque o que não quiser e clique em <b>Adicionar</b>: nada vai para a vitrine antes disso. As fotos extras ficam retidas até você revisar.</p>`:`<p>${total==1?'A sugestão já está':'Todas as '+total+' sugestões já estão'} no catálogo. Nada novo para adicionar.</p>`;
+ if(n)h+=`<p class="cn2"><button type="button" class="sgb" id="sg_all">Marcar todas</button> · <button type="button" class="sgb" id="sg_none">Desmarcar todas</button></p><ul class="sgl">${NOVOS.map(x=>`<li><label class="ck"><input type="checkbox" data-sg="${e(x.id)}" checked>${x.i?`<img src="${e(x.i)}" alt="" loading="lazy">`:''}<span><b>${e(x.t)}</b><small>${e(x.g)} · ${hm(x.h)} · ${x.w} g · licença ${e(x.lc)} · preço sugerido ${brl(calc(x))}</small></span></label></li>`).join('')}</ul>`;
+ $('imp_res').innerHTML=h;sugBtn();abrirImp();setTimeout(()=>{try{$('imp_res').scrollIntoView({block:'start'});}catch(_){}},0);
+}
+$('imp_res').addEventListener('change',ev=>{const c=ev.target&&ev.target.closest&&ev.target.closest('input[data-sg]');if(!c||!SUGSEL)return;if(c.checked)SUGSEL.add(c.dataset.sg);else SUGSEL.delete(c.dataset.sg);sugBtn();});
+$('imp_res').addEventListener('click',ev=>{const b=ev.target&&ev.target.closest&&ev.target.closest('#sg_all,#sg_none');if(!b||!SUGSEL)return;const todas=b.id=='sg_all';SUGSEL=new Set(todas?NOVOS.map(x=>x.id):[]);$('imp_res').querySelectorAll('input[data-sg]').forEach(c=>{c.checked=todas;});sugBtn();});
+$('imp_sug').addEventListener('click',async()=>{const b=$('imp_sug'),m=$('imp_sugm');b.disabled=true;m.textContent='Carregando…';
+ try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),8000);let r;try{r=await fetch('../sugestoes-bfs.json?t='+Date.now(),{cache:'no-store',signal:ctl.signal});}finally{clearTimeout(tm);}
+  if(!r.ok)throw 0;const o=await r.json();if(!o||o.bfs3d!=='curtidas'||!o.sug||!Array.isArray(o.itens))throw 0;
+  PEND=o;m.textContent='';mostrarImport(o);
+ }catch(_){m.textContent='Não consegui carregar as sugestões agora. Tente de novo em instantes.';}
+ b.disabled=false;});
 function mostrarImport(data){
  const itens=Array.isArray(data&&data.itens)?data.itens:[];
  const conhecidos=new Set(ALL().map(x=>x.id));
  const site=data&&data.site=='cc'?'cc':'mw',nomeSite=site=='cc'?'Creality Cloud':'MakerWorld';
- NOVOS=[];ATUAL=[];let sem=0,semFoto=0;const EXIST=new Map(ALL().map(x=>[String(x.id),x]));
+ NOVOS=[];ATUAL=[];SUGSEL=null;let sem=0,semFoto=0;const EXIST=new Map(ALL().map(x=>[String(x.id),x]));
  itens.forEach((y,i)=>{const x=convImp(y,i,site);if(!x)return;if(conhecidos.has(x.id)){const ex=EXIST.get(x.id);if(ex&&!isEx(ex)&&galeria(ex).length<2){if(x._g.length>1)ATUAL.push({id:ex.id,t:ex.t,g:x._g});else semFoto++;}return;}if(!(x.h>0&&x.w>0)){sem++;return;}conhecidos.add(x.id);NOVOS.push(x);});
+ if(data&&data.sug){ATUAL=[];SUGSEL=new Set(NOVOS.map(x=>x.id));drawSug(itens.length);return;}
  const lidos=new Set(itens.map(y=>String(y&&y.id)));
  const sumiram=(data.total>0&&data.lidos>=data.total&&!data.falhas)?ALL().filter(x=>x.src==site&&!isEx(x)&&!lidos.has(x.id)):[];
  let h=`<p><b>${itens.length}</b> curtidas lidas no ${nomeSite}. <b>${NOVOS.length}</b> ${NOVOS.length==1?'é nova':'são novas'} no catálogo.</p>`;
@@ -1047,13 +1075,13 @@ function mostrarImport(data){
  abrirImp();
 }
 const licOkNew=x=>LICOK.has(x.lc);
-$('imp_ok').addEventListener('click',()=>{if(!NOVOS.length&&!ATUAL.length)return;const n=NOVOS.length,a=ATUAL.length,ocu=NOVOS.filter(x=>licOkNew(x)&&motivoAuto(x));
+$('imp_ok').addEventListener('click',()=>{if(SUGSEL)NOVOS=NOVOS.filter(x=>SUGSEL.has(x.id));if(!NOVOS.length&&!ATUAL.length)return;const n=NOVOS.length,a=ATUAL.length,ocu=NOVOS.filter(x=>licOkNew(x)&&motivoAuto(x));
  ocu.forEach(x=>{S.hid[x.id]=1;S.auto[x.id]=motivoAuto(x);});
  /* a galeria é guardada para todos os modelos, de qualquer licença; a lista da importação não fica dentro do modelo */
  let ng=0;
  NOVOS.forEach(x=>{if(x._g&&x._g.length>1){S.gl[x.id]=x._g;S.gp[x.id]=1;ng++;}delete x._g;});
  ATUAL.forEach(u=>{S.gl[u.id]=u.g;S.gp[u.id]=1;if(S.fx[u.id]){S.fx[u.id]=S.fx[u.id].filter(k=>u.g.includes(k));if(!S.fx[u.id].length)delete S.fx[u.id];}});
- IMP=[...NOVOS,...IMP];NOVOS=[];ATUAL=[];PEND=null;
+ IMP=[...NOVOS,...IMP];NOVOS=[];ATUAL=[];PEND=null;SUGSEL=null;
  $('imp_res').innerHTML=`${n?`<p><b>${n}</b> modelo${n==1?'':'s'} adicionado${n==1?'':'s'}.${ocu.length?` ${ocu.length} ${ocu.length==1?'entrou oculto':'entraram ocultos'} (outro idioma ou personagem ou marca).`:''} Só entram na vitrine os que têm licença de venda e não estão ocultos.</p>`:''}${ng+a?`<p><b>${ng+a}</b> modelo${ng+a==1?'':'s'} ${ng+a==1?'ganhou':'ganharam'} fotos extras, e elas <b>ainda não estão na vitrine</b>: ficam retidas até você revisar. Para os que estão na vitrine, use o aviso no alto da lista (<b>Ver quais</b> e <b>Publicar todas</b>) ou o botão <b>Revisar fotos</b> de cada cartão. Os outros (ocultos ou sem licença de venda) ficam guardados até irem para a vitrine.</p>`:''}`;
  $('imp_ok').disabled=true;$('imp_ok').textContent=n?'Adicionado':'Atualizado';refresh();say(`${n?`${n} modelo${n==1?'':'s'} importado${n==1?'':'s'} das curtidas.`:''}${n&&a?' ':''}${ng+a?`Fotos extras em ${ng+a} modelo${ng+a==1?'':'s'}, retidas até você publicar.`:''}`);});
 $('imp_ler').addEventListener('click',()=>{try{const o=JSON.parse($('imp_t').value);if(!o||o.bfs3d!=='curtidas')throw 0;PEND=o;mostrarImport(o);}catch(_){$('imp_res').innerHTML='<p class="ferr">Não reconheci esses dados. Use o favorito Coletar curtidas e depois Copiar dados.</p>';}});
