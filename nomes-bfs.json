@@ -1,6 +1,6 @@
 {
  "v": 1,
- "em": "2026-12-16",
+ "em": "2026-12-20",
  "itens": {
   "2976954": {
    "o": "Avião movido a elástico que voa",
@@ -486,6 +486,258 @@
   "2146865": {
    "o": "Olaf o Boneco de Neve (sem AMS) V2",
    "q": "olaf boneco de neve 3d"
+  },
+  "6883d6dca85d7a6a0cf58b1e": {
+   "o": "Articulated Scissor Snake",
+   "n": "Cobra tesoura articulada",
+   "d": "Cobra articulada cujos segmentos imitam alças de tesoura, formando um mecanismo que se move de um jeito divertido. Boa para brincar e para entender como funcionam mecanismos simples.",
+   "q": "cobra articulada tesoura 3d",
+   "p": "cobras-articuladas"
+  },
+  "67c20956f6f79e05890aa44e": {
+   "o": "articulated snake (long)",
+   "n": "Cobra articulada longa",
+   "d": "Cobra articulada longa, com o corpo em muitos segmentos que se dobram e se enrolam como uma cobra de verdade.",
+   "q": "cobra articulada longa 3d",
+   "p": "cobras-articuladas",
+   "nt": "Descrição feita só pela foto e pelo título (o anúncio original não traz texto)"
+  },
+  "6adc978dd4b1f991f8379853": {
+   "o": "Cobra articulada com escamas, 73 cm",
+   "n": "Cobra articulada com escamas (73 cm)",
+   "d": "Cobra articulada com escamas, de 73 cm de comprimento, formada por 55 elos que se movimentam.",
+   "q": "cobra articulada escamas 3d",
+   "p": "cobras-articuladas"
+  },
+  "6864558b97fb0b32d5060c70": {
+   "o": "Articulated snake with horns 2.0!",
+   "n": "Cobra articulada com chifres",
+   "d": "Cobra articulada com um par de chifres, que une um visual realista a um toque fantástico. Corpo detalhado e flexível.",
+   "q": "cobra articulada chifres 3d",
+   "p": "cobras-articuladas"
+  },
+  "68761d31f9c4c79f63e026f2": {
+   "o": "Articulated great white shark",
+   "n": "Tubarão-branco articulado",
+   "d": "Tubarão-branco articulado, com segmentos móveis que imitam o nado de um tubarão de verdade. Serve para brincar e também para aprender.",
+   "q": "tubarão branco articulado 3d",
+   "p": "tubaroes-articulados"
+  },
+  "696b0fd4dd379ce258db32b8": {
+   "o": "Articulated Shark",
+   "n": "Tubarão articulado",
+   "d": "Tubarão articulado com o corpo em segmentos e juntas móveis, que imita o movimento de um tubarão de verdade. Serve para brincar e também para aprender.",
+   "q": "tubarão articulado 3d",
+   "p": "tubaroes-articulados"
+  },
+  "6986478c9e055eb9c343cf13": {
+   "o": "Articulated Humanoid Shark Toy",
+   "n": "Tubarão humanoide articulado",
+   "d": "Brinquedo de tubarão humanoide articulado, com articulações funcionais que permitem posar o boneco.",
+   "q": "tubarão humanoide articulado 3d",
+   "p": "tubaroes-articulados",
+   "cat": "Brinquedos e jogos"
+  },
+  "6b247edb4bbd787b560f5da1": {
+   "o": "Dente de tubarão branco",
+   "n": "Dente de tubarão-branco",
+   "d": "Dente de tubarão-branco realista, para decorar a casa.",
+   "q": "dente de tubarão decoração 3d",
+   "cat": "Casa e decoração"
+  },
+  "677f41531bce01842d95e911": {
+   "o": "Articulated Shark Keychain",
+   "n": "Chaveiro tubarão articulado",
+   "d": "Chaveiro de tubarão articulado, que une movimento e estilo.",
+   "q": "chaveiro tubarão articulado 3d"
+  },
+  "6a02b31eee958f4a5ce4ad20": {
+   "o": "peixe beta",
+   "n": "Peixe-beta articulado",
+   "d": "Peixe-beta articulado, com o corpo e as nadadeiras em partes que se movem.",
+   "q": "peixe beta articulado 3d"
+  },
+  "6987f30b9e055eb9c352458f": {
+   "o": "Articulated Koi single color",
+   "n": "Carpa koi articulada",
+   "d": "Carpa koi articulada, em uma só cor. Serve de brinquedo antiestresse para as mãos e de companheira para a mesa de trabalho.",
+   "q": "carpa koi articulada 3d"
+  },
+  "693441cf1d09900e7deb845c": {
+   "o": "Flexi Fish Bone Keychain Keyring",
+   "n": "Chaveiro espinha de peixe articulado",
+   "d": "Chaveiro articulado em forma de espinha de peixe, em três versões: curta, média e longa.",
+   "q": "chaveiro espinha de peixe articulado 3d"
+  },
+  "69c35b25784d8f70d65c22bc": {
+   "o": "Articulated Octopus",
+   "n": "Polvo esqueleto articulado",
+   "d": "Polvo articulado com aparência de esqueleto, flexível: dá para posicionar do jeito que quiser ou simplesmente brincar.",
+   "q": "polvo articulado esqueleto 3d"
+  },
+  "69bfd109829419ea053b4ae5": {
+   "o": "Octopus Fidget/Articulated",
+   "n": "Polvo articulado antiestresse",
+   "d": "Polvo divertido com tentáculos móveis, para brincar e aliviar o estresse com as mãos.",
+   "q": "polvo articulado antiestresse 3d"
+  },
+  "6970426b7f409c7121dcf833": {
+   "o": "Starfish Articulated",
+   "n": "Estrela-do-mar articulada",
+   "d": "Estrela-do-mar articulada, com juntas flexíveis que copiam o formato e o movimento de uma estrela-do-mar de verdade.",
+   "q": "estrela do mar articulada 3d"
+  },
+  "6828d029caea28c866f99d8e": {
+   "o": "Mystic Glow Whale",
+   "n": "Baleia articulada",
+   "d": "Baleia articulada de linhas suaves, inspirada nos movimentos fluidos dos animais marinhos.",
+   "q": "baleia articulada 3d"
+  },
+  "69902eb7b58ce6ac1f31e8f6": {
+   "o": "Seal Flex",
+   "n": "Foca articulada",
+   "d": "Foca articulada e flexível, com o corpo em segmentos que se movimentam.",
+   "q": "foca articulada 3d",
+   "nt": "Descrição feita só pela foto e pelo título (o anúncio original não traz texto)"
+  },
+  "69a5c347bb1972ee3f446a57": {
+   "o": "Articulated Benchy",
+   "n": "Benchy articulado",
+   "d": "Benchy articulado: o famoso barquinho de teste das impressoras 3D, em versão comprida e flexível.",
+   "q": "benchy articulado 3d",
+   "cat": "Brinquedos e jogos"
+  },
+  "68cc64a277065ae138337c65": {
+   "o": "Articulated Chameleon! Only 7.5g!",
+   "n": "Camaleão articulado leve",
+   "d": "Camaleão articulado leve, que imita o movimento de um camaleão de verdade.",
+   "q": "camaleão articulado 3d",
+   "p": "lagartos-camaleoes"
+  },
+  "69150b3d90c658e02b7f420e": {
+   "o": "camaleão articulado",
+   "n": "Camaleão articulado",
+   "d": "Camaleão articulado e flexível, que se dobra e se movimenta como o bicho de verdade.",
+   "q": "camaleão articulado 3d",
+   "p": "lagartos-camaleoes"
+  },
+  "6a621c230b4a2e9804746f03": {
+   "o": "Lagarto Flexible Articulado / Flexi Articulated Lizard",
+   "n": "Lagarto articulado flexível",
+   "d": "Lagarto articulado e flexível, impresso em uma só peça. Figura funcional e moderna, boa para brincar e decorar.",
+   "q": "lagarto articulado flexível 3d",
+   "p": "lagartos-camaleoes"
+  },
+  "69a5efa27666bb3e94c06edc": {
+   "o": "lagarto",
+   "n": "Lagarto articulado realista",
+   "d": "Lagarto realista e articulado, com membros e cauda flexíveis que permitem posá-lo do jeito que quiser.",
+   "q": "lagarto articulado 3d",
+   "p": "lagartos-camaleoes"
+  },
+  "69bab36ec10ed5607551d77e": {
+   "o": "Ajolote articulado",
+   "n": "Axolote articulado",
+   "d": "Axolote articulado com o corpo em segmentos, que se move de forma realista e fluida.",
+   "q": "axolote articulado 3d"
+  },
+  "69b60e76c10ed560752e1b14": {
+   "o": "Articulated Tardigrade Waterbear",
+   "n": "Tardígrado articulado (urso-d'água)",
+   "d": "Tardígrado, o urso-d'água, em versão articulada com o corpo em segmentos móveis.",
+   "q": "tardígrado articulado 3d"
+  },
+  "6b2404bf68b133fcb1c0c3ff": {
+   "o": "Flexi Crocodilo – Brinquedo Articulado",
+   "n": "Crocodilo articulado flexível",
+   "d": "Brinquedo divertido de crocodilo, com o corpo totalmente articulado, impresso já montado.",
+   "q": "crocodilo articulado flexível 3d"
+  },
+  "6a1626b776a7e5002348fcbf": {
+   "o": "Simple Articulated Centipede (4, 8, 12, 15, and 20 Segments)",
+   "n": "Centopeia articulada",
+   "d": "Centopeia articulada impressa já montada, em versões de 4, 8, 12, 15 e 20 segmentos. Flexível e divertida.",
+   "q": "centopeia articulada 3d"
+  },
+  "697d1171766fa1aecb838cc2": {
+   "o": "Articulated Caterpillar- free to sell",
+   "n": "Lagarta articulada",
+   "d": "Lagarta articulada simples, pensada para diversão e movimento suave. Impressa já montada.",
+   "q": "lagarta articulada 3d"
+  },
+  "6a16646276a7e500234ae440": {
+   "o": "formiga aticulada",
+   "n": "Formiga articulada",
+   "d": "Formiga articulada de olhos grandes, com o corpo em partes móveis.",
+   "q": "formiga articulada 3d"
+  },
+  "6ae26a80f132864a0bcd7f24": {
+   "o": "Guaxinim articulado",
+   "n": "Guaxinim articulado",
+   "d": "Guaxinim articulado e flexível, um bichinho adorável para brincar.",
+   "q": "guaxinim articulado 3d"
+  },
+  "69c9f409128677b72f541dd8": {
+   "o": "Corderito Articulado Full Color",
+   "n": "Cordeirinho articulado",
+   "d": "Cordeirinho articulado de visual encantador, com texturas detalhadas que lembram a lã.",
+   "q": "cordeirinho articulado 3d"
+  },
+  "69cbf6f3c9480193cea02259": {
+   "o": "el pingüino – Articulado y llavero",
+   "n": "Pinguim articulado (chaveiro)",
+   "d": "Pinguim articulado e fofo, que também funciona como chaveiro.",
+   "q": "pinguim articulado chaveiro 3d"
+  },
+  "66706677f8b34dd21453ae0f": {
+   "o": "alien flexi",
+   "n": "Alienígena articulado",
+   "d": "Alienígena articulado e flexível, que dá para posar em várias posições.",
+   "q": "alienígena articulado 3d",
+   "nt": "Descrição feita só pela foto e pelo título (o anúncio original não traz texto útil)"
+  },
+  "6a22ce1defbf6e7392fccd78": {
+   "o": "Articulated Death Dragon",
+   "n": "Dragão da morte articulado",
+   "d": "Dragão articulado de visual sombrio, com as pernas totalmente móveis.",
+   "q": "dragão articulado 3d",
+   "p": "dragoes-articulados"
+  },
+  "6a03e160158250ad6547cc09": {
+   "o": "articulated_crystal_dragon_v2",
+   "n": "Dragão de cristal articulado (versão 2)",
+   "d": "Dragão de cristal articulado, versão 2, com o corpo em segmentos que se movimentam.",
+   "q": "dragão de cristal articulado 3d",
+   "p": "dragoes-articulados",
+   "nt": "Descrição feita só pela foto e pelo título (o anúncio original não traz texto útil)"
+  },
+  "6b21d2a549a9a56d949e94fe": {
+   "o": "Dragão Futurista Articulado",
+   "n": "Dragão futurista articulado",
+   "d": "Dragão articulado de visual futurista, para enfeitar a casa.",
+   "q": "dragão futurista articulado 3d",
+   "p": "dragoes-articulados"
+  },
+  "6885f30da85d7a6a0c1ecc51": {
+   "o": "Golden Snitch, Harry Potter",
+   "n": "Pomo de ouro alado (Harry Potter)",
+   "d": "Pomo de ouro alado, ideal para fãs do mundo mágico, como peça decorativa ou em jogos de tabuleiro temáticos.",
+   "q": "pomo de ouro harry potter 3d",
+   "m": "marca identificada no título original"
+  },
+  "69cebd36386f137a5eb66ba9": {
+   "o": "Pikachu Articulado Totalmente Colorido - Chaveiro",
+   "n": "Pikachu articulado colorido, chaveiro (personagem)",
+   "d": "Chaveiro do Pikachu, articulado e totalmente colorido, fofo e dinâmico, em cores vibrantes.",
+   "q": "chaveiro pikachu articulado 3d",
+   "m": "personagem identificado no título original"
+  },
+  "682125c1c8d47691eedaf94d": {
+   "o": "Creality Maker with Expression Change",
+   "n": "Mascote Creality Maker com troca de expressão (marca)",
+   "d": "Mascote da impressora 3D com troca de expressão, em versão remixada e personalizável do Mini Maker oficial.",
+   "q": "mascote creality maker 3d",
+   "m": "marca identificada no título original"
   }
  },
  "grupos": {
@@ -534,6 +786,28 @@
    "n": "Árvores de Natal",
    "rec": [
     "6ae378e59ec5138bb60a176e"
+   ]
+  },
+  "cobras-articuladas": {
+   "n": "Cobras articuladas",
+   "rec": [
+    "6883d6dca85d7a6a0cf58b1e",
+    "67c20956f6f79e05890aa44e",
+    "6864558b97fb0b32d5060c70"
+   ]
+  },
+  "tubaroes-articulados": {
+   "n": "Tubarões articulados",
+   "rec": [
+    "68761d31f9c4c79f63e026f2",
+    "6986478c9e055eb9c343cf13"
+   ]
+  },
+  "lagartos-camaleoes": {
+   "n": "Lagartos e camaleões articulados",
+   "rec": [
+    "68cc64a277065ae138337c65",
+    "69a5efa27666bb3e94c06edc"
    ]
   }
  }
