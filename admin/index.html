@@ -177,6 +177,10 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 .ft button{font:inherit;font-size:14px;font-weight:600;min-height:44px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .ft button:hover:not(:disabled){background:light-dark(#eef1f4,#232a30)}
 .ft button:disabled{opacity:.45;cursor:not-allowed}
+.act button.fp{border-color:var(--acc);color:var(--acc)}
+.act button.fp:hover{background:light-dark(#fff1e4,#33241a)}
+.fot-n{background:light-dark(#fff6df,#2f2710);border:1px solid light-dark(#f0d48a,#6b5513);border-radius:10px;padding:10px 12px;color:var(--ink)}
+@media(max-width:560px){.frm.fot .fa{flex-direction:column-reverse;align-items:stretch}.frm.fot .fa button{width:100%}}
 .ft.x button{color:var(--g)}
 .rvh{display:flex;gap:14px;align-items:flex-start;margin:0 0 10px}
 .rvh img{width:130px;height:98px;object-fit:cover;border-radius:10px;background:var(--line);flex:none}
@@ -276,6 +280,7 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 </div></header>
 <nav class="tabs"><div class="w chips" id="ch" role="tablist" aria-label="Categorias"></div></nav>
 <div class="bar"><div class="w">
+<div class="sug" id="fnv" role="status" hidden><span id="fnv_t"></span><button type="button" id="fnv_ver">Ver quais</button><button type="button" id="fnv_pub" class="pri">Publicar todas</button></div>
 <div class="sug" id="sug" role="status" hidden><span id="sug_t"></span><button type="button" id="sug_ver">Ver quais</button><button type="button" id="sug_o" class="pri">Ocultar</button></div>
 <div class="sug" id="nrv" role="status" hidden><span id="nrv_t"></span><button type="button" id="nrv_ver">Ver quais</button></div>
 <div class="qf" role="group" aria-label="Filtros rápidos"><button type="button" id="q_oc" aria-pressed="false">Ocultos <b id="n_oc">0</b></button><button type="button" id="q_li" aria-pressed="false">Com licença para vender <b id="n_li">0</b></button></div>
@@ -289,7 +294,7 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <button type="button" id="imp_abrir" class="addb" style="background:var(--g)">Importar curtidas</button>
 <button type="button" id="mk_abrir" class="addb" style="background:#1f7a46">Preços de mercado</button>
 <button type="button" id="par_abrir" class="addb" style="background:#6a4c93" hidden>Parecidos</button>
-<select id="vf" aria-label="Visibilidade no site"><option value="">No site e fora do site</option><option value="v">Só no site</option><option value="h">Só ocultos</option><option value="o">Só fora do site (só por link)</option><option value="c">Sugeridos para ocultar</option><option value="n">Sem nome revisado</option></select></div>
+<select id="vf" aria-label="Visibilidade no site"><option value="">No site e fora do site</option><option value="v">Só no site</option><option value="h">Só ocultos</option><option value="o">Só fora do site (só por link)</option><option value="c">Sugeridos para ocultar</option><option value="n">Sem nome revisado</option><option value="f">Fotos para revisar</option></select></div>
 </div></div>
 <section class="w cfg"><details id="cfgd"><summary>Parâmetros de preço <span id="cfgs"></span></summary>
 <div class="cg" id="cg"></div><p class="cn2">Fórmula da sua calculadora: filamento + seu tempo (valor da hora × horas de impressão) + energia + desgaste + acabamento + pintura + embalagem = custo; preço calculado = custo × (1 + margem). Em cada peça, o campo <b>Sugestão de venda</b> começa com o preço calculado; se você otimizar a impressão e quiser cobrar outro valor, digite ali (vale ao sair do campo ou apertar Enter). É esse valor que vai para o site. <b>Preço médio no mercado</b> vem da pesquisa no Mercado Livre (botão <b>Preços de mercado</b>). Ao mudar um valor, todos os preços calculados se atualizam (as sugestões que você ajustou à mão ficam como estão) e ficam salvos no painel (criptografados).</p>
@@ -323,7 +328,7 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <ol class="cn2" style="margin:8px 0;padding-left:20px;line-height:1.6">
 <li>Crie o favorito (só uma vez): clique em <b>Copiar código do favorito</b>, depois clique com o botão direito na barra de favoritos do Chrome (Ctrl+Shift+B mostra a barra), escolha <b>Adicionar página…</b>, ponha o nome <b>Coletar curtidas BFS 3D</b>, cole o código no campo do endereço (Ctrl+V) e salve. Se preferir, tente arrastar o botão laranja para a barra. <b>Já tem o favorito antigo?</b> Clique nele com o botão direito, escolha <b>Editar</b> e cole o código novo no lugar do endereço: só o novo traz as fotos extras de cada modelo.</li>
 <li>Abra a sua página de curtidas no <a id="imp_lk" target="_blank" rel="noopener">MakerWorld</a> ou no <a id="imp_lk2" target="_blank" rel="noopener">Creality Cloud</a> e clique nesse favorito. Ele lê a lista inteira, o que leva cerca de 30 segundos. O mesmo favorito serve para os dois sites.</li>
-<li>Clique em <b>Abrir o painel e enviar</b>. Os modelos novos aparecem aqui para você confirmar, e os que já estão no catálogo ganham as fotos extras.</li></ol>
+<li>Clique em <b>Abrir o painel e enviar</b>. Os modelos novos aparecem aqui para você confirmar, e os que já estão no catálogo ganham as fotos extras. As fotos novas ficam retidas: só vão para a vitrine depois que você revisar e publicar.</li></ol>
 <p style="margin:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" id="bm_copy" class="addb" style="background:var(--g)">Copiar código do favorito</button><a id="bm" class="bm" href="#" draggable="true">Coletar curtidas BFS 3D</a></p><p class="cn2" id="bm_msg" role="status" style="margin:0"></p>
 <details><summary class="cn2">Colar os dados manualmente</summary><textarea id="imp_t" placeholder="Cole aqui o texto copiado pelo favorito (botão Copiar dados)"></textarea><button type="button" id="imp_ler" class="fb" style="margin-top:6px;font:inherit;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer">Ler dados</button></details>
 <div id="imp_res" role="status"></div>
@@ -356,7 +361,7 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <div class="mdl" id="fotm" hidden><div class="frm rev fot" role="dialog" aria-modal="true" aria-labelledby="fot_t"><h2 id="fot_t">Fotos do modelo</h2>
 <p class="cn2" id="fot_s" style="margin:2px 0 8px"></p>
 <div class="fgal" id="fot_g"></div>
-<div class="fa"><button type="button" class="pri" id="fot_can">Fechar</button></div></div></div>
+<div class="fa"><button type="button" class="pri" id="fot_can">Fechar</button><button type="button" class="pri" id="fot_nx" hidden>Publicar e ver a próxima</button><button type="button" class="pri" id="fot_pub" hidden>Publicar estas fotos</button></div></div></div>
 <div class="toast" id="toast" hidden role="status"><span id="tmsg"></span><button type="button" id="undo">Desfazer</button></div>
 <div class="mdl" id="secm" hidden><form class="frm" id="secf" novalidate><h2>Segurança</h2><p class="cn2" style="margin:0">Deixe em branco o que não quiser trocar.</p>
 <div class="fg"><label class="full">Nova senha (mínimo de 12 caracteres)<input type="password" id="s_pw" autocomplete="new-password"></label><label class="full">Repita a nova senha<input type="password" id="s_pw2" autocomplete="new-password"></label><label class="full">Novo token do GitHub<input type="password" id="s_tk" autocomplete="off"></label></div>
@@ -461,7 +466,7 @@ const k=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.',',')+' mil':String
 
 /* licenças */
 const LICOK=new Set(['BY','BY-SA','BY-ND','CC0','Própria','Comercial adquirida']);
-let S={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},gl:{},fx:{},sk:''};
+let S={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},gl:{},fx:{},gp:{},sk:''};
 let M=[];
 let IMP=[];
 let NOMES=null;
@@ -510,9 +515,11 @@ const furl=(k,w)=>k+'?x-oss-process=image/resize,w_'+w+'/format,webp';
 const galeria=x=>{const g=S.gl&&S.gl[x.id];return Array.isArray(g)?g:[];};
 const fotosFora=x=>{const f=S.fx&&S.fx[x.id];return Array.isArray(f)?f:[];};
 const fotosOk=x=>{const f=fotosFora(x);return galeria(x).filter(k=>!f.includes(k));};
-const capaFoto=x=>{const g=fotosOk(x);return galeria(x).length>1&&g.length?furl(g[0],480):'';};
-const fotBtn=x=>{const g=galeria(x);if(g.length<2||!licOk(x))return '';const o=fotosOk(x).length;return `<button type="button" data-act="fot" data-id="${e(x.id)}" title="Ver e excluir fotos deste modelo antes de ir para a vitrine">Fotos (${o==g.length?g.length:o+'/'+g.length})</button>`;};
-const shopItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:x.g,x:x.x||'',w:x.w,cl:x.cl,h:x.h,d:x.d||0,pr:price(x),u:x.u||'',i:capaFoto(x)||x.i||''};const g=fotosOk(x);if(galeria(x).length>1&&g.length>1)o.ims=g;return o;};
+/* galeria nova retida: fica guardada no painel, mas só vai para a vitrine depois que você revisar e publicar (S.gp) */
+const gPend=x=>!!(S.gp&&S.gp[x.id])&&galeria(x).length>1;
+const capaFoto=x=>{const g=fotosOk(x);return galeria(x).length>1&&!gPend(x)&&g.length?furl(g[0],480):'';};
+const fotBtn=x=>{const g=galeria(x);if(g.length<2||!licOk(x))return '';const o=fotosOk(x).length,p=gPend(x);return `<button type="button"${p?' class="fp"':''} data-act="fot" data-id="${e(x.id)}" title="${p?'Fotos novas: revise, exclua as que não quiser e publique para elas irem para a vitrine':'Ver e excluir fotos deste modelo antes de ir para a vitrine'}">${p?'Revisar fotos':'Fotos'} (${o==g.length?g.length:o+'/'+g.length})</button>`;};
+const shopItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:x.g,x:x.x||'',w:x.w,cl:x.cl,h:x.h,d:x.d||0,pr:price(x),u:x.u||'',i:capaFoto(x)||x.i||''};const g=fotosOk(x);if(galeria(x).length>1&&!gPend(x)&&g.length>1)o.ims=g;return o;};
 const consultaItem=x=>({id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:x.g,u:x.u||'',i:x.i||''});
 const shopData=()=>{const A=V();return{itens:A.filter(shopVis).map(shopItem).sort((a,b)=>b.d-a.d),consulta:A.filter(x=>!shopVis(x)).map(consultaItem)};};
 const shopSig=d=>JSON.stringify([d.itens,d.consulta]);
@@ -550,8 +557,8 @@ async function lerLoja(){try{const r=await fetch(GH+'loja-itens.json?ref='+BR+'&
 /* ===== salvar ===== */
 /* versão do formato das escolhas guardadas: aumentar sempre que o painel passar a guardar um campo novo.
    Uma página mais antiga que os dados já salvos se recusa a gravar (senão apagaria o que ela não conhece). */
-const BUILD=2;
-const stateObj=()=>({v:2,ver:BUILD,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,mr:S.mr,mp:S.mp,mx:S.mx,sk:S.sk,gl:S.gl,fx:S.fx,man:M.map(({idata,...r})=>r),imp:IMP,P});
+const BUILD=3;
+const stateObj=()=>({v:2,ver:BUILD,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,mr:S.mr,mp:S.mp,mx:S.mx,sk:S.sk,gl:S.gl,fx:S.fx,gp:S.gp,man:M.map(({idata,...r})=>r),imp:IMP,P});
 async function doSave(){
  if(ENCSHA){const cur=await ghSha('admin/estado.enc.json');if(cur!==ENCSHA){await juntar();ENCSHA=cur;}}
  for(const m of M){if(m.idata){await ghPut('img/'+m.id+'.jpg',m.idata.split(',')[1],'Imagem: '+m.t);m.i='img/'+m.id+'.jpg?v='+Date.now();delete m.idata;}}
@@ -564,7 +571,7 @@ let BASE=null;
 const J=x=>JSON.stringify(x);
 function mergeMap(b,l,r){b=b||{};l=l||{};const o={...(r||{})};for(const k of new Set([...Object.keys(b),...Object.keys(l)])){if(J(b[k])===J(l[k]))continue;if(l[k]===undefined)delete o[k];else o[k]=l[k];}return o;}
 function mergeArr(b,l,r){const m=a=>Object.fromEntries((a||[]).map(x=>[x.id,x])),mm=mergeMap(m(b),m(l),m(r)),vis=new Set(),out=[];for(const x of [...(l||[]),...(r||[])])if(mm[x.id]&&!vis.has(x.id)){vis.add(x.id);out.push(mm[x.id]);}return out;}
-function merge3(b,l,r){const o={...r};for(const k of ['ex','hid','lib','auto','ok','pv','mq','mr','mp','mx','mk','P','gl','fx'])o[k]=mergeMap(b[k],l[k],r[k]);for(const k of ['man','imp'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['mkd','sk'])o[k]=J(b[k])!==J(l[k])?l[k]:r[k];o.v=2;o.token=TOKEN;return o;}
+function merge3(b,l,r){const o={...r};for(const k of ['ex','hid','lib','auto','ok','pv','mq','mr','mp','mx','mk','P','gl','fx','gp'])o[k]=mergeMap(b[k],l[k],r[k]);for(const k of ['man','imp'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['mkd','sk'])o[k]=J(b[k])!==J(l[k])?l[k]:r[k];o.v=2;o.token=TOKEN;return o;}
 async function lerRemoto(){const r=await fetch(GH+'admin/estado.enc.json?ref='+BR+'&t='+Date.now(),{headers:{...hd(),Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(!r.ok)throw 0;const f=await r.json();if(f.salt!==b64e(SALT))throw 0;
  const o=JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(f.iv)},KEY,b64d(f.ct))));
  if((o.ver||0)>BUILD){const e=new Error('PAGINA_ANTIGA');e.antiga=true;throw e;}
@@ -651,6 +658,8 @@ function card(x){
 function draw(){
  const VV=V(),nc=VV.filter(cand).length;if(!nc&&vf.value=='c')vf.value='';
  const nn=VV.filter(semNome).length;if(!nn&&vf.value=='n')vf.value='';
+ const nf=VV.filter(x=>gPend(x)&&licOk(x)).length;if(!nf&&vf.value=='f')vf.value='';
+ $('fnv').hidden=!nf;$('fnv_t').textContent=`${nf} modelo${nf==1?'':'s'} com fotos novas ${nf==1?'aguarda':'aguardam'} a sua revisão. As fotos extras só vão para a vitrine depois que você publicar; até lá a vitrine continua só com a capa.`;$('fnv_pub').textContent=nf==1?'Publicar':'Publicar todas';
  $('nrv').hidden=!nn;$('nrv_t').textContent=`${nn} peça${nn==1?'':'s'} com licença de venda ${nn==1?'ainda não passou':'ainda não passaram'} pela revisão de nome e descrição (as importações novas aparecem aqui). Para revisar, peça ao Claude: "revisar nomes das peças novas".`;
  parUpdate();
  $('sug').hidden=!nc;$('sug_t').textContent=`${nc} modelo${nc==1?'':'s'} da vitrine ${nc==1?'parece':'parecem'} estar em outro idioma ou ${nc==1?'tem':'têm'} nome de personagem ou marca. A vitrine é em português.`;$('sug_o').textContent=`Ocultar ${nc==1?'este':'esses '+nc}`;
@@ -658,7 +667,7 @@ function draw(){
  let r=(cat==EXT?ALL().filter(isEx):V().filter(x=>cat=='Todos'||x.g==cat)).filter(x=>!t||(x.t+' '+(x.t0||'')+' '+(x.c||'')+' '+x.x+' '+(x.s||'')).toLowerCase().includes(t));
  if(tf.value){const[a,b]=tf.value.split('-').map(Number);r=r.filter(x=>x.h>a&&x.h<=b||(a==0&&x.h<=b));}
  if(af.value==='0')r=r.filter(x=>!x.a);
- if(vf.value&&cat!=EXT)r=r.filter(x=>vf.value=='v'?shopVis(x):vf.value=='h'?isHid(x):vf.value=='c'?cand(x):vf.value=='n'?semNome(x):!shopVis(x));
+ if(vf.value&&cat!=EXT)r=r.filter(x=>vf.value=='v'?shopVis(x):vf.value=='h'?isHid(x):vf.value=='c'?cand(x):vf.value=='f'?(gPend(x)&&licOk(x)):vf.value=='n'?semNome(x):!shopVis(x));
  if(lf.value)r=r.filter(x=>lf.value=='ok'?licOk(x):lf.value=='lib'?!!S.lib[x.id]:!licOk(x));
  qOc.setAttribute('aria-pressed',String(vf.value=='h'));qLi.setAttribute('aria-pressed',String(lf.value=='ok'));
  $('n_oc').textContent=VV.filter(isHid).length;$('n_li').textContent=VV.filter(licOk).length;
@@ -959,8 +968,8 @@ $('bak').addEventListener('click',()=>{try{const o=stateObj();delete o.token;del
 $('imp').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;
  try{const o=JSON.parse(await f.text());
   if(!confirm('Importar substitui as escolhas atuais deste painel. Continuar?')){ev.target.value='';return;}
-  const ns={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},gl:{},fx:{},sk:S.sk||''};
-  if(o.v==2){ns.ex=o.ex||{};ns.hid=o.hid||{};ns.lib=o.lib||{};ns.auto=o.auto||{};ns.ok=o.ok||{};ns.pv=o.pv||{};ns.mk=limpaMk(o.mk);ns.mkd=o.mkd||'';ns.mq=o.mq||{};ns.mr=o.mr||{};ns.mp=o.mp||{};ns.mx=o.mx||{};ns.gl=o.gl||{};ns.fx=o.fx||{};M=o.man||[];IMP=o.imp||[];if(o.P)P={...P0,...o.P};}
+  const ns={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},gl:{},fx:{},gp:{},sk:S.sk||''};
+  if(o.v==2){ns.ex=o.ex||{};ns.hid=o.hid||{};ns.lib=o.lib||{};ns.auto=o.auto||{};ns.ok=o.ok||{};ns.pv=o.pv||{};ns.mk=limpaMk(o.mk);ns.mkd=o.mkd||'';ns.mq=o.mq||{};ns.mr=o.mr||{};ns.mp=o.mp||{};ns.mx=o.mx||{};ns.gl=o.gl||{};ns.fx=o.fx||{};ns.gp=o.gp||{};M=o.man||[];IMP=o.imp||[];if(o.P)P={...P0,...o.P};}
   else{(o.excluidos||[]).forEach(x=>ns.ex[x.id]=x.em||'importado');(o.ocultos_no_site||[]).forEach(x=>ns.hid[x.id]=1);
    if(Array.isArray(o.itens_manuais))M=o.itens_manuais.map((y,i)=>({id:y.id,src:'man',t:y.nome,g:y.categoria,s:y.subcategoria||'',x:y.descricao||'',i:'',idata:(y.imagem||'').startsWith('data:')?y.imagem:'',w:+y.peso_g||0,h:+y.tempo_s||0,cl:+y.cores||1,a:y.ams?1:0,lc:y.licenca||'Verificar',u:y.link||'',c:'BFS 3D',l:0,d:0,p:0,np:1,mn:+y.tempo_s||0,mx:+y.tempo_s||0,pf:'Manual',criado:y.criado||'',o:-1e13+i}));
    if(o.parametros_preco)P={...P0,...o.parametros_preco};}
@@ -1029,7 +1038,7 @@ function mostrarImport(data){
  if(data.falhas)h+=`<p class="cn2">${data.falhas} curtida${data.falhas==1?'':'s'} não ${data.falhas==1?'pôde':'puderam'} ser lida${data.falhas==1?'':'s'}. Rode o favorito de novo para tentar outra vez.</p>`;
  if(sumiram.length)h+=`<p class="cn2">${sumiram.length} modelo${sumiram.length==1?'':'s'} do catálogo não ${sumiram.length==1?'está':'estão'} mais nas suas curtidas. Nada foi removido: ${sumiram.slice(0,8).map(x=>e(x.t)).join('; ')}${sumiram.length>8?'…':''}.</p>`;
  const nN=NOVOS.length,nA=ATUAL.length;
- if(nA)h+=`<p><b>${nA}</b> modelo${nA==1?'':'s'} que já ${nA==1?'está':'estão'} no catálogo ${nA==1?'vai ganhar':'vão ganhar'} as fotos extras. Nomes, preços e descrições não mudam.</p>`;
+ if(nA)h+=`<p><b>${nA}</b> modelo${nA==1?'':'s'} que já ${nA==1?'está':'estão'} no catálogo ${nA==1?'vai ganhar':'vão ganhar'} as fotos extras. Nomes, preços e descrições não mudam. As fotos novas ficam retidas: só vão para a vitrine depois que você revisar e publicar.</p>`;
  if(!(data.v>=2))h+=`<p class="cn2"><b>Este favorito é a versão antiga e não traz as fotos extras.</b> Troque o código dele pelo novo (passo 1 acima) e rode de novo.</p>`;
  else if(semFoto)h+=`<p class="cn2">${semFoto} modelo${semFoto==1?'':'s'} do catálogo só ${semFoto==1?'tem':'têm'} a foto de capa no site de origem.</p>`;
  $('imp_res').innerHTML=h;$('imp_ok').disabled=!(nN||nA);$('imp_ok').textContent=nN&&nA?`Adicionar ${nN} e atualizar fotos de ${nA}`:nN?`Adicionar ${nN} ao catálogo`:nA?`Atualizar fotos de ${nA}`:'Nada novo para adicionar';
@@ -1039,11 +1048,12 @@ const licOkNew=x=>LICOK.has(x.lc);
 $('imp_ok').addEventListener('click',()=>{if(!NOVOS.length&&!ATUAL.length)return;const n=NOVOS.length,a=ATUAL.length,ocu=NOVOS.filter(x=>licOkNew(x)&&motivoAuto(x));
  ocu.forEach(x=>{S.hid[x.id]=1;S.auto[x.id]=motivoAuto(x);});
  /* a galeria só é guardada para modelo com licença de venda; a lista da importação não fica dentro do modelo */
- NOVOS.forEach(x=>{if(x._g&&x._g.length>1&&licOk(x))S.gl[x.id]=x._g;delete x._g;});
- ATUAL.forEach(u=>{S.gl[u.id]=u.g;if(S.fx[u.id]){S.fx[u.id]=S.fx[u.id].filter(k=>u.g.includes(k));if(!S.fx[u.id].length)delete S.fx[u.id];}});
+ let ng=0;
+ NOVOS.forEach(x=>{if(x._g&&x._g.length>1&&licOk(x)){S.gl[x.id]=x._g;S.gp[x.id]=1;ng++;}delete x._g;});
+ ATUAL.forEach(u=>{S.gl[u.id]=u.g;S.gp[u.id]=1;if(S.fx[u.id]){S.fx[u.id]=S.fx[u.id].filter(k=>u.g.includes(k));if(!S.fx[u.id].length)delete S.fx[u.id];}});
  IMP=[...NOVOS,...IMP];NOVOS=[];ATUAL=[];PEND=null;
- $('imp_res').innerHTML=`${n?`<p><b>${n}</b> modelo${n==1?'':'s'} adicionado${n==1?'':'s'}.${ocu.length?` ${ocu.length} ${ocu.length==1?'entrou oculto':'entraram ocultos'} (outro idioma ou personagem ou marca).`:''} Só entram na vitrine os que têm licença de venda e não estão ocultos.</p>`:''}${a?`<p><b>${a}</b> modelo${a==1?'':'s'} do catálogo ${a==1?'ganhou':'ganharam'} as fotos extras. Para escolher quais fotos vão para a vitrine, use o botão <b>Fotos</b> no cartão do modelo.</p>`:''}`;
- $('imp_ok').disabled=true;$('imp_ok').textContent=n?'Adicionado':'Atualizado';refresh();say(`${n?`${n} modelo${n==1?'':'s'} importado${n==1?'':'s'} das curtidas.`:''}${n&&a?' ':''}${a?`Fotos extras em ${a} modelo${a==1?'':'s'}.`:''}`);});
+ $('imp_res').innerHTML=`${n?`<p><b>${n}</b> modelo${n==1?'':'s'} adicionado${n==1?'':'s'}.${ocu.length?` ${ocu.length} ${ocu.length==1?'entrou oculto':'entraram ocultos'} (outro idioma ou personagem ou marca).`:''} Só entram na vitrine os que têm licença de venda e não estão ocultos.</p>`:''}${ng+a?`<p><b>${ng+a}</b> modelo${ng+a==1?'':'s'} ${ng+a==1?'ganhou':'ganharam'} fotos extras, e elas <b>ainda não estão na vitrine</b>: ficam retidas até você revisar. Use o aviso no alto da lista (<b>Ver quais</b> e <b>Publicar todas</b>) ou o botão <b>Revisar fotos</b> de cada cartão.</p>`:''}`;
+ $('imp_ok').disabled=true;$('imp_ok').textContent=n?'Adicionado':'Atualizado';refresh();say(`${n?`${n} modelo${n==1?'':'s'} importado${n==1?'':'s'} das curtidas.`:''}${n&&a?' ':''}${ng+a?`Fotos extras em ${ng+a} modelo${ng+a==1?'':'s'}, retidas até você publicar.`:''}`);});
 $('imp_ler').addEventListener('click',()=>{try{const o=JSON.parse($('imp_t').value);if(!o||o.bfs3d!=='curtidas')throw 0;PEND=o;mostrarImport(o);}catch(_){$('imp_res').innerHTML='<p class="ferr">Não reconheci esses dados. Use o favorito Coletar curtidas e depois Copiar dados.</p>';}});
 window.addEventListener('message',ev=>{if((ev.origin!==MWORIGIN&&ev.origin!==CCORIGIN)||!ev.data||ev.data.bfs3d!=='curtidas')return;PEND=ev.data;if(!$('app').hidden)mostrarImport(PEND);});
 const pronto=()=>{if(!window.opener)return;for(const o of [MWORIGIN,CCORIGIN,'https://lista.mercadolivre.com.br','https://www.mercadolivre.com.br','https://serpapi.com']){try{window.opener.postMessage({bfs3d:'pronto'},o);}catch(_){}}};
@@ -1056,11 +1066,23 @@ function drawFot(){
  const x=ALL().find(d=>d.id==FOTID);if(!x){fotm.hidden=true;return;}
  const g=galeria(x),f=fotosFora(x),ok=fotosOk(x);
  $('fot_t').textContent=x.t;
- $('fot_s').textContent=`${ok.length} de ${g.length} fotos vão para a vitrine; a primeira é a capa. Excluir só tira a foto da sua vitrine, nada é apagado no site de origem, e dá para restaurar.`;
+ const pend=gPend(x);
+ const fs=$('fot_s');fs.classList.toggle('fot-n',pend);
+ if(pend)fs.innerHTML=`<b>Estas fotos ainda não estão na vitrine.</b> Exclua as que não quiser e clique em <b>Publicar estas fotos</b>. ${ok.length} de ${g.length} serão publicadas; a primeira é a capa. Excluir não apaga nada no site de origem e dá para restaurar.`;
+ else fs.textContent=`${ok.length} de ${g.length} fotos vão para a vitrine; a primeira é a capa. Excluir só tira a foto da sua vitrine, nada é apagado no site de origem, e dá para restaurar.`;
+ $('fot_pub').hidden=!pend;$('fot_nx').hidden=!(pend&&proxFotos(x));$('fot_can').classList.toggle('pri',!pend);
  $('fot_g').innerHTML=g.map((k,i)=>{const fora=f.includes(k),capa=!fora&&ok[0]===k;
   return `<figure class="ft${fora?' x':''}"><a href="${e(furl(k,1200))}" target="_blank" rel="noopener" aria-label="Abrir a foto ${i+1} em tamanho maior"><img loading="lazy" src="${e(furl(k,320))}" alt="Foto ${i+1} de ${g.length}" referrerpolicy="no-referrer"></a>${capa?'<span class="cv">Capa</span>':''}${fora?'<span class="cv ex">Excluída</span>':''}<button type="button" data-i="${i}" data-a="${fora?'r':'x'}"${!fora&&ok.length<2?' disabled title="Deixe pelo menos uma foto"':''}>${fora?'Restaurar':'Excluir'}</button></figure>`;}).join('');
 }
-function abrirFotos(x){FOTID=x.id;drawFot();fotm.hidden=false;$('fot_can').focus();}
+function abrirFotos(x){FOTID=x.id;drawFot();fotm.hidden=false;const b=$('fot_pub').hidden?$('fot_can'):$('fot_pub');b.focus();}
+/* próximo modelo com fotos retidas (depois deste na lista; se não houver, volta ao primeiro) */
+const proxFotos=x=>{const L=V().filter(d=>gPend(d)&&licOk(d)),i=L.findIndex(d=>d.id==x.id);return L.find((d,j)=>j>i&&d.id!=x.id)||L.find(d=>d.id!=x.id)||null;};
+function publicarFotos(prox){const x=ALL().find(d=>d.id==FOTID);if(!x||!gPend(x))return;
+ const nx=prox?proxFotos(x):null;delete S.gp[x.id];refresh();
+ if(nx){FOTID=nx.id;drawFot();fotm.scrollTop=0;}else fotm.hidden=true;
+ say('Fotos publicadas. Elas entram na vitrine em cerca de 1 minuto.',()=>{S.gp[x.id]=1;refresh();if(!fotm.hidden)drawFot();});}
+$('fot_pub').addEventListener('click',()=>publicarFotos(false));
+$('fot_nx').addEventListener('click',()=>publicarFotos(true));
 function trocaFoto(k,fora){const id=FOTID,antes=S.fx[id]?[...S.fx[id]]:null;
  const cur=new Set(S.fx[id]||[]);if(fora)cur.add(k);else cur.delete(k);
  if(cur.size)S.fx[id]=[...cur];else delete S.fx[id];
@@ -1074,6 +1096,10 @@ $('fot_g').addEventListener('click',ev=>{const b=ev.target.closest('button[data-
 $('fot_can').addEventListener('click',()=>{fotm.hidden=true;});
 fotm.addEventListener('click',ev=>{if(ev.target===fotm)fotm.hidden=true;});
 document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&!fotm.hidden)fotm.hidden=true;});
+$('fnv_ver').addEventListener('click',()=>{vf.value='f';lf.value='';sf.value='';q.value='';af.value='';tf.value='';cat='Todos';drawChips();draw();$('gr').scrollIntoView({block:'start'});});
+$('fnv_pub').addEventListener('click',()=>{const L=V().filter(x=>gPend(x)&&licOk(x));if(!L.length)return;const ids=L.map(x=>x.id);
+ ids.forEach(id=>{delete S.gp[id];});refresh();if(!fotm.hidden)drawFot();
+ say(`Fotos de ${ids.length} modelo${ids.length==1?'':'s'} publicadas. Elas entram na vitrine em cerca de 1 minuto.`,()=>{ids.forEach(id=>{S.gp[id]=1;});refresh();if(!fotm.hidden)drawFot();});});
 
 
 /* ===== nomes revisados e peças parecidas =====
@@ -1166,7 +1192,7 @@ async function sincronizarNaEntrada(){
  let r;try{r=await lerRemoto();}catch(e){throw new Error(e&&e.antiga?MSG_ANTIGA:'Não consegui carregar os dados mais novos do GitHub. Tente de novo em instantes.');}
  applyState(r);BASE=JSON.parse(JSON.stringify(stateObj()));ENCSHA=cur;
 }
-function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mp:s.mp||{},mx:s.mx||{},gl:s.gl||{},fx:s.fx||{},sk:s.sk||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};M.sort((a,b)=>a.o-b.o);}
+function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mp:s.mp||{},mx:s.mx||{},gl:s.gl||{},fx:s.fx||{},gp:s.gp||{},sk:s.sk||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};M.sort((a,b)=>a.o-b.o);}
 function abrir(){$('gate').hidden=true;$('app').hidden=false;drawCfg();fromHash();stats();drawChips();draw();if(PEND||location.hash=='#importar'){abrirImp();if(PEND)mostrarImport(PEND);}else if(PENDMK||location.hash=='#mercado'){abrirMk();if(PENDMK)aplicarMk(PENDMK);}}
 async function boot(){
  try{ENC=await loadEnc();}catch(_){gmsg.textContent='Não consegui verificar o acesso agora. Confira a internet e recarregue a página.';return;}
