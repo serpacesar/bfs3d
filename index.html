@@ -66,6 +66,7 @@ h3 a:hover{text-decoration:underline}
 .btn.sec:hover{background:light-dark(#eef1f4,#232a30)}
 .btn.zap{background:#1a8f4c;width:100%;min-height:50px;font-size:17px}
 .btn.zap:hover{background:#15753e}
+.zi{flex:none;margin-right:8px}
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
 .empty{padding:40px 12px;text-align:center;color:var(--mut)}
 .how{max-width:1160px;margin:26px auto 0;padding:0 20px}
@@ -286,8 +287,10 @@ const drawChips=()=>{ch.innerHTML=cats.map(c=>`<button type="button" data-c="${e
 ch.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;cat=b.dataset.c;drawChips();draw();});
 const href=x=>'?p='+encodeURIComponent(x.id);
 const card=x=>`<article class="card"><a class="img" href="${href(x)}" data-p="${e(x.id)}" tabindex="-1" aria-hidden="true"${x.x&&x.x!=x.t?` title="${e(x.x)}"`:''}>${x.i?`<img loading="lazy" src="${e(x.i)}" alt="" referrerpolicy="no-referrer">`:''}</a><div class="bd"><span class="tag">${e(x.g)}</span><h3><a href="${href(x)}" data-p="${e(x.id)}">${e(x.t)}</a></h3><div class="buy"><span class="pr">${brl(x.pr)}<small>por unidade</small></span><button type="button" class="btn" data-add="${e(x.id)}" aria-label="Adicionar ${e(x.t)} à cesta de encomendas">Adicionar à cesta de encomendas</button></div></div></article>`;
-const msgCons=x=>`Olá, BFS 3D! Tenho interesse neste modelo e queria saber a disponibilidade:\n\n*${x.t}*\n${abs(x)}`;
-const cardC=x=>`<article class="card co"><a class="img" href="${href(x)}" data-p="${e(x.id)}" tabindex="-1" aria-hidden="true">${x.i?`<img loading="lazy" src="${e(x.i)}" alt="" referrerpolicy="no-referrer">`:''}</a><div class="bd"><span class="tag">${e(x.g)}</span><h3><a href="${href(x)}" data-p="${e(x.id)}">${e(x.t)}</a></h3><div class="buy"><span class="pr">Consulte<small>valor combinado pelo WhatsApp</small></span><a class="btn sec" href="${e(wa(msgCons(x)))}" target="_blank" rel="noopener" aria-label="Consultar ${e(x.t)} pelo WhatsApp">Consultar</a></div></div></article>`;
+const msgCons=x=>`Estou interessado(a) no modelo: ${abs(x)}`;
+/* ícone do WhatsApp: Bootstrap Icons (licença MIT) */
+const ZAP='<svg class="zi" viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>';
+const cardC=x=>`<article class="card co"><a class="img" href="${href(x)}" data-p="${e(x.id)}" tabindex="-1" aria-hidden="true">${x.i?`<img loading="lazy" src="${e(x.i)}" alt="" referrerpolicy="no-referrer">`:''}</a><div class="bd"><span class="tag">${e(x.g)}</span><h3><a href="${href(x)}" data-p="${e(x.id)}">${e(x.t)}</a></h3><div class="buy"><span class="pr">Consulte condições</span><a class="btn zap" href="${e(wa(msgCons(x)))}" target="_blank" rel="noopener" aria-label="Consulte ${e(x.t)} pelo WhatsApp">${ZAP}Consulte</a></div></div></article>`;
 function draw(){
  const t=q.value.trim().toLowerCase();
  const r=[...IT,...CV].filter(x=>(cat=='Todas'||x.g==cat)&&(!t||(x.t+' '+(x.x||'')+' '+x.g).toLowerCase().includes(t))).sort(ORD[so.value]||ORD.d);
@@ -360,7 +363,7 @@ function anuncio(x){
  const img=x.i?`<img src="${e(big(x.i))}" data-fb="${e(x.i)}" alt="${e(x.t)}" referrerpolicy="no-referrer">`:'';
  const acao=venda
   ?`<p class="ds">${e(x.x)}</p>${corHtml(x)}<div class="qa"><label for="aq">Quantidade</label><span class="qt"><button type="button" data-aq="-1" aria-label="Diminuir a quantidade">−</button><input id="aq" type="number" inputmode="numeric" min="1" max="99" value="1"><button type="button" data-aq="1" aria-label="Aumentar a quantidade">+</button></span></div><div class="buy"><span class="pr">${brl(x.pr)}<small>por unidade</small></span><button type="button" class="btn" data-add="${e(x.id)}" aria-label="Adicionar ${e(x.t)} à cesta de encomendas">Adicionar à cesta de encomendas</button></div>`
-  :`<p class="ds cs">Consulte disponibilidade</p><a class="btn zap" href="${e(wa(msgCons(x)))}" target="_blank" rel="noopener">Consultar pelo WhatsApp</a><p class="nt">Cada peça é impressa sob encomenda.</p>`;
+  :`<p class="ds cs">Consulte disponibilidade</p><a class="btn zap" href="${e(wa(msgCons(x)))}" target="_blank" rel="noopener">${ZAP}Consultar pelo WhatsApp</a><p class="nt">Cada peça é impressa sob encomenda.</p>`;
  return `${voltar}<div class="pg">${gal.length>1?galHtml(x,gal):`<div class="img">${img}</div>`}<div class="pgi"><span class="tag">${e(x.g)}</span><h1 id="ah" tabindex="-1">${e(x.t)}</h1>${acao}</div></div>`;
 }
 const pid=()=>{try{return new URLSearchParams(location.search).get('p')||''}catch(_){return ''}};
