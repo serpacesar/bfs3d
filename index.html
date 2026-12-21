@@ -255,7 +255,7 @@ $('gr').addEventListener('click',addH);$('anu').addEventListener('click',addH);
    as demais (sem licença de venda ou ocultas) só aparecem pelo link, com "Consulte disponibilidade", sem preço e sem carrinho. */
 const TIT=document.title;
 let LOADED=false,FALHOU=false,NAV=false,SY=0;
-const big=u=>String(u||'').replace('w_480','w_960');
+const big=u=>String(u||'').replace('w_480','w_960').replace('/thumbs/cover/480x480/','/thumbs/cover/800x800/');
 const abs=x=>location.origin+location.pathname+href(x);
 const wa=t=>`https://wa.me/${DATA.whatsapp}?text=${encodeURIComponent(t)}`;
 document.querySelectorAll('a[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);});
@@ -271,9 +271,10 @@ function creditos(x,anu){
 }
 /* galeria de fotos da peça: o painel manda as fotos que você manteve em "ims" (endereços sem parâmetros, a primeira é a capa).
    Peça sem "ims" (ou com uma foto só) continua com a foto única de sempre. */
-const FOTO_OK=/^https:\/\/[a-z0-9.-]+\.(?:bblmw\.com|bambulab\.com|creality\.com)\//i;
+const FOTO_OK=/^https:\/\/(?:[a-z0-9.-]+\.(?:bblmw\.com|bambulab\.com|creality\.com)|media\.printables\.com)\//i;
 const fotosDe=x=>Array.isArray(x&&x.ims)?x.ims.filter(u=>typeof u==='string'&&FOTO_OK.test(u)).slice(0,12):[];
-const gfoto=(k,w)=>k+'?x-oss-process=image/resize,w_'+w+'/format,webp';
+/* MakerWorld e Creality redimensionam pelo parâmetro do endereço; o Printables tem miniaturas prontas (320, 480 e 800 px) dentro do caminho */
+const gfoto=(k,w)=>/^https:\/\/[a-z0-9.-]+\.(?:bblmw\.com|bambulab\.com|creality\.com)\//i.test(k)?k+'?x-oss-process=image/resize,w_'+w+'/format,webp':k.replace(/\/thumbs\/cover\/\d+x\d+\//,'/thumbs/cover/'+(w<=320?'320x320':w<=480?'480x480':'800x800')+'/');
 const SETA={'-1':'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>','1':'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 let GL=[],GI=0,GT='';
 function galHtml(x,L){

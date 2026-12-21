@@ -1112,6 +1112,224 @@
    "d": "Pingente em formato de suculenta, com o furo para a argola já previsto no desenho. Serve de chaveiro ou enfeite de bolsa.",
    "q": "chaveiro suculenta 3d",
    "cat": "Moda"
+  },
+  "pr9": {
+   "o": "Vaso fluido com textura de correnteza",
+   "n": "Vaso fluido com textura de correnteza",
+   "d": "Vaso decorativo com paredes onduladas que lembram a água correndo entre as pedras de um riacho. É só para enfeite: a parede é fina e não segura água. Fica bonito vazio ou com flores secas.",
+   "q": "vaso decorativo ondulado 3d",
+   "cat": "Casa e decoração"
+  },
+  "pr131488": {
+   "o": "Rosa decorativa em peça única",
+   "n": "Rosa decorativa em peça única",
+   "d": "Rosa de pétalas delicadas, feita em uma peça só e de parede fina. Fica linda em filamento translúcido ou colorido e serve de enfeite de mesa ou de presente.",
+   "q": "rosa decorativa 3d",
+   "cat": "Arte e esculturas"
+  },
+  "pr301559": {
+   "o": "Tigela de corda em espiral",
+   "n": "Tigela de corda em espiral",
+   "d": "Uma corda enrolada em espiral forma esta pequena tigela decorativa. Serve para chaves, moedas, frutas ou pequenos objetos e fica bonita em conjunto, em várias cores.",
+   "q": "tigela de corda decorativa 3d",
+   "cat": "Casa e decoração"
+  },
+  "pr229057": {
+   "o": "Porta-copos trançados com suporte",
+   "n": "Porta-copos trançados com suporte",
+   "d": "Porta-copos com aparência de cesto trançado e um suporte para guardá-los. O trançado deixa o copo cerca de 5 mm acima da base, e a umidade escorre sem molhar a mesa.",
+   "q": "porta-copos trançado com suporte 3d",
+   "cat": "Casa e decoração"
+  },
+  "pr290766": {
+   "o": "Vaso e cachepô com escamas de peixe",
+   "n": "Vaso e cachepô com escamas de peixe",
+   "d": "Conjunto de vaso e cachepô com relevo que lembra escamas de peixe. A parede é fina e leve; fica bonito com flores secas ou folhagens.",
+   "q": "vaso escama de peixe 3d",
+   "cat": "Casa e decoração"
+  },
+  "pr224437": {
+   "o": "Cachepô estilo terracota com pires",
+   "n": "Cachepô estilo terracota com pires",
+   "d": "Cachepô de bordas arredondadas, inspirado no clássico vaso de terracota, com o pires de drenagem já ligado à peça. Sai de uma só vez da impressora, na cor que você escolher.",
+   "q": "cachepô terracota com pires 3d",
+   "cat": "Casa e decoração"
+  },
+  "pr225682": {
+   "o": "Cachepô hexagonal em peça única",
+   "n": "Cachepô hexagonal em peça única",
+   "d": "Cachepô hexagonal, versão 2: agora impresso em uma peça só, com cerca de uma hora a menos de impressão. Ótimo para suculentas e plantas pequenas, em várias cores.",
+   "q": "cachepô hexagonal suculentas 3d",
+   "cat": "Casa e decoração"
+  },
+  "pr275318": {
+   "o": "Cachepô em espiral com drenagem",
+   "n": "Cachepô em espiral com drenagem",
+   "d": "Cachepô de linhas em espiral com drenagem embutida, pensado para plantas de verdade. Leve, de parede fina, na cor que você escolher.",
+   "q": "cachepô espiral com dreno 3d",
+   "cat": "Casa e decoração"
+  },
+  "pr1734170": {
+   "o": "Tigela facetada para chaves e mesa",
+   "n": "Tigela facetada para chaves e mesa",
+   "d": "Tigela geométrica de faces facetadas, que reflete a luz de todos os ângulos. Serve de porta-chaves na entrada, organizador de clipes na mesa, peça de centro ou até vaso de bonsai.",
+   "q": "tigela facetada low poly porta-chaves",
+   "cat": "Casa e decoração",
+   "nt": "Licença BY-ND: pode vender sem alterar o modelo"
+  },
+  "pr335575": {
+   "o": "Abajur de mesa moderno de pés inclinados",
+   "n": "Abajur de mesa moderno de pés inclinados",
+   "d": "Abajur de mesa em estilo moderno de meados do século 20, com cúpula leve e base de pés inclinados. É só a parte impressa: o kit de cabo com soquete e a lâmpada não acompanham.",
+   "q": "abajur de mesa moderno 3d",
+   "cat": "Casa e decoração",
+   "nt": "Peça impressa apenas: a parte elétrica (cabo com soquete e lâmpada) fica por conta de quem monta"
+  },
+  "pr666852": {
+   "o": "Lanterna japonesa para vela de LED",
+   "n": "Lanterna japonesa para vela de LED",
+   "d": "Lanterna de estilo japonês com painéis de padrões variados que se encaixam. Usa vela de LED de 38 mm (não incluída) e cria uma luz suave e desenhada em mesas e estantes.",
+   "q": "lanterna japonesa vela led 3d",
+   "cat": "Casa e decoração"
+  },
+  "pr25982": {
+   "o": "Porta-copos redondos com suporte",
+   "n": "Porta-copos redondos com suporte",
+   "d": "Porta-copos redondos de 79 mm, com a superfície em favo de mel, e um suporte que guarda até 8 deles. Protege a mesa e combina com várias cores.",
+   "q": "porta-copos redondo com suporte 3d",
+   "cat": "Casa e decoração"
+  },
+  "pr503400": {
+   "o": "Estrela-do-mar flexível para copos",
+   "n": "Estrela-do-mar flexível para copos",
+   "d": "Estrela-do-mar flexível, de braços articulados que se curvam, impressa em peça única e sem suportes. Há versão sólida e versão com linhas, que ficam lindas com troca de cores. Serve de porta-copos e de brinquedo.",
+   "q": "estrela-do-mar articulada porta-copos 3d",
+   "cat": "Casa e decoração"
+  },
+  "pr492447": {
+   "o": "Dinossauro porta-anéis",
+   "n": "Dinossauro porta-anéis",
+   "d": "Dinossauro de pescoço longo que guarda anéis no pescoço e na cauda e brincos nas costas. Impresso em peça única, sem suportes, é um presente simpático para quem gosta de joias e de dinossauros.",
+   "q": "dinossauro porta-anéis 3d",
+   "cat": "Casa e decoração"
+  },
+  "pr83628": {
+   "o": "Prendedor de sacos articulado",
+   "n": "Prendedor de sacos articulado",
+   "d": "Conjunto de prendedores de sacos de 10 a 16 cm, com dobradiça robusta já montada, sem peças para dobrar. Há também uma versão menor, de 5 cm.",
+   "q": "prendedor de saco articulado 3d",
+   "cat": "Ferramentas e organização"
+  },
+  "pr359285": {
+   "o": "Prendedor de cabos com trava para a mesa",
+   "n": "Prendedor de cabos com trava para a mesa",
+   "d": "Prendedor de cabos com trava, para fixar com adesivo sob a mesa e manter os fios no lugar. Peça pequena e de impressão rápida.",
+   "q": "prendedor de cabos sob a mesa 3d",
+   "cat": "Ferramentas e organização",
+   "nt": "O autor indica um modelo mais novo (KLIPPT) em outra página"
+  },
+  "pr564262": {
+   "o": "Enrolador de cabos portátil",
+   "n": "Enrolador de cabos portátil",
+   "d": "Enrolador de cabos portátil, feito para imprimir já montado: o fio entra na ranhura, a tampa fecha e o botão lateral enrola tudo para guardar. Vem em três tamanhos (o médio é o mais indicado).",
+   "q": "enrolador de cabos portátil 3d",
+   "cat": "Ferramentas e organização"
+  },
+  "pr1453": {
+   "o": "Gancho de mesa para bolsa ou mochila",
+   "n": "Gancho de mesa para bolsa ou mochila",
+   "d": "Gancho que prende na borda da mesa para pendurar a bolsa do notebook ou a mochila. Encaixa em mesas de várias espessuras e cabe na bolsa para levar a qualquer lugar.",
+   "q": "gancho de mesa para bolsa 3d",
+   "cat": "Ferramentas e organização"
+  },
+  "pr26056": {
+   "o": "Suporte de livro com mãos livres",
+   "n": "Suporte de livro com mãos livres",
+   "d": "Mantém livros, livros de receitas e manuais abertos na página, sem usar as mãos. Segue em duas versões, com e sem o texto BOOK na peça. Fácil de imprimir e de montar.",
+   "q": "suporte de livro mãos livres 3d",
+   "cat": "Ferramentas e organização"
+  },
+  "pr40158": {
+   "o": "Caixa organizadora com furos hexagonais",
+   "n": "Caixa organizadora com furos hexagonais",
+   "d": "Caixa aberta, sem tampa, com furos em forma de hexágono nas paredes. O modelo é paramétrico: medidas, espessura e quais paredes têm furos podem mudar. Boa para canetas, cabos e miudezas.",
+   "q": "caixa organizadora furos hexagonais 3d",
+   "cat": "Ferramentas e organização"
+  },
+  "pr125291": {
+   "o": "Organizador de chaves de uma mão",
+   "n": "Organizador de chaves de uma mão",
+   "d": "Chaveiro compacto e leve que guarda as chaves sem arranhar o celular nem a carteira. Com o dedo indicador você empurra a chave que quer, usando uma mão só. Serve de chaves de casa a chaves de bicicleta.",
+   "q": "organizador de chaves uma mão 3d",
+   "cat": "Ferramentas e organização"
+  },
+  "pr37287": {
+   "o": "Suporte de mesa para fone de ouvido",
+   "n": "Suporte de mesa para fone de ouvido",
+   "d": "Suporte para apoiar o fone de ouvido na mesa, fácil de imprimir e sem necessidade de suportes. Serve para qualquer fone.",
+   "q": "suporte para fone de ouvido 3d",
+   "cat": "Ferramentas e organização"
+  },
+  "pr277412": {
+   "o": "Chaveiro suporte de celular",
+   "n": "Chaveiro suporte de celular",
+   "d": "Pequeno suporte para apoiar o celular, com furo para argola de chaveiro, que vai junto com as chaves. Impressão fácil e rápida (cerca de 47 minutos).",
+   "q": "chaveiro suporte de celular 3d",
+   "cat": "Ferramentas e organização"
+  },
+  "pr32741": {
+   "o": "Jogo de xadrez clássico",
+   "n": "Jogo de xadrez clássico",
+   "d": "Peças de xadrez com formato clássico, desenhadas para imprimir sem suportes e com acabamento bonito. Presente elegante para jogadores de todas as idades.",
+   "q": "jogo de xadrez impresso em 3d",
+   "cat": "Brinquedos e jogos",
+   "nt": "Licença BY-ND: pode vender sem alterar o modelo; confira na página do autor se o tabuleiro vem no arquivo"
+  },
+  "pr148367": {
+   "o": "Boneco articulado Lucky 13",
+   "n": "Boneco articulado Lucky 13",
+   "d": "Boneco articulado de peças que se encaixam, modular e personalizável, com muitas poses possíveis. As peças são impressas separadas e montadas depois, nas cores que você escolher.",
+   "q": "boneco articulado lucky 13",
+   "cat": "Brinquedos e jogos",
+   "nt": "O autor pede crédito com o nome original e a licença CC BY 4.0 (texto na página do modelo)"
+  },
+  "pr593185": {
+   "o": "Boneco articulado Dummy 13 (versão beta)",
+   "n": "Boneco articulado Dummy 13 (versão beta)",
+   "d": "Boneco articulado da família Lucky 13, de peças que se encaixam e com muitas poses. Versão beta do autor, já pronta para imprimir, nas cores que você escolher.",
+   "q": "boneco articulado dummy 13",
+   "cat": "Brinquedos e jogos",
+   "nt": "O autor pede crédito com o nome original e a licença CC BY 4.0; ele tem uma versão 1.0 mais nova em outra página"
+  },
+  "pr422353": {
+   "o": "Boneco articulado Mini 13",
+   "n": "Boneco articulado Mini 13",
+   "d": "A versão pequena da família Lucky 13: boneco articulado mais fácil de imprimir e de montar, com acessórios e variações para personalizar.",
+   "q": "boneco articulado mini 13",
+   "cat": "Brinquedos e jogos",
+   "nt": "O autor pede crédito com o nome original e a licença CC BY 4.0 (texto na página do modelo)"
+  },
+  "pr436496": {
+   "o": "Planador a jato de parede fina",
+   "n": "Planador a jato de parede fina",
+   "d": "Planador inspirado em um caça a jato, com parede fina e o nariz impresso à parte para equilibrar o voo. Lança-se com a mão; a versão 2 inclui um gancho para lançar com elástico.",
+   "q": "planador jato impresso em 3d",
+   "cat": "Brinquedos e jogos"
+  },
+  "pr532792": {
+   "o": "Presilha de cabelo em forma de flor",
+   "n": "Presilha de cabelo em forma de flor",
+   "d": "Florzinha de menos de 5 cm para prender o cabelo com um grampo comum, que desliza por um encaixe na peça. Impressão rápida, com menos de 6 g de filamento, em várias cores.",
+   "q": "presilha de cabelo flor 3d",
+   "cat": "Moda"
+  },
+  "pr202622": {
+   "o": "Chaveiro com nome (mais de 1.200 nomes)",
+   "n": "Chaveiro com nome (mais de 1.200 nomes)",
+   "d": "Chaveiro com nome pronto para imprimir: o autor oferece mais de 1.200 nomes. Há uma versão rápida, de uns 10 minutos, e outra mais grossa e resistente. Ótimo para brindes e lembrancinhas.",
+   "q": "chaveiro com nome 3d",
+   "cat": "Moda",
+   "nt": "Nome fora da lista: o autor indica um personalizador online"
   }
  },
  "grupos": {
