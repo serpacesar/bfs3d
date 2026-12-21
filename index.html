@@ -307,7 +307,7 @@ const addH=ev=>{const b=ev.target.closest('[data-add]');if(!b)return;const id=b.
 $('gr').addEventListener('click',addH);$('anu').addEventListener('click',addH);
 
 /* anúncio: cada peça do catálogo tem um link (?p=código). As peças da vitrine mostram preço e carrinho;
-   as demais (sem licença de venda ou ocultas) só aparecem pelo link, com "Consulte disponibilidade", sem preço e sem carrinho. */
+   as demais (sem licença de venda ou ocultas) só aparecem pelo link, com "Consulte condições", sem preço e sem carrinho. */
 const TIT=document.title;
 let LOADED=false,FALHOU=false,NAV=false,SY=0;
 const big=u=>String(u||'').replace('w_480','w_960').replace('/thumbs/cover/480x480/','/thumbs/cover/800x800/');
@@ -363,7 +363,7 @@ function anuncio(x){
  const img=x.i?`<img src="${e(big(x.i))}" data-fb="${e(x.i)}" alt="${e(x.t)}" referrerpolicy="no-referrer">`:'';
  const acao=venda
   ?`<p class="ds">${e(x.x)}</p>${corHtml(x)}<div class="qa"><label for="aq">Quantidade</label><span class="qt"><button type="button" data-aq="-1" aria-label="Diminuir a quantidade">−</button><input id="aq" type="number" inputmode="numeric" min="1" max="99" value="1"><button type="button" data-aq="1" aria-label="Aumentar a quantidade">+</button></span></div><div class="buy"><span class="pr">${brl(x.pr)}<small>por unidade</small></span><button type="button" class="btn" data-add="${e(x.id)}" aria-label="Adicionar ${e(x.t)} à cesta de encomendas">Adicionar à cesta de encomendas</button></div>`
-  :`<p class="ds cs">Consulte disponibilidade</p><a class="btn zap" href="${e(wa(msgCons(x)))}" target="_blank" rel="noopener">${ZAP}Consultar pelo WhatsApp</a><p class="nt">Cada peça é impressa sob encomenda.</p>`;
+  :`<p class="ds cs">Consulte condições</p><a class="btn zap" href="${e(wa(msgCons(x)))}" target="_blank" rel="noopener" aria-label="Consulte ${e(x.t)} pelo WhatsApp">${ZAP}Consulte</a><p class="nt">Cada peça é impressa sob encomenda.</p>`;
  return `${voltar}<div class="pg">${gal.length>1?galHtml(x,gal):`<div class="img">${img}</div>`}<div class="pgi"><span class="tag">${e(x.g)}</span><h1 id="ah" tabindex="-1">${e(x.t)}</h1>${acao}</div></div>`;
 }
 const pid=()=>{try{return new URLSearchParams(location.search).get('p')||''}catch(_){return ''}};
