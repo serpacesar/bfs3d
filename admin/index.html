@@ -242,6 +242,7 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 .mks input{flex:1;min-width:200px}
 .imp .pri:disabled{opacity:.5}
 .oh.nolic{background:#7a5300}
+.oh.cs{background:#6a4c93}
 .topb{background:var(--card);border-bottom:1px solid var(--line);padding:8px 20px;font-size:14px}
 .topb .row{gap:14px}
 .topb a{color:var(--g)}
@@ -296,6 +297,7 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <div class="bar"><div class="w">
 <div class="sug" id="fnv" role="status" hidden><span id="fnv_t"></span><button type="button" id="fnv_ver">Ver quais</button><button type="button" id="fnv_pub" class="pri">Publicar todas</button></div>
 <div class="sug" id="sug" role="status" hidden><span id="sug_t"></span><button type="button" id="sug_ver">Ver quais</button><button type="button" id="sug_o" class="pri">Ocultar</button></div>
+<div class="sug" id="csb" role="status" hidden><span id="csb_t"></span><button type="button" id="csb_on" class="pri">Mostrar como Consulte</button><button type="button" id="csb_off">Tirar da vitrine</button></div>
 <div class="sug" id="nrv" role="status" hidden><span id="nrv_t"></span><button type="button" id="nrv_ver">Ver quais</button></div>
 <div class="qf" role="group" aria-label="Filtros rápidos"><button type="button" id="q_oc" aria-pressed="false">Ocultos <b id="n_oc">0</b></button><button type="button" id="q_li" aria-pressed="false">Com licença para vender <b id="n_li">0</b></button></div>
 <div class="row"><input id="q" type="search" name="busca_catalogo" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" placeholder="Buscar por nome, criador ou descrição…" aria-label="Buscar">
@@ -308,15 +310,17 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <button type="button" id="imp_abrir" class="addb" style="background:var(--g)">Importar curtidas</button>
 <button type="button" id="mk_abrir" class="addb" style="background:#1f7a46">Preços de mercado</button>
 <button type="button" id="par_abrir" class="addb" style="background:#6a4c93" hidden>Parecidos</button>
-<select id="vf" aria-label="Visibilidade no site"><option value="">No site e fora do site</option><option value="v">Só no site</option><option value="h">Só ocultos</option><option value="o">Só fora do site (só por link)</option><option value="c">Sugeridos para ocultar</option><option value="n">Sem nome revisado</option><option value="f">Fotos para revisar</option></select></div>
+<select id="vf" aria-label="Visibilidade no site"><option value="">No site e fora do site</option><option value="v">Só no site</option><option value="h">Só ocultos</option><option value="s">Só sob consulta (sem preço)</option><option value="o">Só fora do site (só por link)</option><option value="c">Sugeridos para ocultar</option><option value="n">Sem nome revisado</option><option value="f">Fotos para revisar</option></select></div>
 </div></div>
 <section class="w cfg"><details id="cfgd"><summary>Parâmetros de preço <span id="cfgs"></span></summary>
 <div class="cg" id="cg"></div><p class="cn2">Fórmula da sua calculadora: filamento + seu tempo (valor da hora × horas de impressão) + energia + desgaste + acabamento + pintura + embalagem = custo; preço calculado = custo × (1 + margem). Em cada peça, o campo <b>Sugestão de venda</b> começa com o preço calculado; se você otimizar a impressão e quiser cobrar outro valor, digite ali (vale ao sair do campo ou apertar Enter). É esse valor que vai para o site. <b>Preço médio no mercado</b> vem da pesquisa no Mercado Livre (botão <b>Preços de mercado</b>). Ao mudar um valor, todos os preços calculados se atualizam (as sugestões que você ajustou à mão ficam como estão) e ficam salvos no painel (criptografados).</p>
 <button type="button" id="rst">Voltar aos valores padrão</button></details>
 <details id="escd" style="margin-top:10px"><summary>Vitrine, cópia de segurança e segurança <span id="escs"></span></summary>
 <p class="cn2">Tudo o que você faz aqui é gravado sozinho no repositório e a vitrine atualiza em cerca de 1 minuto. <b>Ocultar</b> tira a peça do site, mas ela continua aqui. <b>Excluir</b> tira a peça do catálogo; ela só volta pelo botão Restaurar na aba Excluídos. Peças sem licença de venda só entram no site depois que você marcar <b>Tenho licença comercial</b>.</p>
-<p class="cn2"><b>Sugestões:</b> o painel avisa quando um modelo da vitrine parece estar em outro idioma ou tem nome de personagem ou marca (a vitrine é em português). Nas importações novas esses modelos já entram ocultos. <b>Link de cada modelo:</b> todo modelo do catálogo tem um anúncio próprio. O botão <b>Copiar link</b> do cartão copia o endereço para você mandar a quem pediu. Os modelos que não estão na vitrine (sem licença de venda ou ocultos) abrem com <b>Consulte disponibilidade</b>, sem preço e sem cesta de encomendas. Os excluídos não têm anúncio.</p>
+<p class="cn2"><b>Sugestões:</b> o painel avisa quando um modelo da vitrine parece estar em outro idioma ou tem nome de personagem ou marca (a vitrine é em português). Nas importações novas esses modelos já entram ocultos. <b>Link de cada modelo:</b> todo modelo do catálogo tem um anúncio próprio. O botão <b>Copiar link</b> do cartão copia o endereço para você mandar a quem pediu. Os modelos que não estão na vitrine (sem licença de venda ou ocultos) abrem com <b>Consulte disponibilidade</b>, sem preço e sem cesta de encomendas. Os excluídos não têm anúncio. <b>Consulte na vitrine:</b> nos modelos sem licença de venda, o botão <b>Mostrar na vitrine como "Consulte"</b> coloca o modelo na vitrine sem preço e sem cesta, só com o botão de consultar pelo WhatsApp. Com o filtro <b>Exigem licença comercial</b>, o aviso no topo faz isso para a lista inteira que está na tela (use a categoria e a busca para escolher). Isso não resolve a licença: o mais seguro é pedir permissão ao criador antes de aceitar encomendas.</p>
 <p class="cn2"><b>Nomes e peças parecidas:</b> o nome e a descrição em português de cada peça importada vêm de uma revisão feita com o Claude, olhando a foto. O título original fica guardado no cartão, com o botão <b>Voltar ao original</b>, e a busca de preços no Mercado Livre usa o nome revisado (vale na próxima busca). O botão <b>Parecidos</b> mostra as peças semelhantes lado a lado para você escolher quais ficam no site. Peças novas aparecem no aviso <b>sem nome revisado</b> até serem revisadas.</p>
+<p class="cn2"><b>Cores para escolher:</b> na página de cada peça e na cesta, a pessoa escolhe a cor. Escreva abaixo as cores que você tem, separadas por vírgula (vale ao sair do campo ou apertar Enter). Em branco, a vitrine usa a lista padrão: Preto, Branco, Cinza, Vermelho, Laranja, Amarelo, Verde, Azul, Roxo, Rosa, Marrom, Dourado, Prata. "Como na foto" sempre aparece primeiro.</p>
+<div class="esc"><input id="cor_txt" type="text" name="cores_vitrine" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" maxlength="400" placeholder="Preto, Branco, Cinza, Vermelho…" aria-label="Cores que a vitrine oferece" style="flex:1;min-width:220px"><button type="button" id="cor_pad">Usar a lista padrão</button><span id="cor_m"></span></div>
 <div class="esc"><button type="button" id="bak">Baixar cópia de segurança</button><label class="fb">Importar escolhas<input type="file" id="imp" accept=".json,application/json"></label><button type="button" id="sec">Trocar senha ou token</button><span id="escm"></span></div></details></section>
 <main class="w" role="tabpanel"><h2 class="ct" id="ctt"></h2><p class="cnt" id="cn"></p><div class="grid" id="gr"></div></main>
 <div class="mdl" id="mdl" hidden><form class="frm" id="frm" novalidate>
@@ -481,7 +485,7 @@ const k=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.',',')+' mil':String
 
 /* licenças */
 const LICOK=new Set(['BY','BY-SA','BY-ND','CC0','Própria','Comercial adquirida']);
-let S={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},gl:{},fx:{},gp:{},sk:''};
+let S={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},gl:{},fx:{},gp:{},cs:{},sk:'',cores:''};
 let M=[];
 let IMP=[];
 let NOMES=null;
@@ -507,6 +511,8 @@ const ALL=()=>[...M,...IMP,...D];
 const isEx=x=>!!S.ex[x.id],isHid=x=>!!S.hid[x.id];
 const V=()=>ALL().filter(x=>!isEx(x));
 const shopVis=x=>!isEx(x)&&!isHid(x)&&licOk(x);
+/* "Consulte": modelo SEM licença de venda que você escolheu mostrar na vitrine sem preço e sem cesta (botão para consultar pelo WhatsApp) */
+const consulteVis=x=>!!S.cs[x.id]&&!isEx(x)&&!isHid(x)&&!licOk(x);
 /* sugestões: personagem de marca conhecida ou texto que não está em português (a vitrine é em português) */
 const AUTOC=new Map();
 const motivoAuto0=x=>{if(!x||x.src=='man')return '';const k=x.id+'|'+x.t+'|'+x.x+'|'+(x.s||'');let r=AUTOC.get(k);
@@ -519,6 +525,8 @@ const NOMEIDI={en:'inglês',es:'espanhol',fr:'francês',de:'alemão',it:'italian
 const motivoTxt=r=>r.startsWith('marca:')?'tem nome de personagem ou marca conhecida ('+r.slice(6)+')':'parece estar em '+(NOMEIDI[r.slice(7)]||'outro idioma');
 const motivoCurto=r=>r.startsWith('marca:')?'personagem ou marca':NOMEIDI[r.slice(7)]||'outro idioma';
 const cand=x=>shopVis(x)&&!S.ok[x.id]&&!!motivoAuto(x);
+/* quem entra na ação em lote do "Consulte": fora os ocultos, os manuais e os que parecem estar em outro idioma ou ser de marca/personagem (a vitrine é em português) */
+const csOk=x=>!isEx(x)&&!isHid(x)&&!licOk(x)&&x.src!='man'&&(!motivoAuto(x)||!!S.ok[x.id]);
 const nomeDe=x=>NOMES&&NOMES.itens&&NOMES.itens[x.id]||null;
 /* peça importada, com licença de venda, que ainda não passou pela revisão de nome e descrição */
 const semNome=x=>!!NOMES&&!!x.imp&&!isEx(x)&&licOk(x)&&x.nv==null&&!nomeDe(x);
@@ -540,9 +548,11 @@ const fRev=x=>gPend(x)&&shopVis(x);
 const capaFoto=x=>{const g=fotosOk(x);return galeria(x).length>1&&!gPend(x)&&g.length?furl(g[0],480):'';};
 const fotBtn=x=>{const g=galeria(x);if(g.length<2)return '';const o=fotosOk(x).length,v=shopVis(x),p=gPend(x)&&v;return `<button type="button"${p?' class="fp"':''} data-act="fot" data-id="${e(x.id)}" title="${p?'Fotos novas: revise, exclua as que não quiser e publique para elas irem para a vitrine':v?'Ver e excluir fotos deste modelo antes de ir para a vitrine':'Ver e excluir fotos deste modelo. Ele não está na vitrine agora; as fotos ficam guardadas até ele ir para lá'}">${p?'Revisar fotos':'Fotos'} (${o==g.length?g.length:o+'/'+g.length})</button>`;};
 const shopItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:x.g,x:x.x||'',w:x.w,cl:x.cl,h:x.h,d:x.d||0,pr:price(x),u:x.u||'',i:capaFoto(x)||x.i||''};const g=fotosOk(x);if(galeria(x).length>1&&!gPend(x)&&g.length>1)o.ims=g;return o;};
-const consultaItem=x=>({id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:x.g,u:x.u||'',i:x.i||''});
-const shopData=()=>{const A=V();return{itens:A.filter(shopVis).map(shopItem).sort((a,b)=>b.d-a.d),consulta:A.filter(x=>!shopVis(x)).map(consultaItem)};};
-const shopSig=d=>JSON.stringify([d.itens,d.consulta]);
+const consultaItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:x.g,u:x.u||'',i:x.i||''};if(consulteVis(x)){o.v=1;o.d=x.d||0;}return o;};
+/* cores que a pessoa pode escolher: texto separado por vírgula; vazio = lista padrão da vitrine */
+const listaCores=t=>[...new Set(String(t||'').split(/[,;\n]+/).map(c=>c.replace(/[|\r\n]/g,' ').replace(/\s+/g,' ').trim().slice(0,30)).filter(Boolean))].slice(0,24);
+const shopData=()=>{const A=V(),cr=listaCores(S.cores),o={itens:A.filter(shopVis).map(shopItem).sort((a,b)=>b.d-a.d),consulta:A.filter(x=>!shopVis(x)).map(consultaItem)};if(cr.length)o.cores=cr;return o;};
+const shopSig=d=>JSON.stringify([d.itens,d.consulta,d.cores&&d.cores.length?d.cores:null]);
 const SITE=location.origin+location.pathname.replace(/admin\/(index\.html)?$/,'');
 const linkDe=x=>SITE+'?p='+encodeURIComponent(x.id);
 const imgSrc=x=>x.idata||capaFoto(x)||(x.i&&!/^(https?:|data:)/.test(x.i)?'../'+x.i:x.i||'');
@@ -577,13 +587,13 @@ async function lerLoja(){try{const r=await fetch(GH+'loja-itens.json?ref='+BR+'&
 /* ===== salvar ===== */
 /* versão do formato das escolhas guardadas: aumentar sempre que o painel passar a guardar um campo novo.
    Uma página mais antiga que os dados já salvos se recusa a gravar (senão apagaria o que ela não conhece). */
-const BUILD=3;
-const stateObj=()=>({v:2,ver:BUILD,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,mr:S.mr,mp:S.mp,mx:S.mx,sk:S.sk,gl:S.gl,fx:S.fx,gp:S.gp,man:M.map(({idata,...r})=>r),imp:IMP,P});
+const BUILD=4;
+const stateObj=()=>({v:2,ver:BUILD,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,mr:S.mr,mp:S.mp,mx:S.mx,sk:S.sk,gl:S.gl,fx:S.fx,gp:S.gp,cs:S.cs,cores:S.cores,man:M.map(({idata,...r})=>r),imp:IMP,P});
 async function doSave(){
  if(ENCSHA){const cur=await ghSha('admin/estado.enc.json');if(cur!==ENCSHA){await juntar();ENCSHA=cur;}}
  for(const m of M){if(m.idata){await ghPut('img/'+m.id+'.jpg',m.idata.split(',')[1],'Imagem: '+m.t);m.i='img/'+m.id+'.jpg?v='+Date.now();delete m.idata;}}
  const dd=shopData(),sj=shopSig(dd);
- if(sj!==LASTSHOP){await ghPut('loja-itens.json',utf8b64(JSON.stringify({gerado:new Date().toISOString(),itens:dd.itens,consulta:dd.consulta})),'Atualiza a vitrine ('+dd.itens.length+' peças) e os anúncios por link ('+dd.consulta.length+')');LASTSHOP=sj;}
+ if(sj!==LASTSHOP){await ghPut('loja-itens.json',utf8b64(JSON.stringify({gerado:new Date().toISOString(),itens:dd.itens,consulta:dd.consulta,...(dd.cores?{cores:dd.cores}:{})})),'Atualiza a vitrine ('+dd.itens.length+' peças) e os anúncios por link ('+dd.consulta.length+')');LASTSHOP=sj;}
  const obj=stateObj();ENCSHA=await ghPut('admin/estado.enc.json',utf8b64(JSON.stringify(await seal(obj))),'Atualiza escolhas do painel');BASE=JSON.parse(JSON.stringify(obj));
 }
 /* outra janela do painel salvou antes: junta as mudanças desta janela (desde a última leitura) com as de lá, em vez de travar */
@@ -591,7 +601,7 @@ let BASE=null;
 const J=x=>JSON.stringify(x);
 function mergeMap(b,l,r){b=b||{};l=l||{};const o={...(r||{})};for(const k of new Set([...Object.keys(b),...Object.keys(l)])){if(J(b[k])===J(l[k]))continue;if(l[k]===undefined)delete o[k];else o[k]=l[k];}return o;}
 function mergeArr(b,l,r){const m=a=>Object.fromEntries((a||[]).map(x=>[x.id,x])),mm=mergeMap(m(b),m(l),m(r)),vis=new Set(),out=[];for(const x of [...(l||[]),...(r||[])])if(mm[x.id]&&!vis.has(x.id)){vis.add(x.id);out.push(mm[x.id]);}return out;}
-function merge3(b,l,r){const o={...r};for(const k of ['ex','hid','lib','auto','ok','pv','mq','mr','mp','mx','mk','P','gl','fx','gp'])o[k]=mergeMap(b[k],l[k],r[k]);for(const k of ['man','imp'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['mkd','sk'])o[k]=J(b[k])!==J(l[k])?l[k]:r[k];o.v=2;o.token=TOKEN;return o;}
+function merge3(b,l,r){const o={...r};for(const k of ['ex','hid','lib','auto','ok','pv','mq','mr','mp','mx','mk','P','gl','fx','gp','cs'])o[k]=mergeMap(b[k],l[k],r[k]);for(const k of ['man','imp'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['mkd','sk','cores'])o[k]=J(b[k])!==J(l[k])?l[k]:r[k];o.v=2;o.token=TOKEN;return o;}
 async function lerRemoto(){const r=await fetch(GH+'admin/estado.enc.json?ref='+BR+'&t='+Date.now(),{headers:{...hd(),Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(!r.ok)throw 0;const f=await r.json();if(f.salt!==b64e(SALT))throw 0;
  const o=JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(f.iv)},KEY,b64d(f.ct))));
  if((o.ver||0)>BUILD){const e=new Error('PAGINA_ANTIGA');e.antiga=true;throw e;}
@@ -614,7 +624,7 @@ window.addEventListener('beforeunload',ev=>{if(dirty||busy){ev.preventDefault();
 const refresh=()=>{stats();drawChips();draw();touch();};
 
 /* ===== catálogo ===== */
-const stats=()=>{mkBtn();const A=V(),n=A.length||1;$('st').innerHTML=[[A.length,'modelos'],[A.filter(shopVis).length,'no site de vendas'],[A.filter(licOk).length,'com licença para vender'],[hm(([...A].sort((a,b)=>a.h-b.h)[n>>1]||{h:0}).h),'tempo típico (mediana)'],[brl((A.map(price).sort((a,b)=>a-b))[n>>1]||0),'preço de venda típico']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+const stats=()=>{mkBtn();const A=V(),n=A.length||1;$('st').innerHTML=[[A.length,'modelos'],[A.filter(shopVis).length,'no site de vendas'],...(A.some(consulteVis)?[[A.filter(consulteVis).length,'sob consulta (sem preço)']]:[]),[A.filter(licOk).length,'com licença para vender'],[hm(([...A].sort((a,b)=>a.h-b.h)[n>>1]||{h:0}).h),'tempo típico (mediana)'],[brl((A.map(price).sort((a,b)=>a-b))[n>>1]||0),'preço de venda típico']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
  const nh=A.filter(isHid).length,ne=ALL().length-A.length;$('escs').textContent=`· ${nh} ocult${nh==1?'o':'os'}, ${ne} excluíd${ne==1?'o':'os'}, ${M.length} manua${M.length==1?'l':'is'}`;};
 const ch=$('ch');
 const slug=c=>c.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -655,7 +665,7 @@ function card(x){
  const warn=licOk(x)?'':`<span class="warn" title="${e(licTxt(x))}">${TRI}</span>`;
  const im=imgSrc(x);
  const img=im?`<img loading="lazy" src="${e(im)}" alt="${e(x.t)}" referrerpolicy="no-referrer">`:'';
- const chip=isEx(x)?'':off?'<span class="oh">Oculto no site</span>':licOk(x)?'<span class="oh on">No site</span>':'<span class="oh nolic" title="Fora do site: sem licença de venda">Fora do site</span>';
+ const chip=isEx(x)?'':off?'<span class="oh">Oculto no site</span>':licOk(x)?'<span class="oh on">No site</span>':consulteVis(x)?'<span class="oh cs" title="Aparece na vitrine sem preço e sem cesta: só Consulte">Sob consulta</span>':'<span class="oh nolic" title="Fora do site: sem licença de venda">Fora do site</span>';
  const head=`<div class="img">${img}<span class="tm">${hm(x.h)}</span>${x.a?'<span class="am">AMS</span>':''}${chip}<span class="badges">${warn}${src}</span></div>`;
  const body=`<div class="bd"><span class="tag">${e(x.s||x.g)}</span><h3>${e(x.t)}</h3>${man?'':`<span class="by">por ${e(x.c)}</span>`}<p class="ds">${e(x.x)}</p>
 <div class="lic ${licOk(x)?'ok':'no'}">${licOk(x)?OK:TRI}<span><b>${licOk(x)?'Pode vender':'Atenção'}:</b> ${e(licTxt(x))}</span></div>
@@ -670,11 +680,23 @@ function card(x){
  const aut=am&&!isEx(x)?(trd?`<p class="aut"><b>Estava oculto por estar em outro idioma.</b> O nome e a descrição já foram traduzidos para o português; dá para mostrar no site.</p>`:`<p class="aut"><b>${ar?'Ocultado automaticamente':'Sugestão: ocultar'}:</b> ${e(motivoTxt(am))}.${am.startsWith('idioma:')?` <a href="${e(traduzir(x))}" target="_blank" rel="noopener">Traduzir</a>`:''}</p>`):'';
  const nt=(nomeDe(x)||{}).nt,t0=x.t0&&x.t0!==x.t?x.t0:'';
  const rvw=!isEx(x)&&(t0||nt)?`<p class="rvw">${t0?`<b>Título original:</b> ${e(t0)} <button type="button" data-act="nor" data-id="${e(x.id)}">Voltar ao original</button>`:''}${nt?`${t0?'<br>':''}<b>Revisão:</b> ${e(nt)}.`:''}</p>`:'';
+ const csb=(!man&&!licOk(x)&&!off)?`<button type="button" class="lk ${S.cs[x.id]?'on':''}" data-act="cs" data-id="${e(x.id)}" aria-pressed="${!!S.cs[x.id]}">${S.cs[x.id]?'Aparece como "Consulte": tirar da vitrine':'Mostrar na vitrine como "Consulte"'}</button>`:'';
  const keep=ac?`<button type="button" class="lk" data-act="ok" data-id="${e(x.id)}">Manter no site</button>`:'';
  const act=isEx(x)?`<button type="button" class="on" data-act="res" data-id="${e(x.id)}">Restaurar no catálogo</button>`:
-  `${lnr}${keep}${lib}${man?`<button type="button" data-act="edt" data-id="${e(x.id)}">Editar</button>`:''}${x.imp?`<button type="button" data-act="txt" data-id="${e(x.id)}">Editar título e descrição</button>`:''}${fotBtn(x)}<button type="button" class="hd ${off?'on':''}" data-act="hid" data-id="${e(x.id)}" aria-pressed="${off}">${off?'Mostrar no site':'Ocultar do site'}</button><button type="button" class="del" data-act="del" data-id="${e(x.id)}">Excluir</button>`;
+  `${lnr}${keep}${lib}${csb}${man?`<button type="button" data-act="edt" data-id="${e(x.id)}">Editar</button>`:''}${x.imp?`<button type="button" data-act="txt" data-id="${e(x.id)}">Editar título e descrição</button>`:''}${fotBtn(x)}<button type="button" class="hd ${off?'on':''}" data-act="hid" data-id="${e(x.id)}" aria-pressed="${off}">${off?'Mostrar no site':'Ocultar do site'}</button><button type="button" class="del" data-act="del" data-id="${e(x.id)}">Excluir</button>`;
  return `<article class="card${off?' off':''}">${inner}${pz}${aut}${rvw}<div class="act">${act}</div></article>`;
 }
+let LISTA=[];
+/* aviso do "Consulte": só aparece com o filtro "Exigem licença comercial"; age sobre a lista que está na tela */
+function csBanner(){const b=$('csb');const L=(lf.value=='no'&&cat!=EXT)?LISTA:[];const el=L.filter(csOk),on=el.filter(x=>!S.cs[x.id]),off=L.filter(consulteVis),fora=L.filter(x=>!isHid(x)&&!licOk(x)&&x.src!='man'&&!csOk(x)).length;
+ b.hidden=!on.length&&!off.length;if(b.hidden)return;
+ $('csb_t').textContent=(on.length?`${on.length} modelo${on.length==1?'':'s'} desta lista ${on.length==1?'pode':'podem'} aparecer na vitrine como "Consulte" (sem preço e sem cesta).`:'Todos os modelos possíveis desta lista já aparecem como "Consulte".')+(off.length?` ${off.length} já ${off.length==1?'aparece':'aparecem'}.`:'')+(fora?` ${fora} ficam de fora por estarem em outro idioma ou serem de marca ou personagem.`:'');
+ $('csb_on').hidden=!on.length;$('csb_on').textContent=`Mostrar como Consulte (${on.length})`;$('csb_off').hidden=!off.length;$('csb_off').textContent=`Tirar da vitrine (${off.length})`;}
+$('csb_on').addEventListener('click',()=>{const L=LISTA.filter(csOk).filter(x=>!S.cs[x.id]);if(!L.length)return;
+ if(!confirm(`Mostrar ${L.length} modelo${L.length==1?'':'s'} na vitrine como "Consulte", sem preço e sem cesta?\n\nAtenção: eles não têm licença de venda. Mostrar como "Consulte" não resolve a licença; o mais seguro é pedir permissão ao criador antes de aceitar encomendas. Você pode tirar quando quiser.`))return;
+ L.forEach(x=>{S.cs[x.id]=1;});refresh();say(`${L.length} modelo${L.length==1?'':'s'} aparece${L.length==1?'':'m'} na vitrine como "Consulte".`,()=>{L.forEach(x=>{delete S.cs[x.id];});refresh();});});
+$('csb_off').addEventListener('click',()=>{const L=LISTA.filter(consulteVis);if(!L.length)return;
+ L.forEach(x=>{delete S.cs[x.id];});refresh();say(`${L.length} modelo${L.length==1?'':'s'} saiu${L.length==1?'':'ram'} da vitrine.`,()=>{L.forEach(x=>{S.cs[x.id]=1;});refresh();});});
 function draw(){
  const VV=V(),nc=VV.filter(cand).length;if(!nc&&vf.value=='c')vf.value='';
  const nn=VV.filter(semNome).length;if(!nn&&vf.value=='n')vf.value='';
@@ -687,11 +709,12 @@ function draw(){
  let r=(cat==EXT?ALL().filter(isEx):V().filter(x=>cat=='Todos'||x.g==cat)).filter(x=>!t||(x.t+' '+(x.t0||'')+' '+(x.c||'')+' '+x.x+' '+(x.s||'')).toLowerCase().includes(t));
  if(tf.value){const[a,b]=tf.value.split('-').map(Number);r=r.filter(x=>x.h>a&&x.h<=b||(a==0&&x.h<=b));}
  if(af.value==='0')r=r.filter(x=>!x.a);
- if(vf.value&&cat!=EXT)r=r.filter(x=>vf.value=='v'?shopVis(x):vf.value=='h'?isHid(x):vf.value=='c'?cand(x):vf.value=='f'?fRev(x):vf.value=='n'?semNome(x):!shopVis(x));
+ if(vf.value&&cat!=EXT)r=r.filter(x=>vf.value=='v'?shopVis(x):vf.value=='h'?isHid(x):vf.value=='c'?cand(x):vf.value=='f'?fRev(x):vf.value=='n'?semNome(x):vf.value=='s'?consulteVis(x):!shopVis(x));
  if(lf.value)r=r.filter(x=>lf.value=='ok'?licOk(x):lf.value=='lib'?!!S.lib[x.id]:!licOk(x));
  qOc.setAttribute('aria-pressed',String(vf.value=='h'));qLi.setAttribute('aria-pressed',String(lf.value=='ok'));
  $('n_oc').textContent=VV.filter(isHid).length;$('n_li').textContent=VV.filter(licOk).length;
  if(sf.value)r=r.filter(x=>x.src==sf.value);
+ LISTA=r;csBanner();   /* a lista que está na tela (já com todos os filtros) */
  const s=so.value;
  r.sort(s=='v'?(a,b)=>price(a)-price(b):s=='V'?(a,b)=>price(b)-price(a):s=='0'?(a,b)=>a.o-b.o:s=='t'?(a,b)=>a.t.localeCompare(b.t,'pt'):s=='h'?(a,b)=>a.h-b.h:s=='H'?(a,b)=>b.h-a.h:(a,b)=>(b[s]||0)-(a[s]||0));
  $('ctt').textContent=cat=='Todos'?'Todos os modelos':cat==EXT?'Excluídos do catálogo':cat;
@@ -913,6 +936,9 @@ $('gr').addEventListener('click',ev=>{const b=ev.target.closest('button[data-act
  else if(a=='lib'){const was=!!S.lib[id];
   if(!was&&!confirm(`Você confirma que tem licença comercial do criador para vender "${x.t}"?\n\nA peça passa a aparecer no site de vendas (a menos que esteja oculta).`))return;
   if(was)delete S.lib[id];else S.lib[id]=1;refresh();say(was?`"${x.t}" saiu do site (sem licença comercial).`:`"${x.t}" liberado para venda.`,()=>{if(was)S.lib[id]=1;else delete S.lib[id];refresh();});}
+ else if(a=='cs'){const was=!!S.cs[id];
+  if(!was&&!confirm(`Mostrar "${x.t}" na vitrine como "Consulte", sem preço e sem cesta?\n\nAtenção: este modelo não tem licença de venda. Mostrar como "Consulte" não resolve a licença; o mais seguro é pedir permissão ao criador antes de aceitar encomendas.`))return;
+  if(was)delete S.cs[id];else S.cs[id]=1;refresh();say(was?`"${x.t}" saiu da vitrine.`:`"${x.t}" aparece na vitrine como "Consulte".`,()=>{if(was)S.cs[id]=1;else delete S.cs[id];refresh();});}
  else if(a=='del'&&x.src=='man'){M=M.filter(m=>m.id!=id);delete S.hid[id];refresh();say(`"${x.t}" foi apagado.`,()=>{M.unshift(x);refresh();});}
  else if(a=='del'){S.ex[id]=new Date().toLocaleDateString('pt-BR');refresh();say(`"${x.t}" foi excluído do catálogo.`,()=>{delete S.ex[id];refresh();});}
  else if(a=='res'){const d=S.ex[id];delete S.ex[id];refresh();say(`"${x.t}" voltou ao catálogo.`,()=>{S.ex[id]=d;refresh();});}
@@ -982,9 +1008,12 @@ frm.addEventListener('submit',ev=>{ev.preventDefault();
 /* parâmetros de preço */
 const cg=$('cg');
 const cfgSum=()=>$('cfgs').textContent=`· filamento R$ ${P.fk}/kg, hora R$ ${P.vh}, margem ${P.mg}%`;
-const drawCfg=()=>{cg.innerHTML=PL.map(([id,l])=>`<label>${l}<input type="number" inputmode="decimal" step="any" min="0" id="p_${id}" value="${P[id]}"></label>`).join('');cfgSum();};
+const corTxt=$('cor_txt');
+const drawCfg=()=>{if(corTxt)corTxt.value=S.cores||'';cg.innerHTML=PL.map(([id,l])=>`<label>${l}<input type="number" inputmode="decimal" step="any" min="0" id="p_${id}" value="${P[id]}"></label>`).join('');cfgSum();};
 cg.addEventListener('input',ev=>{const id=ev.target.id.slice(2);const v=parseFloat(String(ev.target.value).replace(',','.'));if(!isNaN(v)){P[id]=v;cfgSum();stats();draw();touch();}});
 $('rst').addEventListener('click',()=>{P={...P0};drawCfg();stats();draw();touch();});
+corTxt.addEventListener('change',()=>{const l=listaCores(corTxt.value);S.cores=l.join(', ');corTxt.value=S.cores;$('cor_m').textContent=l.length?`${l.length} cor${l.length==1?'':'es'} na vitrine.`:'Lista padrão.';refresh();});
+$('cor_pad').addEventListener('click',()=>{S.cores='';corTxt.value='';$('cor_m').textContent='Lista padrão.';refresh();});
 
 /* cópia de segurança e importação */
 const escm=$('escm');
@@ -992,8 +1021,8 @@ $('bak').addEventListener('click',()=>{try{const o=stateObj();delete o.token;del
 $('imp').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;
  try{const o=JSON.parse(await f.text());
   if(!confirm('Importar substitui as escolhas atuais deste painel. Continuar?')){ev.target.value='';return;}
-  const ns={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},gl:{},fx:{},gp:{},sk:S.sk||''};
-  if(o.v==2){ns.ex=o.ex||{};ns.hid=o.hid||{};ns.lib=o.lib||{};ns.auto=o.auto||{};ns.ok=o.ok||{};ns.pv=o.pv||{};ns.mk=limpaMk(o.mk);ns.mkd=o.mkd||'';ns.mq=o.mq||{};ns.mr=o.mr||{};ns.mp=o.mp||{};ns.mx=o.mx||{};ns.gl=o.gl||{};ns.fx=o.fx||{};ns.gp=o.gp||{};M=o.man||[];IMP=o.imp||[];if(o.P)P={...P0,...o.P};}
+  const ns={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},gl:{},fx:{},gp:{},cs:{},sk:S.sk||'',cores:''};
+  if(o.v==2){ns.ex=o.ex||{};ns.hid=o.hid||{};ns.lib=o.lib||{};ns.auto=o.auto||{};ns.ok=o.ok||{};ns.pv=o.pv||{};ns.mk=limpaMk(o.mk);ns.mkd=o.mkd||'';ns.mq=o.mq||{};ns.mr=o.mr||{};ns.mp=o.mp||{};ns.mx=o.mx||{};ns.gl=o.gl||{};ns.fx=o.fx||{};ns.gp=o.gp||{};ns.cs=o.cs||{};ns.cores=o.cores||'';M=o.man||[];IMP=o.imp||[];if(o.P)P={...P0,...o.P};}
   else{(o.excluidos||[]).forEach(x=>ns.ex[x.id]=x.em||'importado');(o.ocultos_no_site||[]).forEach(x=>ns.hid[x.id]=1);
    if(Array.isArray(o.itens_manuais))M=o.itens_manuais.map((y,i)=>({id:y.id,src:'man',t:y.nome,g:y.categoria,s:y.subcategoria||'',x:y.descricao||'',i:'',idata:(y.imagem||'').startsWith('data:')?y.imagem:'',w:+y.peso_g||0,h:+y.tempo_s||0,cl:+y.cores||1,a:y.ams?1:0,lc:y.licenca||'Verificar',u:y.link||'',c:'BFS 3D',l:0,d:0,p:0,np:1,mn:+y.tempo_s||0,mx:+y.tempo_s||0,pf:'Manual',criado:y.criado||'',o:-1e13+i}));
    if(o.parametros_preco)P={...P0,...o.parametros_preco};}
@@ -1239,7 +1268,7 @@ async function sincronizarNaEntrada(){
  let r;try{r=await lerRemoto();}catch(e){throw new Error(e&&e.antiga?MSG_ANTIGA:'Não consegui carregar os dados mais novos do GitHub. Tente de novo em instantes.');}
  applyState(r);BASE=JSON.parse(JSON.stringify(stateObj()));ENCSHA=cur;
 }
-function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mp:s.mp||{},mx:s.mx||{},gl:s.gl||{},fx:s.fx||{},gp:s.gp||{},sk:s.sk||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};M.sort((a,b)=>a.o-b.o);}
+function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mp:s.mp||{},mx:s.mx||{},gl:s.gl||{},fx:s.fx||{},gp:s.gp||{},cs:s.cs||{},sk:s.sk||'',cores:s.cores||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};M.sort((a,b)=>a.o-b.o);}
 function abrir(){$('gate').hidden=true;$('app').hidden=false;[0,250,800,2000,5000].forEach(ms=>setTimeout(limpaAuto,ms));drawCfg();fromHash();stats();drawChips();draw();if(PEND||location.hash=='#importar'){abrirImp();if(PEND)mostrarImport(PEND);}else if(PENDMK||location.hash=='#mercado'){abrirMk();if(PENDMK)aplicarMk(PENDMK);}}
 async function boot(){
  try{ENC=await loadEnc();}catch(_){gmsg.textContent='Não consegui verificar o acesso agora. Confira a internet e recarregue a página.';return;}
@@ -1254,7 +1283,7 @@ $('gform').addEventListener('submit',async ev=>{ev.preventDefault();gerr.textCon
    applyState(s0);BASE=JSON.parse(JSON.stringify(stateObj()));
    try{ENCSHA=ENCTXT?await blobSha(ENCTXT):null;}catch(_){ENCSHA=null;}
    await sincronizarNaEntrada();
-   const pub=await lerLoja();if(pub)LASTSHOP=shopSig({itens:pub.itens,consulta:pub.consulta||[]});
+   const pub=await lerLoja();if(pub)LASTSHOP=shopSig({itens:pub.itens,consulta:pub.consulta||[],cores:pub.cores});
    const nA=await carregarNomes();
    abrir();if(nA||shopSig(shopData())!==LASTSHOP)touch();}
   else{
