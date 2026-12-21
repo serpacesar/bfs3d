@@ -87,6 +87,20 @@ body.ad header.top{padding-block:16px 22px}
 @media (min-width:800px){.pg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:start}}
 .pg .img{aspect-ratio:auto;min-height:220px;border:1px solid var(--line);border-radius:16px;display:grid;place-items:center}
 .pg .img img{height:auto;max-height:min(70vh,640px);object-fit:contain}
+.pg .img.gal{display:block;place-items:stretch;min-height:0;overflow:hidden;padding:0}
+.pg .img.gal .gv{position:relative;display:grid;place-items:center;min-height:220px;background:var(--line);touch-action:pan-y}
+.pg .img.gal .gv:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.pg .img.gal .gv img{width:100%;height:auto;max-height:min(70vh,640px);object-fit:contain;display:block}
+.gb{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(12,26,44,.72);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.gb:hover{background:rgba(12,26,44,.92)}
+.gb:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.gl{left:10px}.gr{right:10px}
+.gc{position:absolute;right:10px;bottom:10px;background:rgba(12,26,44,.72);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px}
+.gt{display:flex;gap:8px;overflow-x:auto;padding:10px;border-top:1px solid var(--line);background:var(--card)}
+.gt button{flex:none;width:72px;height:72px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:var(--line);cursor:pointer}
+.gt button[aria-current="true"]{border-color:var(--acc)}
+.gt button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.pg .img.gal .gt img{width:100%;height:100%;max-height:none;object-fit:cover;display:block}
 .pgi{display:flex;flex-direction:column;gap:12px}
 .pgi h1{margin:0;font-size:clamp(26px,4.6vw,38px);line-height:1.1;letter-spacing:-.012em}
 .pgi h1:focus{outline:none}
@@ -255,13 +269,33 @@ function creditos(x,anu){
  if(!L.length)return;
  $('crul').innerHTML=L.map(y=>`<li>${e(y.t)}: ${e(y.c)}${LIC_TXT[y.lic]?' ('+LIC_TXT[y.lic]+')':''}</li>`).join('');lst.hidden=false;
 }
+/* galeria de fotos da peça: o painel manda as fotos que você manteve em "ims" (endereços sem parâmetros, a primeira é a capa).
+   Peça sem "ims" (ou com uma foto só) continua com a foto única de sempre. */
+const FOTO_OK=/^https:\/\/[a-z0-9.-]+\.(?:bblmw\.com|bambulab\.com|creality\.com)\//i;
+const fotosDe=x=>Array.isArray(x&&x.ims)?x.ims.filter(u=>typeof u==='string'&&FOTO_OK.test(u)).slice(0,12):[];
+const gfoto=(k,w)=>k+'?x-oss-process=image/resize,w_'+w+'/format,webp';
+const SETA={'-1':'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>','1':'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+let GL=[],GI=0,GT='';
+function galHtml(x,L){
+ GL=L;GI=0;GT=x.t;const n=L.length;
+ return `<div class="img gal" role="group" aria-roledescription="carrossel" aria-label="Fotos de ${e(x.t)}"><div class="gv" tabindex="0"><img id="gi" src="${e(gfoto(L[0],960))}" data-fb="${e(L[0])}" alt="${e(x.t)}: foto 1 de ${n}" referrerpolicy="no-referrer"><button type="button" class="gb gl" data-g="-1" aria-label="Foto anterior">${SETA['-1']}</button><button type="button" class="gb gr" data-g="1" aria-label="Próxima foto">${SETA['1']}</button><span class="gc" id="gc" aria-hidden="true">1 / ${n}</span></div><div class="gt" id="gt">${L.map((k,i)=>`<button type="button" data-gi="${i}" aria-label="Ver a foto ${i+1} de ${n}" aria-current="${i==0}"><img loading="lazy" src="${e(gfoto(k,160))}" data-fb="${e(k)}" alt="" referrerpolicy="no-referrer"></button>`).join('')}</div></div>`;
+}
+function irFoto(i){
+ const n=GL.length,im=$('gi');if(n<2||!im)return;
+ GI=((i%n)+n)%n;
+ im.src=gfoto(GL[GI],960);im.dataset.fb=GL[GI];im.alt=`${GT}: foto ${GI+1} de ${n}`;
+ $('gc').textContent=(GI+1)+' / '+n;
+ const gt=$('gt');
+ gt.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-current',String(j==GI));if(j==GI)gt.scrollLeft=b.offsetLeft-(gt.clientWidth-b.offsetWidth)/2;});
+ const nx=new Image();nx.referrerPolicy='no-referrer';nx.src=gfoto(GL[(GI+1)%n],960);
+}
 function anuncio(x){
- const venda=!!byId[x.id];
+ const venda=!!byId[x.id];GL=[];const gal=fotosDe(x);
  const img=x.i?`<img src="${e(big(x.i))}" data-fb="${e(x.i)}" alt="${e(x.t)}" referrerpolicy="no-referrer">`:'';
  const acao=venda
   ?`<p class="ds">${e(x.x)}</p><div class="buy"><span class="pr">${brl(x.pr)}<small>por unidade</small></span><button type="button" class="btn" data-add="${e(x.id)}" aria-label="Adicionar ${e(x.t)} à cesta de encomendas">Adicionar à cesta de encomendas</button></div>`
   :`<p class="ds cs">Consulte disponibilidade</p><a class="btn zap" href="${e(wa(`Olá, BFS 3D! Tenho interesse neste modelo e queria saber a disponibilidade:\n\n*${x.t}*\n${abs(x)}`))}" target="_blank" rel="noopener">Consultar pelo WhatsApp</a><p class="nt">Cada peça é impressa sob encomenda.</p>`;
- return `${voltar}<div class="pg"><div class="img">${img}</div><div class="pgi"><span class="tag">${e(x.g)}</span><h1 id="ah" tabindex="-1">${e(x.t)}</h1>${acao}</div></div>`;
+ return `${voltar}<div class="pg">${gal.length>1?galHtml(x,gal):`<div class="img">${img}</div>`}<div class="pgi"><span class="tag">${e(x.g)}</span><h1 id="ah" tabindex="-1">${e(x.t)}</h1>${acao}</div></div>`;
 }
 const pid=()=>{try{return new URLSearchParams(location.search).get('p')||''}catch(_){return ''}};
 function route(foco){
@@ -284,6 +318,11 @@ document.addEventListener('click',ev=>{
 });
 window.addEventListener('popstate',()=>{route();if(!pid())window.scrollTo(0,SY);});
 $('anu').addEventListener('error',ev=>{const i=ev.target;if(i.tagName=='IMG'&&i.dataset.fb&&i.getAttribute('src')!==i.dataset.fb)i.src=i.dataset.fb;},true);
+$('anu').addEventListener('click',ev=>{const b=ev.target.closest('[data-g],[data-gi]');if(!b)return;ev.preventDefault();irFoto(b.dataset.gi!=null?+b.dataset.gi:GI+(+b.dataset.g));});
+$('anu').addEventListener('keydown',ev=>{if(!ev.target.closest('.gal'))return;if(ev.key=='ArrowLeft'){ev.preventDefault();irFoto(GI-1);}else if(ev.key=='ArrowRight'){ev.preventDefault();irFoto(GI+1);}});
+let TX=null;
+$('anu').addEventListener('touchstart',ev=>{TX=ev.touches.length==1&&ev.target.closest('.gv')?ev.touches[0].clientX:null;},{passive:true});
+$('anu').addEventListener('touchend',ev=>{if(TX==null)return;const d=ev.changedTouches[0].clientX-TX;TX=null;if(Math.abs(d)>45)irFoto(GI+(d<0?1:-1));},{passive:true});
 
 /* carrinho */
 const total=()=>Object.keys(C).reduce((s,k)=>s+byId[k].pr*C[k].q,0);
