@@ -19,6 +19,9 @@ header p{margin:0;opacity:.85;max-width:62ch}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 input,select{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
 input{flex:1 1 220px}
+.pwm{-webkit-text-security:disc}
+@keyframes bfsaf{from{opacity:1}to{opacity:1}}
+input:-webkit-autofill{animation:bfsaf 1ms}
 .tabs{background:var(--gd);position:sticky;top:0;z-index:6;padding:0 20px}
 .chips{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -295,7 +298,7 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <div class="sug" id="sug" role="status" hidden><span id="sug_t"></span><button type="button" id="sug_ver">Ver quais</button><button type="button" id="sug_o" class="pri">Ocultar</button></div>
 <div class="sug" id="nrv" role="status" hidden><span id="nrv_t"></span><button type="button" id="nrv_ver">Ver quais</button></div>
 <div class="qf" role="group" aria-label="Filtros rápidos"><button type="button" id="q_oc" aria-pressed="false">Ocultos <b id="n_oc">0</b></button><button type="button" id="q_li" aria-pressed="false">Com licença para vender <b id="n_li">0</b></button></div>
-<div class="row"><input id="q" type="search" name="busca_catalogo" autocomplete="off" placeholder="Buscar por nome, criador ou descrição…" aria-label="Buscar">
+<div class="row"><input id="q" type="search" name="busca_catalogo" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" placeholder="Buscar por nome, criador ou descrição…" aria-label="Buscar">
 <select id="so" aria-label="Ordenar"><option value="0">Ordem das curtidas</option><option value="l">Mais curtidos</option><option value="d">Mais baixados</option><option value="p">Mais impressos</option><option value="t">Nome (A–Z)</option><option value="v">Menor preço de venda</option><option value="V">Maior preço de venda</option><option value="h">Mais rápidos de imprimir</option><option value="H">Mais demorados</option></select>
 <select id="tf" aria-label="Tempo de impressão"><option value="">Qualquer tempo</option><option value="0-3600">Até 1 h</option><option value="3600-10800">1 a 3 h</option><option value="10800-28800">3 a 8 h</option><option value="28800-1e9">Mais de 8 h</option></select>
 <select id="af" aria-label="AMS"><option value="">Com ou sem AMS</option><option value="0">Só sem AMS</option></select>
@@ -355,7 +358,7 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <div class="row2"><button type="button" id="mk_ml" class="addb" style="background:#e8761e">Abrir o Mercado Livre</button><span class="cn2" id="mk_dml"></span></div></div>
 <div class="mks"><h3>3. Busca pela foto no Google Lens</h3>
 <p class="cn2" style="margin:0">Usa o serviço SerpApi. Crie uma conta grátis em <a href="https://serpapi.com/users/sign_up" target="_blank" rel="noopener">serpapi.com</a> (250 buscas por mês; cada rodada gasta uma por peça), copie a chave em <a href="https://serpapi.com/manage-api-key" target="_blank" rel="noopener">Your Private API Key</a> e cole abaixo. Depois clique em <b>Abrir o SerpApi</b> e, na aba que abrir, clique no favorito. Só entram anúncios com preço em reais.</p>
-<div class="row2"><input type="password" id="mk_key" autocomplete="off" placeholder="Chave do SerpApi" aria-label="Chave do SerpApi"><button type="button" id="mk_ksv" class="addb" style="background:#3a3f45">Salvar chave</button></div>
+<div class="row2"><input type="text" id="mk_key" class="pwm" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" placeholder="Chave do SerpApi" aria-label="Chave do SerpApi"><button type="button" id="mk_ksv" class="addb" style="background:#3a3f45">Salvar chave</button></div>
 <div class="row2"><button type="button" id="mk_sp" class="addb" style="background:#e8761e">Abrir o SerpApi</button><span class="cn2" id="mk_dlens"></span></div></div>
 <div class="mks"><h3>4. Revisar</h3>
 <p class="cn2" style="margin:0">No fim de cada busca, clique em <b>Abrir o painel e enviar</b>. Depois revise as fotos: marque <b>Igual</b>, <b>Parecida</b> ou <b>Diferente</b> em cada anúncio. As escolhas ficam guardadas para as próximas buscas.</p>
@@ -696,6 +699,10 @@ function draw(){
  $('gr').innerHTML=r.length?r.map(card).join(''):'<div class="empty">Nenhum modelo encontrado com esses filtros.</div>';
 }
 q.addEventListener('input',draw);[so,tf,af,vf,lf,sf].forEach(el=>el.addEventListener('change',draw));
+/* A busca começa sempre vazia. O Chrome já chegou a pôr nela o usuário salvo da página; só se limpa o que o próprio Chrome marcou como preenchido sozinho, o que a pessoa digita nunca é apagado. */
+const autoPreenchido=el=>{try{return el.matches(':-webkit-autofill');}catch(_){return false;}};
+const limpaAuto=()=>{if(q.value&&autoPreenchido(q)){q.value='';draw();}};
+document.addEventListener('animationstart',ev=>{if(ev.animationName==='bfsaf'&&ev.target===q)limpaAuto();});
 qOc.addEventListener('click',()=>{vf.value=vf.value=='h'?'':'h';draw();});
 qLi.addEventListener('click',()=>{lf.value=lf.value=='ok'?'':'ok';draw();});
 $('sug_ver').addEventListener('click',()=>{vf.value='c';lf.value='';sf.value='';q.value='';af.value='';tf.value='';cat='Todos';drawChips();draw();$('gr').scrollIntoView({block:'start'});});
@@ -1233,7 +1240,7 @@ async function sincronizarNaEntrada(){
  applyState(r);BASE=JSON.parse(JSON.stringify(stateObj()));ENCSHA=cur;
 }
 function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mp:s.mp||{},mx:s.mx||{},gl:s.gl||{},fx:s.fx||{},gp:s.gp||{},sk:s.sk||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};M.sort((a,b)=>a.o-b.o);}
-function abrir(){$('gate').hidden=true;$('app').hidden=false;drawCfg();fromHash();stats();drawChips();draw();if(PEND||location.hash=='#importar'){abrirImp();if(PEND)mostrarImport(PEND);}else if(PENDMK||location.hash=='#mercado'){abrirMk();if(PENDMK)aplicarMk(PENDMK);}}
+function abrir(){$('gate').hidden=true;$('app').hidden=false;[0,250,800,2000,5000].forEach(ms=>setTimeout(limpaAuto,ms));drawCfg();fromHash();stats();drawChips();draw();if(PEND||location.hash=='#importar'){abrirImp();if(PEND)mostrarImport(PEND);}else if(PENDMK||location.hash=='#mercado'){abrirMk();if(PENDMK)aplicarMk(PENDMK);}}
 async function boot(){
  try{ENC=await loadEnc();}catch(_){gmsg.textContent='Não consegui verificar o acesso agora. Confira a internet e recarregue a página.';return;}
  MODE=ENC?'login':'setup';
