@@ -1,6 +1,6 @@
 {
  "v": 1,
- "em": "2026-12-20",
+ "em": "2026-12-21",
  "itens": {
   "2976954": {
    "o": "Avião movido a elástico que voa",
@@ -738,6 +738,120 @@
    "d": "Mascote da impressora 3D com troca de expressão, em versão remixada e personalizável do Mini Maker oficial.",
    "q": "mascote creality maker 3d",
    "m": "marca identificada no título original"
+  },
+  "65915c114cef50171fe3334d": {
+   "o": "Cobra e Cascavel",
+   "n": "Cobra e cascavel articuladas",
+   "d": "Cobra e cascavel articuladas, com o corpo impresso em uma peça única. A língua é opcional e o chocalho da cascavel é funcional.",
+   "q": "cobra cascavel articulada 3d",
+   "nt": "A foto de capa traz uma caveira junto das cobras; confira se ela faz parte da peça"
+  },
+  "69233d069ede8e22c7fa4838": {
+   "o": "Penguin Chess Set",
+   "n": "Jogo de xadrez de pinguins",
+   "d": "Jogo de xadrez com peças de pinguim, que dá um toque fofo e divertido ao jogo clássico e deixa cada partida mais agradável. Cada peça é impressa em 3D em cores separadas.",
+   "q": "xadrez de pinguim 3d"
+  },
+  "68b41f9e89205ae179c5f8ad": {
+   "o": "Articulated Crab with Sandy Base - multicolor - no supports",
+   "n": "Caranguejo articulado com base de areia",
+   "d": "Caranguejo articulado adorável, totalmente posável e cheio de detalhes, pronto para passear pela sua mesa. Vem com base de areia, em versões multicoloridas e sem necessidade de suportes.",
+   "q": "caranguejo articulado 3d"
+  },
+  "6b02c6e3772f0387e08dd2d6": {
+   "o": "Kit de Cartão F-16 FALCON",
+   "n": "Kit de montar caça F-16 Falcon (escala 1:100)",
+   "d": "Kit para montar o caça F-16 Falcon em escala 1:100, com as peças planas em uma placa. Fácil de imprimir e de montar; use cola se precisar.",
+   "q": "kit montar caça f-16 3d",
+   "cat": "Miniaturas"
+  },
+  "67e94a51ab0cf8df5999b8eb": {
+   "o": "Cat Decor",
+   "n": "Gato decorativo",
+   "d": "Gato decorativo de linhas elegantes, impresso com efeito fuzzy skin, que deixa a superfície com textura fosca e granulada.",
+   "q": "gato decorativo 3d"
+  },
+  "67879f29ccf5567488ffef8c": {
+   "o": "Tinkercad Building Toys - Articulated Skeleton",
+   "n": "Esqueleto articulado de brinquedo",
+   "d": "Esqueleto articulado montado só com peças de brinquedos de montar. Impresso sem suportes.",
+   "q": "esqueleto articulado 3d"
+  },
+  "6a7427ba75286de2e7ca9782": {
+   "o": "Regal in Moderner Form",
+   "n": "Prateleira de parede geométrica",
+   "d": "Prateleira de parede moderna e geométrica, que une design minimalista e funcionalidade prática.",
+   "q": "prateleira geométrica parede 3d",
+   "nt": "Título e descrição traduzidos do alemão"
+  },
+  "6a7d92630389871f0c14b2ad": {
+   "o": "C25 一体打印 免支撑 可动人偶",
+   "n": "Boneco articulado C25",
+   "d": "Boneco articulado totalmente móvel, impresso em uma peça única e sem suportes. Só as mãos são peças separadas. Dá para posar em várias posições.",
+   "q": "boneco articulado 3d",
+   "nt": "Título e descrição traduzidos do chinês"
+  },
+  "6a844630551273a7289cbc6d": {
+   "o": "Articulated+basilisk+long",
+   "n": "Basilisco articulado longo",
+   "d": "Dragão flexível e articulado, divertido de mexer e impossível de ignorar. Ótimo como companheiro de mesa ou peça de decoração.",
+   "q": "dragão articulado longo 3d"
+  },
+  "6921b4289ede8e22c7e77045": {
+   "o": "Vase Elora",
+   "n": "Vaso Elora canelado",
+   "d": "Vaso de linhas limpas e superfície canelada elegante. Com o inserto que acompanha, serve para flores frescas ou difusores de varetas.",
+   "q": "vaso canelado decorativo 3d",
+   "nt": "Descrição traduzida do alemão"
+  },
+  "6b1b1bf29771a8df92698197": {
+   "o": "MARTELO VIKING FIDGET",
+   "n": "Martelo viking antiestresse",
+   "d": "Martelo com visual viking e função antiestresse, para distrair as mãos. É fácil de imprimir e de montar.",
+   "q": "martelo viking 3d"
+  },
+  "6afd495767e92b12f6953936": {
+   "o": "Ramo de flores para decoração de parede",
+   "n": "Ramo de flores para decorar porta ou parede",
+   "d": "Ramo de flores decorativo para enfeitar o canto de uma moldura de porta ou a parede.",
+   "q": "ramo de flores decoração parede 3d"
+  },
+  "6ab28e9995c52428189835b3": {
+   "o": "Decoração de parede de touro",
+   "n": "Touro decorativo de parede",
+   "d": "Touro decorativo para a parede. Em tamanhos maiores, pode ser impresso em seções menores e montado no local de instalação.",
+   "q": "touro decorativo parede 3d"
+  },
+  "6b213bde922610b79f5f85b0": {
+   "o": "katana",
+   "n": "Katana de cosplay",
+   "d": "Acessório de cosplay inspirado em katana, em tom areia claro. Linhas limpas e acabamento discreto mantêm o foco na silhueta.",
+   "q": "katana cosplay 3d",
+   "nt": "A foto mostra só o cabo da katana; confira se a peça inclui a lâmina"
+  },
+  "69ce1bde386f137a5eb0a6d6": {
+   "o": "Tiny Stego",
+   "n": "Mini estegossauro articulado",
+   "d": "Estegossauro totalmente articulado, impresso já articulado, sem nenhuma montagem depois.",
+   "q": "estegossauro articulado 3d"
+  },
+  "6af1f2e41e68a8d485daeb1d": {
+   "o": "🐉🍩 Dragão Articulado de Rosquinha",
+   "n": "Dragão articulado de rosquinha",
+   "d": "Dragão articulado que ama rosquinhas, com detalhes doces e visual divertido. Um brinquedo antiestresse cheio de fantasia.",
+   "q": "dragão articulado rosquinha 3d"
+  },
+  "6ac8b23f840c912624056683": {
+   "o": "Esqueleto de Dragão",
+   "n": "Esqueleto de dragão articulado",
+   "d": "Esqueleto de dragão articulado, impresso em uma única peça, sem suportes e sem montagem.",
+   "q": "esqueleto de dragão articulado 3d"
+  },
+  "6935a6ddcc6a89a7e7eea7e6": {
+   "o": "Tealight holder - home decoration",
+   "n": "Porta-velas escultural para velas pequenas (tealight)",
+   "d": "Porta-velas modernos e esculturais, que trazem um brilho quente e arquitetônico para qualquer ambiente.",
+   "q": "porta velas tealight decorativo 3d"
   }
  },
  "grupos": {
