@@ -1338,6 +1338,140 @@
    "q": "chaveiro com nome 3d",
    "cat": "Moda",
    "nt": "Nome fora da lista: o autor indica um personalizador online (o modelo base é de wstein, creditado pelo autor)"
+  },
+  "pr27759": {
+   "o": "Porta-relógio de pulso simples",
+   "n": "Porta-relógio de pulso simples",
+   "d": "Porta-relógio simples, impresso sem estruturas de apoio, para não deixar os relógios soltos na gaveta; serve de organizador. O autor recomenda PETG, que dá um pouco de flexibilidade; em outros materiais também é fácil de imprimir.",
+   "q": "porta-relógio de pulso 3d",
+   "cat": "Casa e decoração"
+  },
+  "pr35457": {
+   "o": "Porta-comprimidos semanal compacto",
+   "n": "Porta-comprimidos semanal compacto",
+   "d": "Caixa compacta (16 x 120 x 60 mm) com 14 compartimentos, 2 por dia da semana, dobradiça já montada na impressão e trava segura. Os comprimidos não saem do lugar mesmo se a caixa for virada ou sacudida.",
+   "q": "porta-comprimidos semanal 3d",
+   "cat": "Ferramentas e organização",
+   "nt": "Os dias da semana vêm marcados no modelo; confira nas fotos em que idioma"
+  },
+  "pr98623": {
+   "o": "Estrelas e luas que brilham no escuro",
+   "n": "Estrelas e luas que brilham no escuro",
+   "d": "Estrelas de tamanhos diferentes e duas luas para decorar paredes e tetos. O G-code do autor faz 21 estrelas e 2 luas em menos de 2 horas. O verso é rebaixado para fixar com massa adesiva de pôster: imprima de face para baixo.",
+   "q": "estrelas e lua que brilham no escuro 3d",
+   "cat": "Casa e decoração",
+   "nt": "Só brilha com filamento fosforescente; tempo e peso são do G-code do autor (21 estrelas e 2 luas), então refatie para a sua impressora"
+  },
+  "pr120009": {
+   "o": "Porta-lápis em forma de pilha de pneus",
+   "n": "Porta-lápis em forma de pilha de pneus",
+   "d": "Porta-lápis que imita uma pilha de pneus e combina tanto com o escritório quanto com a garagem. Os pneus ficam levemente desalinhados, para parecer mais real. Imprime fácil, sem suportes.",
+   "q": "porta-canetas pilha de pneus 3d",
+   "cat": "Ferramentas e organização"
+  },
+  "pr134106": {
+   "o": "Gancho de parede simples para casacos",
+   "n": "Gancho de parede simples para casacos",
+   "d": "Gancho simples para casacos, fixado com dois parafusos de 3,5 mm (furos a 20 mm de distância). Há também uma versão dupla, maior, e uma de gancho único, com os furos na mesma posição: dá para trocar sem furar a parede de novo.",
+   "q": "gancho de parede para casaco 3d",
+   "cat": "Ferramentas e organização",
+   "nt": "Parafusos e buchas não fazem parte da peça impressa"
+  },
+  "pr149039": {
+   "o": "Gancho dobrável para parede",
+   "n": "Gancho dobrável para parede",
+   "d": "Gancho que se dobra quando não está em uso. Mede 40 x 60 x 13 mm sem a tampa e 48 x 24 x 13 mm com a tampa. O autor imprimiu em PETG, camada de 0,15 mm e sem suportes; há uma tampa alternativa, que se parafusa na parede.",
+   "q": "gancho dobrável de parede 3d",
+   "cat": "Ferramentas e organização",
+   "nt": "O autor não informa a carga que o gancho aguenta; teste antes de vender"
+  },
+  "pr215691": {
+   "o": "Porta-esponjas de cozinha com drenagem",
+   "n": "Porta-esponjas de cozinha com drenagem",
+   "d": "Suporte para três esponjas ao lado da pia, com drenagem embutida: elas escorrem e secam sem ficar empilhadas. Feito para ser impresso no modo vaso (espiral), com linha de 0,8 mm, mesmo num bico de 0,4 mm.",
+   "q": "porta-esponjas pia cozinha 3d",
+   "cat": "Ferramentas e organização",
+   "nt": "Pede ajustes no fatiador: modo vaso (espiral) e linha de 0,8 mm, indicados pelo autor"
+  },
+  "pr243424": {
+   "o": "Estojo resistente com inserções opcionais",
+   "n": "Estojo resistente com inserções opcionais",
+   "d": "Estojo pequeno e forte, com inserções opcionais, como porta-pilhas para até 6 AA ou 6 AAA. As tampas vêm lisas ou com texto (AA, AAA, 9V, mídia digital, bicos). A dobradiça usa um pedaço de filamento de 1,75 mm como pino.",
+   "q": "estojo com divisórias porta-pilhas 3d",
+   "cat": "Ferramentas e organização",
+   "nt": "Tempo e peso valem só para a base e a tampa; as inserções são opcionais e somam mais impressão"
+  },
+  "pr396077": {
+   "o": "Copo-de-leite decorativo em modo vaso",
+   "n": "Copo-de-leite decorativo em modo vaso",
+   "d": "Copo-de-leite em 3 partes: a pétala grande e o miolo saem no modo vaso (espiral) e a haste, em impressão normal. O miolo rosqueia na haste e a pétala encaixa por pressão, sem cola. O autor testou em PLA e em PETG, com camada de 0,2 mm.",
+   "q": "copo de leite flor decorativa 3d",
+   "cat": "Arte e esculturas",
+   "nt": "A primeira foto tem o logotipo do autor num canto"
+  },
+  "pr494438": {
+   "o": "Castiçal com haste canelada",
+   "n": "Castiçal com haste canelada",
+   "d": "Castiçal elegante, de base larga e haste canelada, para vela comprida e fina. Imprime em cerca de 3 horas.",
+   "q": "castiçal canelado para vela 3d",
+   "cat": "Casa e decoração",
+   "nt": "O autor não escreveu descrição: confira medidas e diâmetro do encaixe da vela nas fotos e na página dele"
+  },
+  "pr496808": {
+   "o": "Tampa armadilha para moscas-da-fruta",
+   "n": "Tampa armadilha para moscas-da-fruta",
+   "d": "Tampa que rosqueia num pote de vidro com rosca padrão (mason jar) e vira armadilha para moscas-da-fruta. Coloque uns 5 mm de isca líquida, como vinagre de maçã ou vinho: elas entram e não acham a saída. Imprime sem suportes, de cabeça para baixo.",
+   "q": "armadilha mosca da fruta tampa pote 3d",
+   "cat": "Ferramentas e organização",
+   "nt": "Precisa de um pote com rosca padrão (mason jar) e de isca líquida, que não acompanham"
+  },
+  "pr580505": {
+   "o": "Saboneteira de viagem com trava",
+   "n": "Saboneteira de viagem com trava",
+   "d": "Saboneteira curva, com trilhos internos para o sabonete secar mais rápido e trava embutida para fechar na viagem. Sai montada da impressora, sem suportes. Há três tamanhos, para sabonetes de até 28, 34 ou 40 mm de espessura (até 100 x 65 mm).",
+   "q": "saboneteira de viagem com trava 3d",
+   "cat": "Ferramentas e organização",
+   "nt": "Pede boa aderência na primeira camada (aviso do autor)"
+  },
+  "pr827163": {
+   "o": "Incensário redondo de mesa",
+   "n": "Incensário redondo de mesa",
+   "d": "Incensário redondo, em forma de prato, com uma haste no centro para apoiar o palito de incenso; o prato recolhe as cinzas. Imprime em menos de 2 horas.",
+   "q": "incensário redondo 3d",
+   "cat": "Casa e decoração",
+   "nt": "O autor não escreveu descrição: confira as medidas no modelo antes de vender"
+  },
+  "pr1160580": {
+   "o": "Porta-copos hexagonais com suporte",
+   "n": "Porta-copos hexagonais com suporte",
+   "d": "Porta-copos hexagonais com desenho de favo de mel e um suporte que guarda até 6 deles. Nas fotos aparecem em azul-claro e em azul-escuro.",
+   "q": "porta-copos hexagonal favo de mel 3d",
+   "cat": "Casa e decoração",
+   "nt": "O autor não escreveu descrição; tempo e peso valem para as 2 peças da impressão dele, então um conjunto com vários porta-copos pede mais impressões"
+  },
+  "pr1277194": {
+   "o": "Laço decorativo para presentes",
+   "n": "Laço decorativo para presentes",
+   "d": "Laço grosso e charmoso para enfeitar presentes, decorações ou a porta da geladeira. Imprime sem suportes. A versão com ímã vem em arquivo 3MF, com o furo ajustável ao tamanho do seu ímã.",
+   "q": "laço decorativo para presente 3d",
+   "cat": "Casa e decoração",
+   "nt": "Os ímãs da versão magnética não acompanham"
+  },
+  "pr1586701": {
+   "o": "Conjunto de animais low poly: raposa, coruja, elefante e pinguim",
+   "n": "Conjunto de animais low poly: raposa, coruja, elefante e pinguim",
+   "d": "Quatro figuras decorativas de estilo low poly, com bases planas e sem suportes. Medem cerca de 70 a 100 mm de altura e ficam bem em cor única fosca, como branco, cinza ou preto. Escalam bem para cima ou para baixo.",
+   "q": "animais low poly decorativos 3d",
+   "cat": "Arte e esculturas",
+   "nt": "As imagens do autor são geradas por computador, não fotos da peça impressa; tempo e peso valem para as 4 figuras"
+  },
+  "pr1664972": {
+   "o": "Vaso moderno de estilo japandi",
+   "n": "Vaso moderno de estilo japandi",
+   "d": "Vaso de estilo japandi, com silhueta limpa e minimalista e curvas orgânicas suaves. Costuma ficar bem em acabamento fosco e cores neutras e terrosas, como bege, branco, cinza-chumbo ou terracota.",
+   "q": "vaso japandi moderno 3d",
+   "cat": "Casa e decoração",
+   "nt": "O autor não informa medidas nem se o vaso é impermeável: confira na página dele antes de vender"
   }
  },
  "grupos": {
