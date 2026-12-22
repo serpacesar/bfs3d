@@ -375,7 +375,7 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <div class="mdl" id="revm" hidden><div class="frm rev"><div class="rvh" id="rv_h"></div><div class="rvg" id="rv_g"></div>
 <div class="fa"><button type="button" id="rv_can">Fechar</button><button type="button" class="pri" id="rv_next">Próxima peça →</button></div></div></div>
 <div class="mdl" id="parm" hidden><div class="frm rev"><h2>Peças parecidas</h2>
-<p class="cn2" style="margin:2px 0 6px">Cada grupo reúne peças que se parecem. Em cada peça, escolha <b>Manter</b> (fica no site) ou <b>Ocultar</b> (sai do site, mas continua no catálogo e abre com "Consulte condições"). A comparação é feita pelo nome, então pode juntar peças diferentes ou deixar passar alguma: confira pela foto. Se estiver tudo bem, clique em <b>Deixar como está</b>; o grupo só volta quando entrar peça nova. A etiqueta <b>sugestão: manter</b> marca as que o Claude manteria: as mais baixadas e com foto melhor. <b>Seguir a sugestão</b> oculta de uma vez as que não têm a etiqueta; <b>Deixar como está</b> encerra o grupo sem mudar nada. Cada escolha vale na hora e dá para desfazer.</p>
+<p class="cn2" style="margin:2px 0 6px">Cada grupo reúne peças que se parecem. Em cada peça, escolha <b>Manter</b> (fica no site) ou <b>Ocultar</b> (sai do site, mas continua no catálogo e abre com "Consulte condições"). A comparação é feita pelo nome, então pode juntar peças diferentes ou deixar passar alguma: confira pela foto. O grupo fecha sozinho quando todas as peças tiverem uma escolha. Para manter todas de uma vez, clique em <b>Deixar como está</b>; o grupo só volta quando entrar peça nova. A etiqueta <b>sugestão: manter</b> marca as que o Claude manteria: as mais baixadas e com foto melhor. <b>Seguir a sugestão</b> oculta de uma vez as que não têm a etiqueta; <b>Deixar como está</b> encerra o grupo sem mudar nada. Cada escolha vale na hora e dá para desfazer.</p>
 <p class="cn2" id="par_r" role="status" style="margin:0 0 8px;font-weight:700"></p><div id="par_l"></div>
 <div class="fa"><button type="button" id="par_can">Fechar</button></div></div></div>
 <div class="mdl" id="fotm" hidden><div class="frm rev fot" role="dialog" aria-modal="true" aria-labelledby="fot_t"><h2 id="fot_t">Fotos do modelo</h2>
@@ -1249,18 +1249,23 @@ const gruposPar=()=>{
 };
 /* a sugestão só vale para as peças que já foram comparadas pela foto; as novas nunca são ocultadas por ela */
 const parExtra=g=>g.rec.size?g.L.filter(x=>shopVis(x)&&!g.rec.has(x.id)&&!g.nv.has(x.id)):[];
-const parPend=g=>!S.ok['g:'+g.k]&&g.L.filter(shopVis).length>=2;
+/* decisão por peça: "Manter" grava S.ok['p:'+id]; com todas as peças do grupo decididas (mantidas ou ocultas), o grupo fecha sozinho */
+const parKeep=x=>!!S.ok['p:'+x.id],parFalta=g=>S.ok['g:'+g.k]?0:g.L.filter(x=>shopVis(x)&&!parKeep(x)).length;
+const parPend=g=>parFalta(g)>0&&g.L.filter(shopVis).length>=2;
+let PARORD=null;
 function parUpdate(){const b=$('par_abrir');if(!b)return;try{const G=gruposPar(),n=G.filter(parPend).length,nn=G.filter(g=>parPend(g)&&(g.au||g.nv.size)).length;$('pnv').hidden=!nn;$('pnv_t').textContent=`${nn} grupo${nn==1?'':'s'} de peças novas ou parecidas na vitrine ${nn==1?'espera':'esperam'} a sua decisão: manter ou ocultar.`;b.textContent='Verificar parecidos'+(n?' ('+n+')':'');}catch(_){b.textContent='Verificar parecidos';}}
 const parm=$('parm');
 function tilePar(x,g){
- const off=isHid(x),nt=(nomeDe(x)||{}).nt,lic=(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,im=imgSrc(x);
- return `<div class="rvt ${off?'no':'ok'}" data-id="${e(x.id)}">${im?`<img loading="lazy" src="${e(im)}" alt="${e(x.t)}" referrerpolicy="no-referrer">`:''}<div class="rvb"><span class="rvs">${off?'Oculto no site':'No site'}${g.rec.has(x.id)?' · sugestão: manter':g.nv.has(x.id)?' · nova no grupo':''}</span><span class="rvn">${e(x.t)}</span><b>${brl(price(x))}</b><small>↓ ${k(x.d||0)} · ${e(lic)}</small>${nt?`<small>${e(nt)}</small>`:''}</div><div class="rva"><button type="button" data-pt="keep" aria-pressed="${!off}">Manter</button><button type="button" data-pt="hide" aria-pressed="${off}">Ocultar</button></div></div>`;
+ const off=isHid(x),mant=!off&&(parKeep(x)||!!S.ok['g:'+g.k]),nt=(nomeDe(x)||{}).nt,lic=(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,im=imgSrc(x);
+ return `<div class="rvt ${off?'no':mant?'ok':''}" data-id="${e(x.id)}">${im?`<img loading="lazy" src="${e(im)}" alt="${e(x.t)}" referrerpolicy="no-referrer">`:''}<div class="rvb"><span class="rvs">${off?'Oculto no site':mant?'✓ Mantida no site':'No site · falta decidir'}${g.rec.has(x.id)?' · sugestão: manter':g.nv.has(x.id)?' · nova no grupo':''}</span><span class="rvn">${e(x.t)}</span><b>${brl(price(x))}</b><small>↓ ${k(x.d||0)} · ${e(lic)}</small>${nt?`<small>${e(nt)}</small>`:''}</div><div class="rva"><button type="button" data-pt="keep" aria-pressed="${mant}">Manter</button><button type="button" data-pt="hide" aria-pressed="${off}">Ocultar</button></div></div>`;
 }
 function drawPar(){
  const nvo=g=>g.au||g.nv.size?1:0,G=gruposPar().sort((a,b)=>parPend(b)-parPend(a)||nvo(b)-nvo(a)||b.L.length-a.L.length),np=G.filter(parPend).length;
+ /* a ordem fica parada enquanto a janela está aberta, para nada pular de lugar a cada clique */
+ if(PARORD){const p=g=>{const i=PARORD.indexOf(g.k);return i<0?1e9:i;};G.sort((a,b)=>p(a)-p(b));}else PARORD=G.map(g=>g.k);
  $('par_r').textContent=`${PARC.tot} peças comparadas. ${np?np+(np==1?' grupo para você decidir.':' grupos para você decidir.'):'Nenhum grupo pendente.'}`;
- $('par_l').innerHTML=G.length?G.map(g=>{const vis=g.L.filter(shopVis).length,pend=parPend(g),dec=!!S.ok['g:'+g.k],extra=parExtra(g).length;
-  return `<section class="pgp${pend?'':' done'}" data-k="${e(g.k)}"><div class="pgh"><h3>${e(g.n)}</h3><span class="cn2">${vis} de ${g.L.length} no site${dec?' · decidido':''}</span><div class="pga">${g.rec.size?`<button type="button" data-pg="sug"${extra?'':' disabled'}>${extra?`Seguir a sugestão (ocultar ${extra})`:'Já está como sugerido'}</button>`:''}<button type="button" data-pg="dec">${dec?'Reabrir':'Deixar como está'}</button></div></div><div class="rvg">${g.L.map(x=>tilePar(x,g)).join('')}</div></section>`;}).join(''):'<p class="rve">Nenhum grupo de peças parecidas no momento.</p>';
+ $('par_l').innerHTML=G.length?G.map(g=>{const vis=g.L.filter(shopVis).length,pend=parPend(g),falta=parFalta(g),dec=!pend,extra=parExtra(g).length;
+  return `<section class="pgp${pend?'':' done'}" data-k="${e(g.k)}"><div class="pgh"><h3>${e(g.n)}</h3><span class="cn2">${vis} de ${g.L.length} no site${dec?' · <b>✓ decidido</b>':falta==1?' · falta decidir 1':` · faltam decidir ${falta}`}</span><div class="pga">${g.rec.size?`<button type="button" data-pg="sug"${extra?'':' disabled'}>${extra?`Seguir a sugestão (ocultar ${extra})`:'Já está como sugerido'}</button>`:''}<button type="button" data-pg="dec">${dec?'Reabrir':'Deixar como está'}</button></div></div><div class="rvg">${g.L.map(x=>tilePar(x,g)).join('')}</div></section>`;}).join(''):'<p class="rve">Nenhum grupo de peças parecidas no momento.</p>';
 }
 /* mesmo efeito do botão Ocultar/Mostrar do cartão; devolve a função que desfaz */
 function ocultarPar(ids,on){
@@ -1268,7 +1273,7 @@ function ocultarPar(ids,on){
  ids.forEach(id=>{if(on)S.hid[id]=1;else{if(S.hid[id]&&S.auto[id]){delete S.auto[id];S.ok[id]=1;}delete S.hid[id];}});
  return()=>{prev.forEach(([id,h,a,o])=>{if(h)S.hid[id]=h;else delete S.hid[id];if(a)S.auto[id]=a;else delete S.auto[id];if(o)S.ok[id]=o;else delete S.ok[id];});refresh();drawPar();};
 }
-$('par_abrir').addEventListener('click',()=>{drawPar();parm.hidden=false;});
+$('par_abrir').addEventListener('click',()=>{PARORD=null;drawPar();parm.hidden=false;});
 $('pnv_ver').addEventListener('click',()=>$('par_abrir').click());
 $('par_can').addEventListener('click',()=>{parm.hidden=true;});
 parm.addEventListener('click',ev=>{if(ev.target===parm)parm.hidden=true;});
@@ -1277,13 +1282,18 @@ $('par_l').addEventListener('click',ev=>{
  const b=ev.target.closest('button');if(!b||b.disabled)return;
  const sec=b.closest('.pgp'),g=gruposPar().find(y=>y.k==(sec&&sec.dataset.k));if(!g)return;
  if(b.dataset.pt){const t=b.closest('.rvt'),x=g.L.find(y=>y.id==(t&&t.dataset.id));if(!x)return;
-  const on=b.dataset.pt=='hide';if(on==isHid(x))return;
-  const und=ocultarPar([x.id],on);refresh();drawPar();say(on?`"${x.t}" foi ocultado do site.`:`"${x.t}" voltou a aparecer no site.`,und);}
+  const on=b.dataset.pt=='hide',kp='p:'+x.id,old=S.ok[kp],gk='g:'+g.k,og=S.ok[gk],was=isHid(x);
+  if(on?was:(!was&&(old||og))){say(on?`"${x.t}" já está oculta.`:`"${x.t}" já está mantida no site.`);return;}
+  const und=ocultarPar([x.id],on);if(on)delete S.ok[kp];else S.ok[kp]=1;refresh();drawPar();
+  const g2=gruposPar().find(y=>y.k==g.k),fim=g2&&!parPend(g2)?` Grupo "${g.n}" decidido.`:'';
+  say((on?`"${x.t}" foi ocultada do site.`:was?`"${x.t}" voltou para o site.`:`"${x.t}" fica no site.`)+fim,()=>{if(old)S.ok[kp]=old;else delete S.ok[kp];und();});}
  else if(b.dataset.pg=='sug'){const L=parExtra(g);if(!L.length)return;
   const old=S.ok['g:'+g.k],und=ocultarPar(L.map(x=>x.id),true);S.ok['g:'+g.k]=1;refresh();drawPar();
   say(`${L.length} peça${L.length==1?'':'s'} de "${g.n}" ${L.length==1?'foi ocultada':'foram ocultadas'} do site.`,()=>{und();if(old)S.ok['g:'+g.k]=old;else delete S.ok['g:'+g.k];refresh();drawPar();});}
- else if(b.dataset.pg=='dec'){const old=S.ok['g:'+g.k];if(old)delete S.ok['g:'+g.k];else S.ok['g:'+g.k]=1;refresh();drawPar();
-  say(old?`"${g.n}": grupo reaberto.`:`"${g.n}": decidido, fica como está.`,()=>{if(old)S.ok['g:'+g.k]=old;else delete S.ok['g:'+g.k];refresh();drawPar();});}
+ else if(b.dataset.pg=='dec'){const ks=['g:'+g.k,...g.L.map(x=>'p:'+x.id)],prev=ks.map(q=>[q,S.ok[q]]),old=!parPend(g);
+  if(old&&g.L.filter(shopVis).length<2){say('Só uma peça deste grupo está no site. Clique em Manter numa peça oculta para ela voltar.');return;}
+  if(old)ks.forEach(q=>delete S.ok[q]);else S.ok[ks[0]]=1;refresh();drawPar();
+  say(old?`"${g.n}": grupo reaberto.`:`"${g.n}": decidido, fica como está.`,()=>{prev.forEach(([q,v])=>{if(v)S.ok[q]=v;else delete S.ok[q];});refresh();drawPar();});}
 });
 $('nrv_ver').addEventListener('click',()=>{vf.value='n';lf.value='';sf.value='';q.value='';af.value='';tf.value='';cat='Todos';drawChips();draw();$('gr').scrollIntoView({block:'start'});});
 
