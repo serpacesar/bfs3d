@@ -293,7 +293,7 @@ const ZAP='<svg class="zi" viewBox="0 0 16 16" width="20" height="20" fill="curr
 const cardC=x=>`<article class="card co"><a class="img" href="${href(x)}" data-p="${e(x.id)}" tabindex="-1" aria-hidden="true">${x.i?`<img loading="lazy" src="${e(x.i)}" alt="" referrerpolicy="no-referrer">`:''}</a><div class="bd"><span class="tag">${e(x.g)}</span><h3><a href="${href(x)}" data-p="${e(x.id)}">${e(x.t)}</a></h3><div class="buy"><span class="pr">Consulte condições</span><a class="btn zap" href="${e(wa(msgCons(x)))}" target="_blank" rel="noopener" aria-label="Consulte ${e(x.t)} pelo WhatsApp">${ZAP}Consulte</a></div></div></article>`;
 function draw(){
  const t=q.value.trim().toLowerCase();
- const r=[...IT,...CV].filter(x=>(cat=='Todas'||x.g==cat)&&(!t||(x.t+' '+(x.x||'')+' '+x.g).toLowerCase().includes(t))).sort(ORD[so.value]||ORD.d);
+ const r=[...IT,...CV].filter(x=>(cat=='Todas'||x.g==cat)&&(!t||(x.t+' '+(x.x||'')+' '+x.g).toLowerCase().includes(t))).sort((a,b)=>(a.v?1:0)-(b.v?1:0)||(ORD[so.value]||ORD.d)(a,b)); /* com preço sempre antes das "Consulte", em qualquer ordem */
  const nc=r.filter(x=>!byId[x.id]).length;
  $('cn').textContent=r.length+(r.length==1?' peça':' peças')+(nc?` · ${nc} sob consulta`:'');
  $('gr').innerHTML=r.length?r.map(x=>byId[x.id]?card(x):cardC(x)).join(''):(IT.length||CV.length)?'<div class="empty">Nenhuma peça encontrada. Tente outra busca ou categoria.</div>':'<div class="empty">Estamos preparando as primeiras peças. Volte em breve.</div>';
