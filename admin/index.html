@@ -196,6 +196,15 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 .fot-n{background:light-dark(#fff6df,#2f2710);border:1px solid light-dark(#f0d48a,#6b5513);border-radius:10px;padding:10px 12px;color:var(--ink)}
 @media(max-width:560px){.frm.fot .fa{flex-direction:column-reverse;align-items:stretch}.frm.fot .fa button{width:100%}}
 .ft.x button{color:var(--g)}
+.prs{border-top:1px solid var(--line);padding:12px 0}
+.prs h3{margin:0 0 6px}
+.prs .fgal{align-items:start}
+.prs .ft{flex-wrap:nowrap;gap:0;padding:0}
+.prs .ft a{overflow:hidden;flex:none}
+.prs .bm{cursor:pointer;font-size:14px}
+.frm .prs label.bm{display:inline-flex}
+.prs .bm:focus-within{outline:3px solid var(--g);outline-offset:2px}
+.prs input[type=file]{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
 .rvh{display:flex;gap:14px;align-items:flex-start;margin:0 0 10px}
 .rvh img{width:130px;height:98px;object-fit:cover;border-radius:10px;background:var(--line);flex:none}
 .rvh h2{font-size:21px;margin:0 0 4px}
@@ -310,6 +319,7 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <button type="button" id="add" class="addb">+ Inserir item manual</button>
 <button type="button" id="imp_abrir" class="addb" style="background:var(--g)">Importar curtidas</button>
 <button type="button" id="mk_abrir" class="addb" style="background:#1f7a46">Preços de mercado</button>
+<button type="button" id="prs_abrir" class="addb" style="background:#b9560a" title="Escolher as fotos do bonequinho, do porta-retrato e da encomenda personalizada">Fotos dos personalizados</button>
 <button type="button" id="par_abrir" class="addb" style="background:#6a4c93" title="Compara os nomes de todas as peças à venda e mostra as parecidas">Verificar parecidos</button>
 <select id="vf" aria-label="Visibilidade no site"><option value="">No site e fora do site</option><option value="v">Só no site</option><option value="h">Só ocultos</option><option value="s">Só sob consulta (sem preço)</option><option value="o">Só fora do site (só por link)</option><option value="c">Sugeridos para ocultar</option><option value="n">Sem nome revisado</option><option value="f">Fotos para revisar</option></select></div>
 </div></div>
@@ -382,6 +392,10 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <p class="cn2" id="fot_s" style="margin:2px 0 8px"></p>
 <div class="fgal" id="fot_g"></div>
 <div class="fa"><button type="button" class="pri" id="fot_can">Fechar</button><button type="button" class="pri" id="fot_nx" hidden>Publicar e ver a próxima</button><button type="button" class="pri" id="fot_pub" hidden>Publicar estas fotos</button></div></div></div>
+<div class="mdl" id="prsm" hidden><div class="frm rev fot" role="dialog" aria-modal="true" aria-labelledby="prs_t"><h2 id="prs_t">Fotos dos personalizados</h2>
+<p class="cn2" style="margin:2px 0 8px">Escolha as fotos dos três cartões em destaque da vitrine. A primeira é a capa; com duas ou mais, vira carrossel. Sem foto, continua o desenho. Nada muda na vitrine antes de você clicar em <b>Publicar</b>. As fotos ficam públicas: use as de clientes só com a autorização deles. Mesmo depois de excluída, uma foto publicada continua no histórico do repositório.</p>
+<div id="prs_l"></div><p class="ferr" id="prs_m" role="status"></p>
+<div class="fa"><button type="button" id="prs_can">Fechar</button><button type="button" class="pri" id="prs_pub" disabled>Publicar</button></div></div></div>
 <div class="toast" id="toast" hidden role="status"><span id="tmsg"></span><button type="button" id="undo">Desfazer</button></div>
 <div class="mdl" id="secm" hidden><form class="frm" id="secf" novalidate><h2>Segurança</h2><p class="cn2" style="margin:0">Deixe em branco o que não quiser trocar.</p>
 <div class="fg"><label class="full">Nova senha (mínimo de 12 caracteres)<input type="password" id="s_pw" autocomplete="new-password"></label><label class="full">Repita a nova senha<input type="password" id="s_pw2" autocomplete="new-password"></label><label class="full">Novo token do GitHub<input type="password" id="s_tk" autocomplete="off"></label></div>
@@ -533,7 +547,7 @@ const nomeDe=x=>NOMES&&NOMES.itens&&NOMES.itens[x.id]||null;
 const semNome=x=>!!NOMES&&!!x.imp&&!isEx(x)&&licOk(x)&&x.nv==null&&!nomeDe(x);
 const traduzir=x=>'https://translate.google.com/?sl=auto&tl=pt&op=translate&text='+encodeURIComponent((x.t||'')+'\n\n'+(x.x||''));
 /* fotos de cada modelo: S.gl[id] = endereços das fotos sem parâmetros (a capa é a primeira); S.fx[id] = as que você excluiu.
-   A galeria é guardada para todos os modelos, de qualquer licença; só vai para a vitrine o modelo que está nela (licença de venda e não oculto). Quem tem 1 foto só usa a capa de sempre. */
+   A galeria é guardada para todos os modelos, de qualquer licença; só vai para a vitrine o modelo que está nela (com preço ou como Consulte). Quem tem 1 foto só usa a capa de sempre. */
 const MAXF=12;
 const fkey=u=>String(u||'').split('?')[0];
 const OSSH=/^https:\/\/[a-z0-9.-]+\.(?:bblmw\.com|bambulab\.com|creality\.com)\//i;
@@ -545,11 +559,12 @@ const fotosOk=x=>{const f=fotosFora(x);return galeria(x).filter(k=>!f.includes(k
 /* galeria nova retida: fica guardada no painel, mas só vai para a vitrine depois que você revisar e publicar (S.gp) */
 const gPend=x=>!!(S.gp&&S.gp[x.id])&&galeria(x).length>1;
 /* fotos novas que aguardam revisão: só as de modelos que estão na vitrine (as dos outros ficam guardadas até o modelo ir para lá) */
-const fRev=x=>gPend(x)&&shopVis(x);
+const naVit=x=>shopVis(x)||consulteVis(x);   /* aparece na vitrine: com preço ou como Consulte */
+const fRev=x=>gPend(x)&&naVit(x);
 const capaFoto=x=>{const g=fotosOk(x);return galeria(x).length>1&&!gPend(x)&&g.length?furl(g[0],480):'';};
-const fotBtn=x=>{const g=galeria(x);if(g.length<2)return '';const o=fotosOk(x).length,v=shopVis(x),p=gPend(x)&&v;return `<button type="button"${p?' class="fp"':''} data-act="fot" data-id="${e(x.id)}" title="${p?'Fotos novas: revise, exclua as que não quiser e publique para elas irem para a vitrine':v?'Ver e excluir fotos deste modelo antes de ir para a vitrine':'Ver e excluir fotos deste modelo. Ele não está na vitrine agora; as fotos ficam guardadas até ele ir para lá'}">${p?'Revisar fotos':'Fotos'} (${o==g.length?g.length:o+'/'+g.length})</button>`;};
+const fotBtn=x=>{const g=galeria(x);if(g.length<2)return '';const o=fotosOk(x).length,v=naVit(x),p=gPend(x)&&v;return `<button type="button"${p?' class="fp"':''} data-act="fot" data-id="${e(x.id)}" title="${p?'Fotos novas: revise, exclua as que não quiser e publique para elas irem para a vitrine':v?'Ver e excluir fotos deste modelo antes de ir para a vitrine':'Ver e excluir fotos deste modelo. Ele não está na vitrine agora; as fotos ficam guardadas até ele ir para lá'}">${p?'Revisar fotos':'Fotos'} (${o==g.length?g.length:o+'/'+g.length})</button>`;};
 const shopItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:x.g,x:x.x||'',w:x.w,cl:x.cl,h:x.h,d:x.d||0,pr:price(x),u:x.u||'',i:capaFoto(x)||x.i||''};const g=fotosOk(x);if(galeria(x).length>1&&!gPend(x)&&g.length>1)o.ims=g;return o;};
-const consultaItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:x.g,u:x.u||'',i:x.i||''};if(consulteVis(x)){o.v=1;o.d=x.d||0;}return o;};
+const consultaItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:x.g,u:x.u||'',i:x.i||''};if(consulteVis(x)){o.v=1;o.d=x.d||0;const g=fotosOk(x);if(galeria(x).length>1&&!gPend(x)&&g.length){o.i=capaFoto(x);if(g.length>1)o.ims=g;}}return o;};
 /* cores que a pessoa pode escolher: texto separado por vírgula; vazio = lista padrão da vitrine */
 const listaCores=t=>[...new Set(String(t||'').split(/[,;\n]+/).map(c=>c.replace(/[|\r\n]/g,' ').replace(/\s+/g,' ').trim().slice(0,30)).filter(Boolean))].slice(0,24);
 const shopData=()=>{const A=V(),cr=listaCores(S.cores),o={itens:A.filter(shopVis).map(shopItem).sort((a,b)=>b.d-a.d),consulta:A.filter(x=>!shopVis(x)).map(consultaItem)};if(cr.length)o.cores=cr;return o;};
@@ -1149,7 +1164,7 @@ function drawFot(){
  const x=ALL().find(d=>d.id==FOTID);if(!x){fotm.hidden=true;return;}
  const g=galeria(x),f=fotosFora(x),ok=fotosOk(x);
  $('fot_t').textContent=x.t;
- const pend=gPend(x),vit=shopVis(x),rev=pend&&vit;
+ const pend=gPend(x),vit=naVit(x),rev=pend&&vit;
  const fs=$('fot_s');fs.classList.toggle('fot-n',rev);
  if(rev)fs.innerHTML=`<b>Estas fotos ainda não estão na vitrine.</b> Exclua as que não quiser e clique em <b>Publicar estas fotos</b>. ${ok.length} de ${g.length} serão publicadas; a primeira é a capa. Excluir não apaga nada no site de origem e dá para restaurar.`;
  else if(!vit)fs.textContent=`Este modelo não está na vitrine agora (${[isHid(x)?'está oculto':'',licOk(x)?'':'sem licença de venda'].filter(Boolean).join(' e ')}). ${ok.length} de ${g.length} fotos ficam guardadas; a primeira é a capa. Você já pode excluir as que não quiser${pend?'. Elas só vão para a vitrine quando o modelo estiver nela e você publicar as fotos':''}. Nada é apagado no site de origem e dá para restaurar.`;
@@ -1185,6 +1200,49 @@ $('fnv_pub').addEventListener('click',()=>{const L=V().filter(fRev);if(!L.length
  ids.forEach(id=>{delete S.gp[id];});refresh();if(!fotm.hidden)drawFot();
  say(`Fotos de ${ids.length} modelo${ids.length==1?'':'s'} publicadas. Elas entram na vitrine em cerca de 1 minuto.`,()=>{ids.forEach(id=>{S.gp[id]=1;});refresh();if(!fotm.hidden)drawFot();});});
 
+
+/* ===== fotos dos personalizados =====
+   Ficam fora das escolhas criptografadas: personalizados.json (lista pública que a vitrine lê) e img/pers/*.jpg. PRS = rascunho desta janela; só vai ao ar em Publicar. */
+const PSL=[['boneco','Bonequinho 3D a partir da sua foto'],['porta','Porta-retrato 3D em relevo'],['livre','Encomenda totalmente personalizada']],PMAX=12;
+const prsm=$('prsm');
+let PRS=null,PRS0='',PRSB=false;
+const prsMsg=t=>{$('prs_m').textContent=t||'';};
+const prsMudou=()=>!!PRS&&JSON.stringify(PRS)!==PRS0;
+const prsLer=async()=>{const r=await fetch(GH+'personalizados.json?ref='+BR+'&t='+Date.now(),{headers:{...hd(),Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(r.status==404)return{};if(!r.ok)throw await ghErr(r);return r.json();};
+const prsNorm=j=>Object.fromEntries(PSL.map(([k])=>{const r=j[k]||{};return[k,{fotos:(Array.isArray(r.fotos)?r.fotos:[]).filter(u=>/^img\/pers\/[\w-]+\.jpg$/.test(u)),ilus:r.ilus!==false}];}));
+function drawPrs(){
+ $('prs_pub').disabled=PRSB||!prsMudou();
+ $('prs_l').innerHTML=PRS?PSL.map(([k,t])=>{const L=PRS[k].fotos;return `<section class="prs" data-k="${k}"><h3>${t}</h3>${L.length?`<div class="fgal">${L.map((u,i)=>`<figure class="ft"><a><img src="${e(u.startsWith('data:')?u:'https://raw.githubusercontent.com/'+REPO+'/'+BR+'/'+u)}" alt="Foto ${i+1} de ${L.length}" style="object-fit:contain"></a>${i?'':'<span class="cv">Capa</span>'}${i?`<button type="button" data-pa="capa" data-i="${i}">Tornar capa</button>`:''}<button type="button" data-pa="x" data-i="${i}">Excluir</button></figure>`).join('')}</div>`:'<p class="cn2">Sem fotos: a vitrine mostra o desenho.</p>'}
+<label class="bm">Adicionar fotos<input type="file" accept="image/*" multiple data-pf="1"></label>${L.length?`<label class="ck" style="margin-top:8px"><input type="checkbox" data-pi="1"${PRS[k].ilus?' checked':''}> Mostrar a etiqueta "Imagem ilustrativa" (desmarque se as fotos são de peças feitas por você)</label>`:''}</section>`;}).join(''):'';
+}
+async function abrirPrs(){
+ prsm.hidden=false;$('prs_can').focus();if(prsMudou()||PRSB)return;
+ PRS=null;drawPrs();prsMsg('Carregando…');
+ try{PRS=prsNorm(await prsLer());PRS0=JSON.stringify(PRS);prsMsg('');}catch(err){prsMsg('Não consegui carregar as fotos atuais: '+err.message);}
+ drawPrs();
+}
+const reduzir=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*s));c.height=Math.max(1,Math.round(im.naturalHeight*s));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85));};im.onerror=()=>{URL.revokeObjectURL(u);no();};im.src=u;});
+$('prs_abrir').addEventListener('click',abrirPrs);
+$('prs_l').addEventListener('change',async ev=>{const t=ev.target,k=t.closest('.prs').dataset.k;if(!PRS||PRSB)return;
+ if(t.dataset.pi){PRS[k].ilus=t.checked;drawPrs();return;}
+ if(!t.dataset.pf)return;
+ const fs=[...t.files],ruins=[];let sobra=0;PRSB=true;prsMsg('Preparando as fotos…');$('prs_pub').disabled=true;
+ for(const f of fs){if(PRS[k].fotos.length>=PMAX){sobra++;continue;}try{PRS[k].fotos.push(await reduzir(f));}catch(_){ruins.push(f.name);}}
+ PRSB=false;prsMsg([ruins.length?'Não consegui ler: '+ruins.join(', ')+'. Use JPG, PNG ou WebP.':'',sobra?`Limite de ${PMAX} fotos por cartão: ${sobra} ficou de fora.`:''].filter(Boolean).join(' '));drawPrs();});
+$('prs_l').addEventListener('click',ev=>{const b=ev.target.closest('[data-pa]');if(!b||PRSB)return;const L=PRS[b.closest('.prs').dataset.k].fotos,i=+b.dataset.i;
+ const [u]=L.splice(i,1);if(b.dataset.pa=='capa')L.unshift(u);drawPrs();});
+$('prs_pub').addEventListener('click',async()=>{if(PRSB||!prsMudou())return;PRSB=true;drawPrs();prsMsg('Publicando…');
+ try{
+  /* primeiro sobem as fotos, depois a lista: a vitrine nunca aponta para uma foto que não existe */
+  for(const [k] of PSL){const L=PRS[k].fotos;for(let i=0;i<L.length;i++)if(L[i].startsWith('data:')){const p=`img/pers/${k}-${Date.now().toString(36)}${Math.random().toString(36).slice(2,6)}.jpg`;await ghPut(p,L[i].split(',')[1],'Foto de personalizado');L[i]=p;}}
+  await ghPut('personalizados.json',utf8b64(JSON.stringify({gerado:new Date().toISOString(),...PRS})),'Atualiza as fotos dos personalizados');
+  PRS0=JSON.stringify(PRS);prsMsg('');prsm.hidden=true;say('Fotos dos personalizados publicadas. A vitrine atualiza em cerca de 1 minuto.');
+ }catch(err){prsMsg('Não publicou: '+err.message+' As fotos continuam aqui; tente de novo.');}
+ PRSB=false;drawPrs();});
+const fecharPrs=()=>{prsm.hidden=true;if(prsMudou())say('As fotos dos personalizados ainda não foram publicadas. Abra de novo e clique em Publicar.');};
+$('prs_can').addEventListener('click',fecharPrs);
+document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&!prsm.hidden)fecharPrs();});
+window.addEventListener('beforeunload',ev=>{if(PRSB||prsMudou()){ev.preventDefault();ev.returnValue='';}});
 
 /* ===== nomes revisados e peças parecidas =====
    nomes-bfs.json é um arquivo público que o Claude mantém (nome e descrição em português, termo de busca, grupos de peças parecidas).
