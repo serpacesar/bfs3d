@@ -296,7 +296,8 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <nav class="tabs"><div class="w chips" id="ch" role="tablist" aria-label="Categorias"></div></nav>
 <div class="bar"><div class="w">
 <div class="sug" id="fnv" role="status" hidden><span id="fnv_t"></span><button type="button" id="fnv_ver">Ver quais</button><button type="button" id="fnv_pub" class="pri">Publicar todas</button></div>
-<div class="sug" id="sug" role="status" hidden><span id="sug_t"></span><button type="button" id="sug_ver">Ver quais</button><button type="button" id="sug_o" class="pri">Ocultar</button></div>
+<div class="sug" id="pnv" role="status" hidden><span id="pnv_t"></span><button type="button" id="pnv_ver" class="pri">Verificar parecidos</button></div>
+<div class="sug" id="sug" role="status" hidden><span id="sug_t"></span><button type="button" id="sug_ver">Ver quais</button><button type="button" id="sug_k">Está certo, manter</button><button type="button" id="sug_o" class="pri">Ocultar</button></div>
 <div class="sug" id="csb" role="status" hidden><span id="csb_t"></span><button type="button" id="csb_on" class="pri">Mostrar como Consulte</button><button type="button" id="csb_off">Tirar da vitrine</button></div>
 <div class="sug" id="nrv" role="status" hidden><span id="nrv_t"></span><button type="button" id="nrv_ver">Ver quais</button></div>
 <div class="qf" role="group" aria-label="Filtros rápidos"><button type="button" id="q_oc" aria-pressed="false">Ocultos <b id="n_oc">0</b></button><button type="button" id="q_li" aria-pressed="false">Com licença para vender <b id="n_li">0</b></button></div>
@@ -309,7 +310,7 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <button type="button" id="add" class="addb">+ Inserir item manual</button>
 <button type="button" id="imp_abrir" class="addb" style="background:var(--g)">Importar curtidas</button>
 <button type="button" id="mk_abrir" class="addb" style="background:#1f7a46">Preços de mercado</button>
-<button type="button" id="par_abrir" class="addb" style="background:#6a4c93" hidden>Parecidos</button>
+<button type="button" id="par_abrir" class="addb" style="background:#6a4c93" title="Compara os nomes de todas as peças à venda e mostra as parecidas">Verificar parecidos</button>
 <select id="vf" aria-label="Visibilidade no site"><option value="">No site e fora do site</option><option value="v">Só no site</option><option value="h">Só ocultos</option><option value="s">Só sob consulta (sem preço)</option><option value="o">Só fora do site (só por link)</option><option value="c">Sugeridos para ocultar</option><option value="n">Sem nome revisado</option><option value="f">Fotos para revisar</option></select></div>
 </div></div>
 <section class="w cfg"><details id="cfgd"><summary>Parâmetros de preço <span id="cfgs"></span></summary>
@@ -318,7 +319,7 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <details id="escd" style="margin-top:10px"><summary>Vitrine, cópia de segurança e segurança <span id="escs"></span></summary>
 <p class="cn2">Tudo o que você faz aqui é gravado sozinho no repositório e a vitrine atualiza em cerca de 1 minuto. <b>Ocultar</b> tira a peça do site, mas ela continua aqui. <b>Excluir</b> tira a peça do catálogo; ela só volta pelo botão Restaurar na aba Excluídos. Peças sem licença de venda só entram no site depois que você marcar <b>Tenho licença comercial</b>.</p>
 <p class="cn2"><b>Sugestões:</b> o painel avisa quando um modelo da vitrine parece estar em outro idioma ou tem nome de personagem ou marca (a vitrine é em português). Nas importações novas esses modelos já entram ocultos. <b>Link de cada modelo:</b> todo modelo do catálogo tem um anúncio próprio. O botão <b>Copiar link</b> do cartão copia o endereço para você mandar a quem pediu. Os modelos que não estão na vitrine (sem licença de venda ou ocultos) abrem com <b>Consulte condições</b> e o botão verde <b>Consulte</b> (WhatsApp), sem preço e sem cesta de encomendas. Os excluídos não têm anúncio. <b>Consulte na vitrine:</b> nos modelos sem licença de venda, o botão <b>Mostrar na vitrine como "Consulte"</b> coloca o modelo na vitrine sem preço e sem cesta, só com o botão verde <b>Consulte</b>, que abre o WhatsApp com a mensagem "Estou interessado(a) no modelo:" e o link do modelo. Com o filtro <b>Exigem licença comercial</b>, o aviso no topo faz isso para a lista inteira que está na tela (use a categoria e a busca para escolher). Isso não resolve a licença: o mais seguro é pedir permissão ao criador antes de aceitar encomendas.</p>
-<p class="cn2"><b>Nomes e peças parecidas:</b> o nome e a descrição em português de cada peça importada vêm de uma revisão feita com o Claude, olhando a foto. O título original fica guardado no cartão, com o botão <b>Voltar ao original</b>, e a busca de preços no Mercado Livre usa o nome revisado (vale na próxima busca). O botão <b>Parecidos</b> mostra as peças semelhantes lado a lado para você escolher quais ficam no site. Peças novas aparecem no aviso <b>sem nome revisado</b> até serem revisadas.</p>
+<p class="cn2"><b>Nomes e peças parecidas:</b> o nome e a descrição em português de cada peça importada vêm de uma revisão feita com o Claude, olhando a foto. O título original fica guardado no cartão, com o botão <b>Voltar ao original</b>, e a busca de preços no Mercado Livre usa o nome revisado (vale na próxima busca). O botão <b>Verificar parecidos</b> mostra as peças semelhantes lado a lado para você escolher quais ficam no site. Peças novas aparecem no aviso <b>sem nome revisado</b> até serem revisadas.</p>
 <p class="cn2"><b>Cores para escolher:</b> na página de cada peça e na cesta, a pessoa escolhe a cor. Escreva abaixo as cores que você tem, separadas por vírgula (vale ao sair do campo ou apertar Enter). Em branco, a vitrine usa a lista padrão: Preto, Branco, Cinza, Vermelho, Laranja, Amarelo, Verde, Azul, Roxo, Rosa, Marrom, Dourado, Prata. "Como na foto" sempre aparece primeiro.</p>
 <div class="esc"><input id="cor_txt" type="text" name="cores_vitrine" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" maxlength="400" placeholder="Preto, Branco, Cinza, Vermelho…" aria-label="Cores que a vitrine oferece" style="flex:1;min-width:220px"><button type="button" id="cor_pad">Usar a lista padrão</button><span id="cor_m"></span></div>
 <div class="esc"><button type="button" id="bak">Baixar cópia de segurança</button><label class="fb">Importar escolhas<input type="file" id="imp" accept=".json,application/json"></label><button type="button" id="sec">Trocar senha ou token</button><span id="escm"></span></div></details></section>
@@ -374,8 +375,8 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <div class="mdl" id="revm" hidden><div class="frm rev"><div class="rvh" id="rv_h"></div><div class="rvg" id="rv_g"></div>
 <div class="fa"><button type="button" id="rv_can">Fechar</button><button type="button" class="pri" id="rv_next">Próxima peça →</button></div></div></div>
 <div class="mdl" id="parm" hidden><div class="frm rev"><h2>Peças parecidas</h2>
-<p class="cn2" style="margin:2px 0 6px">Cada grupo reúne peças que se parecem. Em cada peça, escolha <b>Manter</b> (fica no site) ou <b>Ocultar</b> (sai do site, mas continua no catálogo e abre com "Consulte condições"). A etiqueta <b>sugestão: manter</b> marca as que o Claude manteria: as mais baixadas e com foto melhor. <b>Seguir a sugestão</b> oculta de uma vez as que não têm a etiqueta; <b>Deixar como está</b> encerra o grupo sem mudar nada. Cada escolha vale na hora e dá para desfazer.</p>
-<div id="par_l"></div>
+<p class="cn2" style="margin:2px 0 6px">Cada grupo reúne peças que se parecem. Em cada peça, escolha <b>Manter</b> (fica no site) ou <b>Ocultar</b> (sai do site, mas continua no catálogo e abre com "Consulte condições"). A comparação é feita pelo nome, então pode juntar peças diferentes ou deixar passar alguma: confira pela foto. Se estiver tudo bem, clique em <b>Deixar como está</b>; o grupo só volta quando entrar peça nova. A etiqueta <b>sugestão: manter</b> marca as que o Claude manteria: as mais baixadas e com foto melhor. <b>Seguir a sugestão</b> oculta de uma vez as que não têm a etiqueta; <b>Deixar como está</b> encerra o grupo sem mudar nada. Cada escolha vale na hora e dá para desfazer.</p>
+<p class="cn2" id="par_r" role="status" style="margin:0 0 8px;font-weight:700"></p><div id="par_l"></div>
 <div class="fa"><button type="button" id="par_can">Fechar</button></div></div></div>
 <div class="mdl" id="fotm" hidden><div class="frm rev fot" role="dialog" aria-modal="true" aria-labelledby="fot_t"><h2 id="fot_t">Fotos do modelo</h2>
 <p class="cn2" id="fot_s" style="margin:2px 0 8px"></p>
@@ -675,7 +676,7 @@ function card(x){
  const pz=isEx(x)?'':precoBox(x);
  const lib=(!man&&!baseOk(x))?`<button type="button" class="lk ${S.lib[x.id]?'on':''}" data-act="lib" data-id="${e(x.id)}">${S.lib[x.id]?'Licença comercial informada: desmarcar':'Tenho licença comercial deste modelo'}</button>`:'';
  const lnr=`<div class="lnr"><button type="button" class="cp" data-act="lnk" data-id="${e(x.id)}" title="Copia o endereço do anúncio deste modelo para você colar no WhatsApp">Copiar link</button><a href="${e(linkDe(x))}" target="_blank" rel="noopener" title="Abre o anúncio como a pessoa vai ver">Ver anúncio</a></div>`;
- const ar=S.auto[x.id],ac=!ar&&cand(x)?motivoAuto(x):'';let am=ar||ac,trd=false;
+ const ar=off?S.auto[x.id]:'',ac=cand(x)?motivoAuto(x):'';let am=ar||ac,trd=false;
  if(ar&&ar.startsWith('idioma:')&&x.nv){const cu=motivoAuto(x);if(cu)am=cu;else if(!(x.x||'').trim()||x.x!==(x.x0||''))trd=true;}
  const aut=am&&!isEx(x)?(trd?`<p class="aut"><b>Estava oculto por estar em outro idioma.</b> O nome e a descrição já foram traduzidos para o português; dá para mostrar no site.</p>`:`<p class="aut"><b>${ar?'Ocultado automaticamente':'Sugestão: ocultar'}:</b> ${e(motivoTxt(am))}.${am.startsWith('idioma:')?` <a href="${e(traduzir(x))}" target="_blank" rel="noopener">Traduzir</a>`:''}</p>`):'';
  const nt=(nomeDe(x)||{}).nt,t0=x.t0&&x.t0!==x.t?x.t0:'';
@@ -704,7 +705,7 @@ function draw(){
  $('fnv').hidden=!nf;$('fnv_t').textContent=`${nf} modelo${nf==1?'':'s'} com fotos novas ${nf==1?'aguarda':'aguardam'} a sua revisão. As fotos extras só vão para a vitrine depois que você publicar; até lá a vitrine continua só com a capa.`;$('fnv_pub').textContent=nf==1?'Publicar':'Publicar todas';
  $('nrv').hidden=!nn;$('nrv_t').textContent=`${nn} peça${nn==1?'':'s'} com licença de venda ${nn==1?'ainda não passou':'ainda não passaram'} pela revisão de nome e descrição (as importações novas aparecem aqui). Para revisar, peça ao Claude: "revisar nomes das peças novas".`;
  parUpdate();
- $('sug').hidden=!nc;$('sug_t').textContent=`${nc} modelo${nc==1?'':'s'} da vitrine ${nc==1?'parece':'parecem'} estar em outro idioma ou ${nc==1?'tem':'têm'} nome de personagem ou marca. A vitrine é em português.`;$('sug_o').textContent=`Ocultar ${nc==1?'este':'esses '+nc}`;
+ $('sug').hidden=!nc;$('sug_t').textContent=`${nc} modelo${nc==1?'':'s'} da vitrine ${nc==1?'parece':'parecem'} estar em outro idioma ou ${nc==1?'tem':'têm'} nome de personagem ou marca. A vitrine é em português.`;$('sug_o').textContent=`Ocultar ${nc==1?'este':'esses '+nc}`;$('sug_k').textContent=nc==1?'Está certo, manter':`Estão certos, manter os ${nc}`;
  const t=q.value.trim().toLowerCase();
  let r=(cat==EXT?ALL().filter(isEx):V().filter(x=>cat=='Todos'||x.g==cat)).filter(x=>!t||(x.t+' '+(x.t0||'')+' '+(x.c||'')+' '+x.x+' '+(x.s||'')).toLowerCase().includes(t));
  if(tf.value){const[a,b]=tf.value.split('-').map(Number);r=r.filter(x=>x.h>a&&x.h<=b||(a==0&&x.h<=b));}
@@ -729,6 +730,13 @@ document.addEventListener('animationstart',ev=>{if(ev.animationName==='bfsaf'&&e
 qOc.addEventListener('click',()=>{vf.value=vf.value=='h'?'':'h';draw();});
 qLi.addEventListener('click',()=>{lf.value=lf.value=='ok'?'':'ok';draw();});
 $('sug_ver').addEventListener('click',()=>{vf.value='c';lf.value='';sf.value='';q.value='';af.value='';tf.value='';cat='Todos';drawChips();draw();$('gr').scrollIntoView({block:'start'});});
+$('sug_k').addEventListener('click',()=>{
+ const L=V().filter(cand);if(!L.length)return;
+ if(L.length>1&&!confirm(`Manter os ${L.length} modelos no site e não avisar mais sobre eles?`))return;
+ const prev=L.map(x=>[x.id,S.auto[x.id]]);
+ L.forEach(x=>{S.ok[x.id]=1;delete S.auto[x.id];});
+ refresh();say(L.length==1?`"${L[0].t}" fica no site. Não aviso mais sobre ele.`:`${L.length} modelos ficam no site. Não aviso mais sobre eles.`,()=>{prev.forEach(([id,a])=>{delete S.ok[id];if(a)S.auto[id]=a;});refresh();});
+});
 $('sug_o').addEventListener('click',()=>{
  const L=V().filter(cand);if(!L.length)return;
  if(!confirm(`Ocultar ${L.length} modelo${L.length==1?'':'s'} do site?\n\nEles continuam no catálogo e têm link de anúncio ("Consulte condições"). Dá para mostrar um a um depois.`))return;
@@ -1205,22 +1213,54 @@ function aplicarNomes(){
  }
  return n;
 }
+/* comparação automática pelo nome: roda sobre todas as peças à venda, inclusive as recém-importadas */
+const PARSW=new Set('a o as os um uma de da do das dos em no na nos nas com sem para por pra e ou que ao se seu sua ja mais estilo modelo versao peca pecas partes parte impresso impressa impressos impressas imprime impressao 3d suportes amar ams cfs cor cores multicolor colorido colorida colorido duas dois tres quatro cinco facil pequeno pequena grande mini moderno moderna simples decorativo decorativa decorativos fofo fofa unica unico conjunto kit personagem marca forma formato v2 v3 novo nova pose tema'.split(' '));
+const PARGEN=new Set('articulado flexivel flexi suporte porta chaveiro mesa parede organizador caixa trava espiral vaso modo brinquedo gancho base tampa boneco'.split(' '));
+const parTok=t=>{const o=[];for(let w of String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\([^)]*\)/g,' ').split(/[^a-z0-9]+/)){if(w.length<3||PARSW.has(w)||/^\d+$/.test(w))continue;
+ w=w.replace(/oes$/,'ao').replace(/aes$/,'ao').replace(/ais$/,'al').replace(/eis$/,'el').replace(/([rz])es$/,'$1').replace(/ns$/,'m').replace(/s$/,'');w=w.replace(/(ad|id|iv|os)a$/,'$1o');if(!o.includes(w))o.push(w);}return o;};
+/* peças parecidas pelo nome: o assunto principal (primeiras palavras) precisa bater; palavras comuns a muitas peças valem pouco */
+function parAuto(L){
+ const T=L.map(x=>parTok(x.t)),df={};T.forEach(a=>a.forEach(w=>df[w]=(df[w]||0)+1));
+ const N=L.length||1,W=T.map(a=>{const m=new Map();a.forEach((w,i)=>m.set(w,Math.log(1+N/df[w])*(PARGEN.has(w)?.55:1)*(i==0?1.5:i==1?1.2:.7)));return m;});
+ const sum=m=>[...m.values()].reduce((s,v)=>s+v,0),S0=W.map(sum);
+ const sim=(i,j)=>{let c=0;for(const [w,v] of W[i])if(W[j].has(w))c+=v+W[j].get(w);return c/((S0[i]+S0[j])||1);};
+ const P=[];for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const s=sim(i,j);if(s>=.42)P.push([s,i,j]);}
+ P.sort((a,b)=>b[0]-a[0]);const G=L.map((_,i)=>[i]),de=L.map((_,i)=>i);
+ for(const [,i,j] of P){const a=de[i],b=de[j];if(a==b)continue;let t=0;for(const x of G[a])for(const y of G[b])t+=sim(x,y);if(t/(G[a].length*G[b].length)<.42)continue;for(const y of G[b]){G[a].push(y);de[y]=a;}G[b]=[];}
+ return G.filter(g=>g.length>1).map(g=>g.map(i=>L[i]));
+}
+const parH=ids=>{let h=2166136261;for(const c of ids.slice().sort().join(','))h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h.toString(36);};
+let PARC={s:null,g:[]};
+/* a chave de um grupo muda quando entra peça nova: um grupo já decidido volta a aparecer para você olhar */
 const gruposPar=()=>{
- if(!NOMES||!NOMES.grupos||typeof NOMES.grupos!='object')return[];const m={};
- for(const x of ALL()){if(isEx(x)||!licOk(x))continue;const r=nomeDe(x),p=r&&r.p;if(!p||!NOMES.grupos[p])continue;(m[p]=m[p]||[]).push(x);}
- return Object.entries(m).filter(([,L])=>L.length>=2).map(([k,L])=>{const g=NOMES.grupos[k];return{k,n:String(g.n||k),rec:new Set(Array.isArray(g.rec)?g.rec:[]),L:L.sort((a,b)=>(b.d||0)-(a.d||0))};});
+ const L=ALL().filter(x=>!isEx(x)&&licOk(x)),NG=(NOMES&&NOMES.grupos&&typeof NOMES.grupos=='object')?NOMES.grupos:{};
+ const sig=(NOMES?1:0)+'|'+L.map(x=>x.id+x.t).join('|');
+ if(PARC.s!==sig){
+  const m={},resto=[];for(const x of L){const p=(nomeDe(x)||{}).p;if(p&&NG[p])(m[p]=m[p]||[]).push(x);else resto.push(x);}
+  const G=[],ks=Object.keys(m),gt=ks.map(p=>parTok(NG[p].n)),mais=ks.map(()=>[]),livre=[];
+  for(const x of resto){const t=parTok(x.t);let b=-1,bn=0;gt.forEach((g,i)=>{if(!g.length||g[0]!==t[0])return;const n=g.filter(w=>t.includes(w)).length;if(n>bn){bn=n;b=i;}});if(b>=0)mais[b].push(x);else livre.push(x);}
+  ks.forEach((p,i)=>{const T=[...m[p],...mais[i]];if(T.length<2){livre.push(...T);return;}
+   G.push({k:p+(mais[i].length?'+'+parH(mais[i].map(x=>x.id)):''),n:String(NG[p].n||p),rec:new Set(Array.isArray(NG[p].rec)?NG[p].rec:[]),nv:new Set(mais[i].map(x=>x.id)),L:T});});
+  for(const T of parAuto(livre)){T.sort((a,b)=>(b.d||0)-(a.d||0));G.push({k:'auto:'+parH(T.map(x=>x.id)),n:'Parecidas com "'+T[0].t+'"',rec:new Set(),nv:new Set(),au:1,L:T});}
+  PARC={s:sig,g:G.map(g=>({...g,ids:g.L.map(x=>x.id)})),tot:L.length};
+ }
+ const by=new Map(L.map(x=>[x.id,x]));
+ return PARC.g.map(g=>({...g,L:g.ids.map(id=>by.get(id)).filter(Boolean).sort((a,b)=>(b.d||0)-(a.d||0))}));
 };
+/* a sugestão só vale para as peças que já foram comparadas pela foto; as novas nunca são ocultadas por ela */
+const parExtra=g=>g.rec.size?g.L.filter(x=>shopVis(x)&&!g.rec.has(x.id)&&!g.nv.has(x.id)):[];
 const parPend=g=>!S.ok['g:'+g.k]&&g.L.filter(shopVis).length>=2;
-function parUpdate(){const b=$('par_abrir');if(!b)return;try{const G=gruposPar(),n=G.filter(parPend).length;b.hidden=!G.length;b.textContent='Parecidos'+(n?' ('+n+')':'');}catch(_){b.hidden=true;}}
+function parUpdate(){const b=$('par_abrir');if(!b)return;try{const G=gruposPar(),n=G.filter(parPend).length,nn=G.filter(g=>parPend(g)&&(g.au||g.nv.size)).length;$('pnv').hidden=!nn;$('pnv_t').textContent=`${nn} grupo${nn==1?'':'s'} de peças novas ou parecidas na vitrine ${nn==1?'espera':'esperam'} a sua decisão: manter ou ocultar.`;b.textContent='Verificar parecidos'+(n?' ('+n+')':'');}catch(_){b.textContent='Verificar parecidos';}}
 const parm=$('parm');
 function tilePar(x,g){
  const off=isHid(x),nt=(nomeDe(x)||{}).nt,lic=(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,im=imgSrc(x);
- return `<div class="rvt ${off?'no':'ok'}" data-id="${e(x.id)}">${im?`<img loading="lazy" src="${e(im)}" alt="${e(x.t)}" referrerpolicy="no-referrer">`:''}<div class="rvb"><span class="rvs">${off?'Oculto no site':'No site'}${g.rec.has(x.id)?' · sugestão: manter':''}</span><span class="rvn">${e(x.t)}</span><b>${brl(price(x))}</b><small>↓ ${k(x.d||0)} · ${e(lic)}</small>${nt?`<small>${e(nt)}</small>`:''}</div><div class="rva"><button type="button" data-pt="keep" aria-pressed="${!off}">Manter</button><button type="button" data-pt="hide" aria-pressed="${off}">Ocultar</button></div></div>`;
+ return `<div class="rvt ${off?'no':'ok'}" data-id="${e(x.id)}">${im?`<img loading="lazy" src="${e(im)}" alt="${e(x.t)}" referrerpolicy="no-referrer">`:''}<div class="rvb"><span class="rvs">${off?'Oculto no site':'No site'}${g.rec.has(x.id)?' · sugestão: manter':g.nv.has(x.id)?' · nova no grupo':''}</span><span class="rvn">${e(x.t)}</span><b>${brl(price(x))}</b><small>↓ ${k(x.d||0)} · ${e(lic)}</small>${nt?`<small>${e(nt)}</small>`:''}</div><div class="rva"><button type="button" data-pt="keep" aria-pressed="${!off}">Manter</button><button type="button" data-pt="hide" aria-pressed="${off}">Ocultar</button></div></div>`;
 }
 function drawPar(){
- const G=gruposPar().sort((a,b)=>parPend(b)-parPend(a));
- $('par_l').innerHTML=G.length?G.map(g=>{const vis=g.L.filter(shopVis).length,pend=parPend(g),dec=!!S.ok['g:'+g.k],extra=g.L.filter(x=>shopVis(x)&&!g.rec.has(x.id)).length;
-  return `<section class="pgp${pend?'':' done'}" data-k="${e(g.k)}"><div class="pgh"><h3>${e(g.n)}</h3><span class="cn2">${vis} de ${g.L.length} no site${dec?' · decidido':''}</span><div class="pga"><button type="button" data-pg="sug"${extra?'':' disabled'}>${extra?`Seguir a sugestão (ocultar ${extra})`:'Já está como sugerido'}</button><button type="button" data-pg="dec">${dec?'Reabrir':'Deixar como está'}</button></div></div><div class="rvg">${g.L.map(x=>tilePar(x,g)).join('')}</div></section>`;}).join(''):'<p class="rve">Nenhum grupo de peças parecidas no momento.</p>';
+ const nvo=g=>g.au||g.nv.size?1:0,G=gruposPar().sort((a,b)=>parPend(b)-parPend(a)||nvo(b)-nvo(a)||b.L.length-a.L.length),np=G.filter(parPend).length;
+ $('par_r').textContent=`${PARC.tot} peças comparadas. ${np?np+(np==1?' grupo para você decidir.':' grupos para você decidir.'):'Nenhum grupo pendente.'}`;
+ $('par_l').innerHTML=G.length?G.map(g=>{const vis=g.L.filter(shopVis).length,pend=parPend(g),dec=!!S.ok['g:'+g.k],extra=parExtra(g).length;
+  return `<section class="pgp${pend?'':' done'}" data-k="${e(g.k)}"><div class="pgh"><h3>${e(g.n)}</h3><span class="cn2">${vis} de ${g.L.length} no site${dec?' · decidido':''}</span><div class="pga">${g.rec.size?`<button type="button" data-pg="sug"${extra?'':' disabled'}>${extra?`Seguir a sugestão (ocultar ${extra})`:'Já está como sugerido'}</button>`:''}<button type="button" data-pg="dec">${dec?'Reabrir':'Deixar como está'}</button></div></div><div class="rvg">${g.L.map(x=>tilePar(x,g)).join('')}</div></section>`;}).join(''):'<p class="rve">Nenhum grupo de peças parecidas no momento.</p>';
 }
 /* mesmo efeito do botão Ocultar/Mostrar do cartão; devolve a função que desfaz */
 function ocultarPar(ids,on){
@@ -1229,6 +1269,7 @@ function ocultarPar(ids,on){
  return()=>{prev.forEach(([id,h,a,o])=>{if(h)S.hid[id]=h;else delete S.hid[id];if(a)S.auto[id]=a;else delete S.auto[id];if(o)S.ok[id]=o;else delete S.ok[id];});refresh();drawPar();};
 }
 $('par_abrir').addEventListener('click',()=>{drawPar();parm.hidden=false;});
+$('pnv_ver').addEventListener('click',()=>$('par_abrir').click());
 $('par_can').addEventListener('click',()=>{parm.hidden=true;});
 parm.addEventListener('click',ev=>{if(ev.target===parm)parm.hidden=true;});
 document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&!parm.hidden)parm.hidden=true;});
@@ -1238,7 +1279,7 @@ $('par_l').addEventListener('click',ev=>{
  if(b.dataset.pt){const t=b.closest('.rvt'),x=g.L.find(y=>y.id==(t&&t.dataset.id));if(!x)return;
   const on=b.dataset.pt=='hide';if(on==isHid(x))return;
   const und=ocultarPar([x.id],on);refresh();drawPar();say(on?`"${x.t}" foi ocultado do site.`:`"${x.t}" voltou a aparecer no site.`,und);}
- else if(b.dataset.pg=='sug'){const L=g.L.filter(x=>shopVis(x)&&!g.rec.has(x.id));if(!L.length)return;
+ else if(b.dataset.pg=='sug'){const L=parExtra(g);if(!L.length)return;
   const old=S.ok['g:'+g.k],und=ocultarPar(L.map(x=>x.id),true);S.ok['g:'+g.k]=1;refresh();drawPar();
   say(`${L.length} peça${L.length==1?'':'s'} de "${g.n}" ${L.length==1?'foi ocultada':'foram ocultadas'} do site.`,()=>{und();if(old)S.ok['g:'+g.k]=old;else delete S.ok['g:'+g.k];refresh();drawPar();});}
  else if(b.dataset.pg=='dec'){const old=S.ok['g:'+g.k];if(old)delete S.ok['g:'+g.k];else S.ok['g:'+g.k]=1;refresh();drawPar();
