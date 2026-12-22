@@ -168,6 +168,8 @@ body.ad header.top{padding-block:16px 22px}
 .cc{position:absolute;right:10px;bottom:10px;background:rgba(12,26,44,.72);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;pointer-events:none}
 .pc .img>img{object-fit:contain}
 .pc_tag[hidden]{display:none}
+/* com foto, o selo fica menor para não cobrir os rostos */
+.pc .img:has(>img) .pc_k{left:6px;top:6px;font-size:9.5px;line-height:1.4;padding:2px 7px;letter-spacing:.02em}
 
 /* personalizados em destaque: mesmo tamanho dos outros cards (usam a classe .card dentro de uma .grid), com mais destaque */
 .pers{margin:4px 0 28px}
