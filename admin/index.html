@@ -1240,7 +1240,7 @@ function mostrarImport(data){
  if(sem)h+=`<p class="cn2">${sem} sem dados de impressão (não importad${sem==1?'a':'as'}).</p>`;
  const ind=nm(data.indisp);if(ind)h+=`<p class="cn2">${ind} curtida${ind==1?'':'s'} ${ind==1?'não está':'não estão'} mais disponíve${ind==1?'l':'is'} no ${nomeSite} (o criador a retirou).</p>`;
  if(data.falhas)h+=`<p class="cn2">${data.falhas} curtida${data.falhas==1?'':'s'} não ${data.falhas==1?'pôde':'puderam'} ser lida${data.falhas==1?'':'s'}. Rode o favorito de novo para tentar outra vez.</p>`;
- if(sumiram.length)h+=`<p class="cn2">${sumiram.length} modelo${sumiram.length==1?'':'s'} do catálogo não ${sumiram.length==1?'está':'estão'} mais nas suas curtidas. Nada foi removido: ${sumiram.slice(0,8).map(x=>e(x.t)).join('; ')}${sumiram.length>8?'…':''}.</p>`;
+ if(sumiram.length)h+=`<p class="cn2">${sumiram.length} modelo${sumiram.length==1?'':'s'} do catálogo não ${sumiram.length==1?'está':'estão'} nesta lista de curtidas (normal quando a lista é de outra pessoa). Nada foi removido: ${sumiram.slice(0,8).map(x=>e(x.t)).join('; ')}${sumiram.length>8?'…':''}.</p>`;
  const nN=NOVOS.length,nA=ATUAL.length;
  if(nA)h+=`<p><b>${nA}</b> modelo${nA==1?'':'s'} que já ${nA==1?'está':'estão'} no catálogo ${nA==1?'vai ganhar':'vão ganhar'} as fotos extras. Nomes, preços e descrições não mudam. As fotos novas ficam retidas: só vão para a vitrine depois que você revisar e publicar.</p>`;
  if(!(data.v>=2))h+=`<p class="cn2"><b>Este favorito é a versão antiga e não traz as fotos extras.</b> Troque o código dele pelo novo (passo 1 acima) e rode de novo.</p>`;
@@ -1261,7 +1261,9 @@ $('imp_ok').addEventListener('click',()=>{if(SUGSEL)NOVOS=NOVOS.filter(x=>SUGSEL
 $('imp_ler').addEventListener('click',()=>{try{const o=JSON.parse($('imp_t').value);if(!o||o.bfs3d!=='curtidas')throw 0;PEND=o;mostrarImport(o);}catch(_){$('imp_res').innerHTML='<p class="ferr">Não reconheci esses dados. Use o favorito Coletar curtidas e depois Copiar dados.</p>';}});
 window.addEventListener('message',ev=>{if((ev.origin!==MWORIGIN&&ev.origin!==CCORIGIN)||!ev.data||ev.data.bfs3d!=='curtidas')return;PEND=ev.data;if(!$('app').hidden)mostrarImport(PEND);});
 const pronto=()=>{if(!window.opener)return;for(const o of [MWORIGIN,CCORIGIN,'https://lista.mercadolivre.com.br','https://www.mercadolivre.com.br','https://serpapi.com']){try{window.opener.postMessage({bfs3d:'pronto'},o);}catch(_){}}};
-pronto();window.addEventListener('hashchange',()=>{if(location.hash=='#importar'||location.hash=='#mercado')pronto();});
+/* limpa o #importar depois de usar: se ele ficasse no endereço, um segundo "Abrir o painel e enviar" não mudaria nada e o painel não saberia que há dados novos */
+let VEIOIMP=false;const limpaHash=()=>{if(location.hash=='#importar'){VEIOIMP=true;history.replaceState(null,'',location.pathname+location.search);}};
+pronto();limpaHash();window.addEventListener('hashchange',()=>{if(location.hash=='#importar'||location.hash=='#mercado')pronto();limpaHash();});
 document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&!impm.hidden)impm.hidden=true;});
 /* ===== fotos do modelo: excluir e restaurar antes de ir para a vitrine ===== */
 let FOTID=null;
@@ -1484,7 +1486,7 @@ async function sincronizarNaEntrada(){
  applyState(r);BASE=JSON.parse(JSON.stringify(stateObj()));ENCSHA=cur;
 }
 function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mp:s.mp||{},mx:s.mx||{},gl:s.gl||{},fx:s.fx||{},gp:s.gp||{},cs:s.cs||{},ct:s.ct||{},cn:s.cn||{},sc:s.sc||{},sn:s.sn||{},sk:s.sk||'',cores:s.cores||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};M.sort((a,b)=>a.o-b.o);}
-function abrir(){$('gate').hidden=true;$('app').hidden=false;[0,250,800,2000,5000].forEach(ms=>setTimeout(limpaAuto,ms));drawCfg();fromHash();stats();drawChips();draw();if(PEND||location.hash=='#importar'){abrirImp();if(PEND)mostrarImport(PEND);}else if(PENDMK||location.hash=='#mercado'){abrirMk();if(PENDMK)aplicarMk(PENDMK);}}
+function abrir(){$('gate').hidden=true;$('app').hidden=false;[0,250,800,2000,5000].forEach(ms=>setTimeout(limpaAuto,ms));drawCfg();fromHash();stats();drawChips();draw();if(PEND||VEIOIMP){abrirImp();if(PEND)mostrarImport(PEND);}else if(PENDMK||location.hash=='#mercado'){abrirMk();if(PENDMK)aplicarMk(PENDMK);}}
 async function boot(){
  try{ENC=await loadEnc();}catch(_){gmsg.textContent='Não consegui verificar o acesso agora. Confira a internet e recarregue a página.';return;}
  MODE=ENC?'login':'setup';
