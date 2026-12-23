@@ -50,6 +50,8 @@ main{padding:20px}
 .act{flex-wrap:wrap}
 .act .on{background:var(--g);border-color:var(--g);color:#fff}
 .act .lk{flex:1 1 100%;font-size:13px}
+.ctl{flex:1 1 100%;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}.ctl select{flex:1;min-width:0;font:inherit;font-weight:400;min-height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 8px}.ctl option{color:#111;background:#fff}
+.ctls{list-style:none;margin:12px 0 0;padding:0}.ctls li{display:flex;align-items:center;gap:10px;min-height:44px;border-top:1px solid var(--line)}.ctls li>span{flex:1;min-width:0;overflow-wrap:anywhere}.ctls small{opacity:.75}.ctf{display:flex;gap:8px;flex-wrap:wrap}.ctf input{flex:1 1 200px;min-width:0}
 .act .lk.on{background:var(--g);color:#fff;border-color:var(--g)}
 .act .on:hover{background:#255a9e}
 .act .hd.on{background:#c62828;border-color:#c62828;color:#fff}
@@ -320,6 +322,7 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <button type="button" id="imp_abrir" class="addb" style="background:var(--g)">Importar curtidas</button>
 <button type="button" id="mk_abrir" class="addb" style="background:#1f7a46">Preços de mercado</button>
 <button type="button" id="prs_abrir" class="addb" style="background:#b9560a" title="Escolher as fotos do bonequinho, do porta-retrato e da encomenda personalizada">Fotos dos personalizados</button>
+<button type="button" id="ct_abrir" class="addb" style="background:#0f6b72" title="Ver e criar categorias">Categorias</button>
 <button type="button" id="par_abrir" class="addb" style="background:#6a4c93" title="Compara os nomes de todas as peças à venda e mostra as parecidas">Verificar parecidos</button>
 <select id="vf" aria-label="Visibilidade no site"><option value="">No site e fora do site</option><option value="v">Só no site</option><option value="h">Só ocultos</option><option value="s">Só sob consulta (sem preço)</option><option value="o">Só fora do site (só por link)</option><option value="c">Sugeridos para ocultar</option><option value="n">Sem nome revisado</option><option value="f">Fotos para revisar</option></select></div>
 </div></div>
@@ -384,6 +387,12 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 <div class="fa"><button type="button" id="mk_can">Fechar</button></div></div></div>
 <div class="mdl" id="revm" hidden><div class="frm rev"><div class="rvh" id="rv_h"></div><div class="rvg" id="rv_g"></div>
 <div class="fa"><button type="button" id="rv_can">Fechar</button><button type="button" class="pri" id="rv_next">Próxima peça →</button></div></div></div>
+<div class="mdl" id="ctm" hidden><div class="frm" role="dialog" aria-modal="true" aria-labelledby="ct_t"><h2 id="ct_t">Categorias</h2>
+<p class="cn2" style="margin:2px 0 10px">Crie uma categoria aqui e depois escolha no campo <b>Categoria</b> do cartão de cada modelo. A categoria aparece na vitrine quando tiver pelo menos um modelo no site.</p>
+<form id="ct_f" class="ctf"><input id="ct_n" maxlength="40" autocomplete="off" placeholder="Nome da nova categoria" aria-label="Nome da nova categoria"><button type="submit" class="addb">Criar categoria</button></form>
+<p class="cn2" id="ct_m" role="status" style="margin:8px 0 0;font-weight:700"></p>
+<ul class="ctls" id="ct_l"></ul>
+<div class="fa"><button type="button" id="ct_can">Fechar</button></div></div></div>
 <div class="mdl" id="parm" hidden><div class="frm rev"><h2>Peças parecidas</h2>
 <p class="cn2" style="margin:2px 0 6px">Cada grupo reúne peças que se parecem. Em cada peça, escolha <b>Manter</b> (fica no site) ou <b>Ocultar</b> (sai do site, mas continua no catálogo e abre com "Consulte condições"). A comparação é feita pelo nome, então pode juntar peças diferentes ou deixar passar alguma: confira pela foto. O grupo fecha sozinho quando todas as peças tiverem uma escolha. Para manter todas de uma vez, clique em <b>Deixar como está</b>; o grupo só volta quando entrar peça nova. A etiqueta <b>sugestão: manter</b> marca as que o Claude manteria: as mais baixadas e com foto melhor. <b>Seguir a sugestão</b> oculta de uma vez as que não têm a etiqueta; <b>Deixar como está</b> encerra o grupo sem mudar nada. Cada escolha vale na hora e dá para desfazer.</p>
 <p class="cn2" id="par_r" role="status" style="margin:0 0 8px;font-weight:700"></p><div id="par_l"></div>
@@ -500,7 +509,7 @@ const k=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.',',')+' mil':String
 
 /* licenças */
 const LICOK=new Set(['BY','BY-SA','BY-ND','CC0','Própria','Comercial adquirida']);
-let S={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},gl:{},fx:{},gp:{},cs:{},sk:'',cores:''};
+let S={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sk:'',cores:''};
 let M=[];
 let IMP=[];
 let NOMES=null;
@@ -523,6 +532,8 @@ const IC_PR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 
 const IC_MAN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="m13.5 6.5 4 4" stroke="#fff" stroke-width="2"/></svg>';
 
 const ALL=()=>[...M,...IMP,...D];
+/* categoria que vale: a escolhida por você (S.ct) ou a que veio com o modelo. S.cn guarda as categorias que você criou, mesmo vazias */
+const catDe=x=>S.ct[x.id]||x.g;
 const isEx=x=>!!S.ex[x.id],isHid=x=>!!S.hid[x.id];
 const V=()=>ALL().filter(x=>!isEx(x));
 const shopVis=x=>!isEx(x)&&!isHid(x)&&licOk(x);
@@ -563,8 +574,8 @@ const naVit=x=>shopVis(x)||consulteVis(x);   /* aparece na vitrine: com preço o
 const fRev=x=>gPend(x)&&naVit(x);
 const capaFoto=x=>{const g=fotosOk(x);return galeria(x).length>1&&!gPend(x)&&g.length?furl(g[0],480):'';};
 const fotBtn=x=>{const g=galeria(x);if(g.length<2)return '';const o=fotosOk(x).length,v=naVit(x),p=gPend(x)&&v;return `<button type="button"${p?' class="fp"':''} data-act="fot" data-id="${e(x.id)}" title="${p?'Fotos novas: revise, exclua as que não quiser e publique para elas irem para a vitrine':v?'Ver e excluir fotos deste modelo antes de ir para a vitrine':'Ver e excluir fotos deste modelo. Ele não está na vitrine agora; as fotos ficam guardadas até ele ir para lá'}">${p?'Revisar fotos':'Fotos'} (${o==g.length?g.length:o+'/'+g.length})</button>`;};
-const shopItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:x.g,x:x.x||'',w:x.w,cl:x.cl,h:x.h,d:x.d||0,pr:price(x),u:x.u||'',i:capaFoto(x)||x.i||''};const g=fotosOk(x);if(galeria(x).length>1&&!gPend(x)&&g.length>1)o.ims=g;return o;};
-const consultaItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:x.g,u:x.u||'',i:x.i||''};if(consulteVis(x)){o.v=1;o.d=x.d||0;const g=fotosOk(x);if(galeria(x).length>1&&!gPend(x)&&g.length){o.i=capaFoto(x);if(g.length>1)o.ims=g;}}return o;};
+const shopItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:catDe(x),x:x.x||'',w:x.w,cl:x.cl,h:x.h,d:x.d||0,pr:price(x),u:x.u||'',i:capaFoto(x)||x.i||''};const g=fotosOk(x);if(galeria(x).length>1&&!gPend(x)&&g.length>1)o.ims=g;return o;};
+const consultaItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:catDe(x),u:x.u||'',i:x.i||''};if(consulteVis(x)){o.v=1;o.d=x.d||0;const g=fotosOk(x);if(galeria(x).length>1&&!gPend(x)&&g.length){o.i=capaFoto(x);if(g.length>1)o.ims=g;}}return o;};
 /* cores que a pessoa pode escolher: texto separado por vírgula; vazio = lista padrão da vitrine */
 const listaCores=t=>[...new Set(String(t||'').split(/[,;\n]+/).map(c=>c.replace(/[|\r\n]/g,' ').replace(/\s+/g,' ').trim().slice(0,30)).filter(Boolean))].slice(0,24);
 const shopData=()=>{const A=V(),cr=listaCores(S.cores),o={itens:A.filter(shopVis).map(shopItem).sort((a,b)=>b.d-a.d),consulta:A.filter(x=>!shopVis(x)).map(consultaItem)};if(cr.length)o.cores=cr;return o;};
@@ -573,7 +584,7 @@ const SITE=location.origin+location.pathname.replace(/admin\/(index\.html)?$/,''
 const linkDe=x=>SITE+'?p='+encodeURIComponent(x.id);
 const imgSrc=x=>x.idata||capaFoto(x)||(x.i&&!/^(https?:|data:)/.test(x.i)?'../'+x.i:x.i||'');
 const EXT='Excluídos';
-const cats=()=>{const A=ALL();return['Todos',...[...new Set(A.map(x=>x.g))].sort((a,b)=>A.filter(x=>x.g==b).length-A.filter(x=>x.g==a).length)]};
+const cats=()=>{const n={};for(const c of Object.keys(S.cn))n[c]=0;for(const x of ALL()){const c=catDe(x);n[c]=(n[c]||0)+1;}return['Todos',...Object.keys(n).sort((a,b)=>n[b]-n[a])];};
 let cat='Todos';
 
 /* ===== criptografia (senha) ===== */
@@ -603,8 +614,8 @@ async function lerLoja(){try{const r=await fetch(GH+'loja-itens.json?ref='+BR+'&
 /* ===== salvar ===== */
 /* versão do formato das escolhas guardadas: aumentar sempre que o painel passar a guardar um campo novo.
    Uma página mais antiga que os dados já salvos se recusa a gravar (senão apagaria o que ela não conhece). */
-const BUILD=4;
-const stateObj=()=>({v:2,ver:BUILD,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,mr:S.mr,mp:S.mp,mx:S.mx,sk:S.sk,gl:S.gl,fx:S.fx,gp:S.gp,cs:S.cs,cores:S.cores,man:M.map(({idata,...r})=>r),imp:IMP,P});
+const BUILD=5;
+const stateObj=()=>({v:2,ver:BUILD,token:TOKEN,ex:S.ex,hid:S.hid,lib:S.lib,auto:S.auto,ok:S.ok,pv:S.pv,mk:S.mk,mkd:S.mkd,mq:S.mq,mr:S.mr,mp:S.mp,mx:S.mx,sk:S.sk,gl:S.gl,fx:S.fx,gp:S.gp,cs:S.cs,ct:S.ct,cn:S.cn,cores:S.cores,man:M.map(({idata,...r})=>r),imp:IMP,P});
 async function doSave(){
  if(ENCSHA){const cur=await ghSha('admin/estado.enc.json');if(cur!==ENCSHA){await juntar();ENCSHA=cur;}}
  for(const m of M){if(m.idata){await ghPut('img/'+m.id+'.jpg',m.idata.split(',')[1],'Imagem: '+m.t);m.i='img/'+m.id+'.jpg?v='+Date.now();delete m.idata;}}
@@ -617,7 +628,7 @@ let BASE=null;
 const J=x=>JSON.stringify(x);
 function mergeMap(b,l,r){b=b||{};l=l||{};const o={...(r||{})};for(const k of new Set([...Object.keys(b),...Object.keys(l)])){if(J(b[k])===J(l[k]))continue;if(l[k]===undefined)delete o[k];else o[k]=l[k];}return o;}
 function mergeArr(b,l,r){const m=a=>Object.fromEntries((a||[]).map(x=>[x.id,x])),mm=mergeMap(m(b),m(l),m(r)),vis=new Set(),out=[];for(const x of [...(l||[]),...(r||[])])if(mm[x.id]&&!vis.has(x.id)){vis.add(x.id);out.push(mm[x.id]);}return out;}
-function merge3(b,l,r){const o={...r};for(const k of ['ex','hid','lib','auto','ok','pv','mq','mr','mp','mx','mk','P','gl','fx','gp','cs'])o[k]=mergeMap(b[k],l[k],r[k]);for(const k of ['man','imp'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['mkd','sk','cores'])o[k]=J(b[k])!==J(l[k])?l[k]:r[k];o.v=2;o.token=TOKEN;return o;}
+function merge3(b,l,r){const o={...r};for(const k of ['ex','hid','lib','auto','ok','pv','mq','mr','mp','mx','mk','P','gl','fx','gp','cs','ct','cn'])o[k]=mergeMap(b[k],l[k],r[k]);for(const k of ['man','imp'])o[k]=mergeArr(b[k],l[k],r[k]);for(const k of ['mkd','sk','cores'])o[k]=J(b[k])!==J(l[k])?l[k]:r[k];o.v=2;o.token=TOKEN;return o;}
 async function lerRemoto(){const r=await fetch(GH+'admin/estado.enc.json?ref='+BR+'&t='+Date.now(),{headers:{...hd(),Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(!r.ok)throw 0;const f=await r.json();if(f.salt!==b64e(SALT))throw 0;
  const o=JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(f.iv)},KEY,b64d(f.ct))));
  if((o.ver||0)>BUILD){const e=new Error('PAGINA_ANTIGA');e.antiga=true;throw e;}
@@ -645,7 +656,7 @@ const stats=()=>{mkBtn();const A=V(),n=A.length||1;$('st').innerHTML=[[A.length,
 const ch=$('ch');
 const slug=c=>c.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const tabs=()=>ALL().some(isEx)?[...cats(),EXT]:cats();
-const cnt=c=>c==EXT?ALL().filter(isEx).length:c=='Todos'?V().length:V().filter(x=>x.g==c).length;
+const cnt=c=>c==EXT?ALL().filter(isEx).length:c=='Todos'?V().length:V().filter(x=>catDe(x)==c).length;
 const drawChips=()=>{const T=tabs();if(!T.includes(cat))cat='Todos';ch.innerHTML=T.map(c=>`<button role="tab" aria-selected="${c==cat}" data-c="${e(c)}">${e(c)} <i>${cnt(c)}</i></button>`).join('');ch.querySelector('[aria-selected=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});};
 const pick=c=>{cat=c;drawChips();draw();};
 ch.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;try{history.replaceState(null,'','#'+slug(b.dataset.c))}catch(_){}pick(b.dataset.c);window.scrollTo({top:Math.min(window.scrollY,document.querySelector('header').offsetHeight)});});
@@ -683,7 +694,7 @@ function card(x){
  const img=im?`<img loading="lazy" src="${e(im)}" alt="${e(x.t)}" referrerpolicy="no-referrer">`:'';
  const chip=isEx(x)?'':off?'<span class="oh">Oculto no site</span>':licOk(x)?'<span class="oh on">No site</span>':consulteVis(x)?'<span class="oh cs" title="Aparece na vitrine sem preço e sem cesta: só Consulte">Sob consulta</span>':'<span class="oh nolic" title="Fora do site: sem licença de venda">Fora do site</span>';
  const head=`<div class="img">${img}<span class="tm">${hm(x.h)}</span>${x.a?'<span class="am">AMS</span>':''}${chip}<span class="badges">${warn}${src}</span></div>`;
- const body=`<div class="bd"><span class="tag">${e(x.s||x.g)}</span><h3>${e(x.t)}</h3>${man?'':`<span class="by">por ${e(x.c)}</span>`}<p class="ds">${e(x.x)}</p>
+ const body=`<div class="bd"><span class="tag">${e(S.ct[x.id]||x.s||x.g)}</span><h3>${e(x.t)}</h3>${man?'':`<span class="by">por ${e(x.c)}</span>`}<p class="ds">${e(x.x)}</p>
 <div class="lic ${licOk(x)?'ok':'no'}">${licOk(x)?OK:TRI}<span><b>${licOk(x)?'Pode vender':'Atenção'}:</b> ${e(licTxt(x))}</span></div>
 <div class="pr"><b>${hm(x.h)}</b> · ${x.w} g de filamento · ${x.cl} ${x.cl>1?'cores':'cor'}${man?'':`<br>Perfil: ${e(x.pf)}${x.np>1?`<br>${x.np} perfis: de ${hm(x.mn)} a ${hm(x.mx)}`:''}`}</div>
 <div class="ft">${man?`<span>Inserido em ${e(x.criado)}</span>`:`<span>♥ ${k(x.l)}</span><span>↓ ${k(x.dl||x.d)}</span><span>${k(x.p)} impressões</span>`}${x.u?`<span class="go">${man?'Ver referência':'Ver modelo'} →</span>`:''}</div></div>`;
@@ -698,11 +709,12 @@ function card(x){
  const rvw=!isEx(x)&&(t0||nt)?`<p class="rvw">${t0?`<b>Título original:</b> ${e(t0)} <button type="button" data-act="nor" data-id="${e(x.id)}">Voltar ao original</button>`:''}${nt?`${t0?'<br>':''}<b>Revisão:</b> ${e(nt)}.`:''}</p>`:'';
  const csb=(!man&&!licOk(x)&&!off)?`<button type="button" class="lk ${S.cs[x.id]?'on':''}" data-act="cs" data-id="${e(x.id)}" aria-pressed="${!!S.cs[x.id]}">${S.cs[x.id]?'Aparece como "Consulte": tirar da vitrine':'Mostrar na vitrine como "Consulte"'}</button>`:'';
  const keep=ac?`<button type="button" class="lk" data-act="ok" data-id="${e(x.id)}">Manter no site</button>`:'';
+ const ctb=isEx(x)?'':`<label class="ctl"><span>Categoria</span><select data-ct="${e(x.id)}">${CATOPS.map(c=>`<option${c==catDe(x)?' selected':''}>${e(c)}</option>`).join('')}<option value="__new">+ Nova categoria…</option></select></label>`;
  const act=isEx(x)?`<button type="button" class="on" data-act="res" data-id="${e(x.id)}">Restaurar no catálogo</button>`:
-  `${lnr}${keep}${lib}${csb}${man?`<button type="button" data-act="edt" data-id="${e(x.id)}">Editar</button>`:''}${x.imp?`<button type="button" data-act="txt" data-id="${e(x.id)}">Editar título e descrição</button>`:''}${fotBtn(x)}<button type="button" class="hd ${off?'on':''}" data-act="hid" data-id="${e(x.id)}" aria-pressed="${off}">${off?'Mostrar no site':'Ocultar do site'}</button><button type="button" class="del" data-act="del" data-id="${e(x.id)}">Excluir</button>`;
+  `${ctb}${lnr}${keep}${lib}${csb}${man?`<button type="button" data-act="edt" data-id="${e(x.id)}">Editar</button>`:''}${x.imp?`<button type="button" data-act="txt" data-id="${e(x.id)}">Editar título e descrição</button>`:''}${fotBtn(x)}<button type="button" class="hd ${off?'on':''}" data-act="hid" data-id="${e(x.id)}" aria-pressed="${off}">${off?'Mostrar no site':'Ocultar do site'}</button><button type="button" class="del" data-act="del" data-id="${e(x.id)}">Excluir</button>`;
  return `<article class="card${off?' off':''}">${inner}${pz}${aut}${rvw}<div class="act">${act}</div></article>`;
 }
-let LISTA=[];
+let LISTA=[],CATOPS=[];
 /* aviso do "Consulte": só aparece com o filtro "Exigem licença comercial"; age sobre a lista que está na tela */
 function csBanner(){const b=$('csb');const L=(lf.value=='no'&&cat!=EXT)?LISTA:[];const el=L.filter(csOk),on=el.filter(x=>!S.cs[x.id]),off=L.filter(consulteVis),fora=L.filter(x=>!isHid(x)&&!licOk(x)&&x.src!='man'&&!csOk(x)).length;
  b.hidden=!on.length&&!off.length;if(b.hidden)return;
@@ -722,7 +734,8 @@ function draw(){
  parUpdate();
  $('sug').hidden=!nc;$('sug_t').textContent=`${nc} modelo${nc==1?'':'s'} da vitrine ${nc==1?'parece':'parecem'} estar em outro idioma ou ${nc==1?'tem':'têm'} nome de personagem ou marca. A vitrine é em português.`;$('sug_o').textContent=`Ocultar ${nc==1?'este':'esses '+nc}`;$('sug_k').textContent=nc==1?'Está certo, manter':`Estão certos, manter os ${nc}`;
  const t=q.value.trim().toLowerCase();
- let r=(cat==EXT?ALL().filter(isEx):V().filter(x=>cat=='Todos'||x.g==cat)).filter(x=>!t||(x.t+' '+(x.t0||'')+' '+(x.c||'')+' '+x.x+' '+(x.s||'')).toLowerCase().includes(t));
+ CATOPS=cats().slice(1).sort((a,b)=>a.localeCompare(b,'pt'));
+ let r=(cat==EXT?ALL().filter(isEx):V().filter(x=>cat=='Todos'||catDe(x)==cat)).filter(x=>!t||(x.t+' '+(x.t0||'')+' '+(x.c||'')+' '+x.x+' '+(x.s||'')).toLowerCase().includes(t));
  if(tf.value){const[a,b]=tf.value.split('-').map(Number);r=r.filter(x=>x.h>a&&x.h<=b||(a==0&&x.h<=b));}
  if(af.value==='0')r=r.filter(x=>!x.a);
  if(vf.value&&cat!=EXT)r=r.filter(x=>vf.value=='v'?shopVis(x):vf.value=='h'?isHid(x):vf.value=='c'?cand(x):vf.value=='f'?fRev(x):vf.value=='n'?semNome(x):vf.value=='s'?consulteVis(x):!shopVis(x));
@@ -949,6 +962,33 @@ const toast=$('toast');let undoFn=null,tt;
 const say=(m,u)=>{$('tmsg').textContent=m;undoFn=u;$('undo').hidden=!u;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toast.hidden=true,6000);};
 $('undo').addEventListener('click',()=>{if(undoFn)undoFn();toast.hidden=true;});
 
+/* categorias: criar e mover */
+const CATRES=['todos','todas','excluidos','new'];
+/* devolve {n:nome certo, existe, erro}: "casa e decoracao" vira a categoria que já existe, para não duplicar */
+function catNova(v){const n=String(v||'').replace(/\s+/g,' ').trim().slice(0,40),k=slug(n);
+ if(!k)return{n:'',erro:'Escreva o nome da categoria.'};
+ if(CATRES.includes(k))return{n:'',erro:`"${n}" é um nome reservado. Escolha outro.`};
+ const j=cats().slice(1).find(c=>slug(c)==k);return j?{n:j,existe:true}:{n};}
+function mudarCat(x,c){const id=x.id,old=S.ct[id],de=catDe(x),nova=!cats().includes(c);if(c==de)return;
+ if(nova)S.cn[c]=1;if(c==x.g)delete S.ct[id];else S.ct[id]=c;
+ refresh();say(`"${x.t}" foi para "${c}"${nova?' (categoria nova)':''}.`,()=>{if(old)S.ct[id]=old;else delete S.ct[id];if(nova)delete S.cn[c];if(!tabs().includes(cat))cat='Todos';refresh();});}
+$('gr').addEventListener('change',ev=>{const b=ev.target.closest('select[data-ct]');if(!b)return;const x=ALL().find(d=>d.id==b.dataset.ct);if(!x)return;
+ let c=b.value;b.value=catDe(x);
+ if(c=='__new'){const v=prompt(`Nome da nova categoria para "${x.t}":`,'');if(v===null)return;const r=catNova(v);if(r.erro){say(r.erro);return;}c=r.n;if(c==catDe(x)){say(`"${x.t}" já está em "${c}".`);return;}}
+ mudarCat(x,c);});
+const ctm=$('ctm');
+function drawCats(){$('ct_l').innerHTML=cats().slice(1).map(c=>{const t=ALL().filter(x=>catDe(x)==c).length,v=V().filter(x=>catDe(x)==c&&(shopVis(x)||consulteVis(x))).length;
+ return `<li><span>${e(c)} <small>· ${t?`${t} modelo${t==1?'':'s'}, ${v} na vitrine`:'vazia, ainda não aparece na vitrine'}</small></span>${!t&&S.cn[c]?`<button type="button" class="sgb" data-ctd="${e(c)}">Apagar</button>`:''}</li>`;}).join('');}
+$('ct_abrir').addEventListener('click',()=>{$('ct_n').value='';$('ct_m').textContent='';drawCats();ctm.hidden=false;$('ct_n').focus();});
+$('ct_f').addEventListener('submit',ev=>{ev.preventDefault();const r=catNova($('ct_n').value);
+ if(r.erro||r.existe){$('ct_m').textContent=r.erro||`A categoria "${r.n}" já existe.`;return;}
+ S.cn[r.n]=1;refresh();drawCats();$('ct_n').value='';$('ct_m').textContent=`Categoria "${r.n}" criada. Agora escolha essa categoria no cartão de cada modelo.`;});
+$('ct_l').addEventListener('click',ev=>{const b=ev.target.closest('[data-ctd]');if(!b)return;const c=b.dataset.ctd;if(ALL().some(x=>catDe(x)==c))return;
+ delete S.cn[c];if(cat==c)cat='Todos';refresh();drawCats();$('ct_m').textContent=`Categoria "${c}" apagada.`;});
+$('ct_can').addEventListener('click',()=>{ctm.hidden=true;});
+ctm.addEventListener('click',ev=>{if(ev.target===ctm)ctm.hidden=true;});
+document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&!ctm.hidden)ctm.hidden=true;});
+
 /* ações dos cards */
 $('gr').addEventListener('click',ev=>{const b=ev.target.closest('button[data-act]');if(!b)return;const id=b.dataset.id,x=ALL().find(d=>d.id==id);if(!x)return;
  const a=b.dataset.act;
@@ -1004,7 +1044,7 @@ const mdl=$('mdl'),frm=$('frm');let editing=null,imgData='';
 const fillCats=sel=>{const C=cats().slice(1);$('f_g').innerHTML=C.map(c=>`<option>${e(c)}</option>`).join('')+'<option value="__new">+ Nova categoria…</option>';if(sel)$('f_g').value=sel;$('f_gnl').hidden=$('f_g').value!='__new';};
 $('f_g').addEventListener('change',()=>{$('f_gnl').hidden=$('f_g').value!='__new';});
 function openForm(x){
- editing=x||null;$('ftt').textContent=x?'Editar item manual':'Inserir item manual';$('ferr').textContent='';frm.reset();fillCats(x?x.g:'Casa e decoração');
+ editing=x||null;$('ftt').textContent=x?'Editar item manual':'Inserir item manual';$('ferr').textContent='';frm.reset();fillCats(x?catDe(x):'Casa e decoração');
  imgData=x?imgSrc(x):'';$('f_ip').src=imgData||'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
  if(x){$('f_t').value=x.t;$('f_s').value=x.s||'';$('f_x').value=x.x||'';$('f_w').value=x.w;$('f_cl').value=x.cl;$('f_hh').value=Math.floor(x.h/3600);$('f_mm').value=Math.round(x.h%3600/60);$('f_a').checked=!!x.a;$('f_lc').value=x.lc;$('f_u').value=x.u||'';}
  mdl.hidden=false;$('f_t').focus();
@@ -1017,14 +1057,14 @@ document.addEventListener('keydown',ev=>{if(ev.key!='Escape')return;if(!mdl.hidd
 $('f_i').addEventListener('change',ev=>{const f=ev.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const M2=900,sc=Math.min(1,M2/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);imgData=c.toDataURL('image/jpeg',.85);$('f_ip').src=imgData;};im.onerror=()=>{$('ferr').textContent='Não consegui ler essa imagem. Tente JPG ou PNG.';};im.src=rd.result;};rd.readAsDataURL(f);});
 frm.addEventListener('submit',ev=>{ev.preventDefault();
  const num=id=>parseFloat(String($(id).value).replace(',','.'));
- const t=$('f_t').value.trim(),gsel=$('f_g').value,g=gsel=='__new'?$('f_gn').value.trim():gsel,w=num('f_w'),hh=num('f_hh')||0,mm=num('f_mm')||0,h=Math.round(hh*3600+mm*60);
+ const t=$('f_t').value.trim(),gsel=$('f_g').value,g=gsel=='__new'?catNova($('f_gn').value).n:gsel,w=num('f_w'),hh=num('f_hh')||0,mm=num('f_mm')||0,h=Math.round(hh*3600+mm*60);
  const err=!t?'Informe o nome do item.':!g?'Informe a categoria.':!(w>0)?'Informe o peso de filamento em gramas.':!(h>0)?'Informe o tempo de impressão.':'';
  if(err){$('ferr').textContent=err;return;}
  let u=$('f_u').value.trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u;
  const old=editing||{};
  const x={...old,id:old.id||'m'+Date.now(),src:'man',t,g,s:$('f_s').value.trim(),x:$('f_x').value.trim(),i:old.i||'',w,h,cl:Math.max(1,parseInt($('f_cl').value)||1),a:$('f_a').checked?1:0,lc:$('f_lc').value,u,c:'BFS 3D',l:0,d:0,p:0,np:1,mn:h,mx:h,pf:'Manual',criado:old.criado||new Date().toLocaleDateString('pt-BR'),o:old.o??-Date.now()};
  if(imgData.startsWith('data:'))x.idata=imgData;
- if(editing)M=M.map(m=>m.id==x.id?x:m);else M.unshift(x);
+ delete S.ct[x.id];if(editing)M=M.map(m=>m.id==x.id?x:m);else M.unshift(x);
  const was=!!editing;closeForm();refresh();say(was?`"${t}" foi atualizado.`:`"${t}" foi inserido no catálogo.`);
 });
 
@@ -1044,8 +1084,8 @@ $('bak').addEventListener('click',()=>{try{const o=stateObj();delete o.token;del
 $('imp').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;
  try{const o=JSON.parse(await f.text());
   if(!confirm('Importar substitui as escolhas atuais deste painel. Continuar?')){ev.target.value='';return;}
-  const ns={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},gl:{},fx:{},gp:{},cs:{},sk:S.sk||'',cores:''};
-  if(o.v==2){ns.ex=o.ex||{};ns.hid=o.hid||{};ns.lib=o.lib||{};ns.auto=o.auto||{};ns.ok=o.ok||{};ns.pv=o.pv||{};ns.mk=limpaMk(o.mk);ns.mkd=o.mkd||'';ns.mq=o.mq||{};ns.mr=o.mr||{};ns.mp=o.mp||{};ns.mx=o.mx||{};ns.gl=o.gl||{};ns.fx=o.fx||{};ns.gp=o.gp||{};ns.cs=o.cs||{};ns.cores=o.cores||'';M=o.man||[];IMP=o.imp||[];if(o.P)P={...P0,...o.P};}
+  const ns={ex:{},hid:{},lib:{},auto:{},ok:{},pv:{},mk:{},mkd:'',mq:{},mr:{},mp:{},mx:{},gl:{},fx:{},gp:{},cs:{},ct:{},cn:{},sk:S.sk||'',cores:''};
+  if(o.v==2){ns.ex=o.ex||{};ns.hid=o.hid||{};ns.lib=o.lib||{};ns.auto=o.auto||{};ns.ok=o.ok||{};ns.pv=o.pv||{};ns.mk=limpaMk(o.mk);ns.mkd=o.mkd||'';ns.mq=o.mq||{};ns.mr=o.mr||{};ns.mp=o.mp||{};ns.mx=o.mx||{};ns.gl=o.gl||{};ns.fx=o.fx||{};ns.gp=o.gp||{};ns.cs=o.cs||{};ns.ct=o.ct||{};ns.cn=o.cn||{};ns.cores=o.cores||'';M=o.man||[];IMP=o.imp||[];if(o.P)P={...P0,...o.P};}
   else{(o.excluidos||[]).forEach(x=>ns.ex[x.id]=x.em||'importado');(o.ocultos_no_site||[]).forEach(x=>ns.hid[x.id]=1);
    if(Array.isArray(o.itens_manuais))M=o.itens_manuais.map((y,i)=>({id:y.id,src:'man',t:y.nome,g:y.categoria,s:y.subcategoria||'',x:y.descricao||'',i:'',idata:(y.imagem||'').startsWith('data:')?y.imagem:'',w:+y.peso_g||0,h:+y.tempo_s||0,cl:+y.cores||1,a:y.ams?1:0,lc:y.licenca||'Verificar',u:y.link||'',c:'BFS 3D',l:0,d:0,p:0,np:1,mn:+y.tempo_s||0,mx:+y.tempo_s||0,pf:'Manual',criado:y.criado||'',o:-1e13+i}));
    if(o.parametros_preco)P={...P0,...o.parametros_preco};}
@@ -1377,7 +1417,7 @@ async function sincronizarNaEntrada(){
  let r;try{r=await lerRemoto();}catch(e){throw new Error(e&&e.antiga?MSG_ANTIGA:'Não consegui carregar os dados mais novos do GitHub. Tente de novo em instantes.');}
  applyState(r);BASE=JSON.parse(JSON.stringify(stateObj()));ENCSHA=cur;
 }
-function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mp:s.mp||{},mx:s.mx||{},gl:s.gl||{},fx:s.fx||{},gp:s.gp||{},cs:s.cs||{},sk:s.sk||'',cores:s.cores||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};M.sort((a,b)=>a.o-b.o);}
+function applyState(s){TOKEN=s.token||'';S={ex:s.ex||{},hid:s.hid||{},lib:s.lib||{},auto:s.auto||{},ok:s.ok||{},pv:s.pv||{},mk:limpaMk(s.mk),mkd:s.mkd||'',mq:s.mq||{},mr:s.mr||{},mp:s.mp||{},mx:s.mx||{},gl:s.gl||{},fx:s.fx||{},gp:s.gp||{},cs:s.cs||{},ct:s.ct||{},cn:s.cn||{},sk:s.sk||'',cores:s.cores||''};M=s.man||[];IMP=s.imp||[];P={...P0,...(s.P||{})};M.sort((a,b)=>a.o-b.o);}
 function abrir(){$('gate').hidden=true;$('app').hidden=false;[0,250,800,2000,5000].forEach(ms=>setTimeout(limpaAuto,ms));drawCfg();fromHash();stats();drawChips();draw();if(PEND||location.hash=='#importar'){abrirImp();if(PEND)mostrarImport(PEND);}else if(PENDMK||location.hash=='#mercado'){abrirMk();if(PENDMK)aplicarMk(PENDMK);}}
 async function boot(){
  try{ENC=await loadEnc();}catch(_){gmsg.textContent='Não consegui verificar o acesso agora. Confira a internet e recarregue a página.';return;}
