@@ -289,6 +289,19 @@ footer{padding:24px 20px 40px;color:var(--mut);font-size:13px}
 /* os números do rodapé do cartão usam a mesma classe (.ft) dos quadros de fotos: aqui voltam a ser uma linha */
 .card .bd .ft{display:flex;flex-direction:row;overflow:visible;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding-top:9px;margin-top:4px}
 .ds{overflow-wrap:anywhere}
+/* janela Fotos: quadros todos do mesmo tamanho (o corte 4:3 é o mesmo do cartão da vitrine) e botões separados */
+#fot_g,.prs .fgal{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));align-items:stretch}
+#fot_g .ft,.prs .ft{flex-wrap:nowrap;gap:0;padding:0;font-size:14px}
+#fot_g .ft a,.prs .ft a{position:relative;flex:none;overflow:hidden;aspect-ratio:4/3}
+#fot_g .ft img,.prs .ft img{position:absolute;inset:0;width:100%;height:100%}
+.fbt{display:flex;flex-direction:column;gap:8px;padding:10px;margin-top:auto}
+.ft .fbt button{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 8px;line-height:1.2}
+.ft .fbt .fex{color:light-dark(#b42318,#ff8a7d);border-color:light-dark(#f2c4bf,#5a2622)}
+.ft .fbt .fex:hover:not(:disabled){background:light-dark(#fdecea,#3a1d1a)}
+.ft .fbt .fex svg{width:17px;height:17px;flex:none}
+.ft .fbt .fca{opacity:1;color:var(--mut);border-color:transparent;cursor:default}
+.ft.cap{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+@media(max-width:560px){#fot_g,.prs .fgal{grid-template-columns:1fr 1fr;gap:10px}.fbt{padding:8px}}
 /* ===== topo organizado: menu de ações, filtros recolhidos e avisos em uma linha ===== */
 .tb .qf{margin:0}.tb select{flex:0 1 auto;max-width:100%}.tb #q{flex:1 1 260px}
 .mnw{position:relative;flex:none}
@@ -679,7 +692,7 @@ const gPend=x=>!!(S.gp&&S.gp[x.id])&&galeria(x).length>1;
 const naVit=x=>shopVis(x)||consulteVis(x);   /* aparece na vitrine: com preço ou como Consulte */
 const fRev=x=>gPend(x)&&naVit(x);
 const capaFoto=x=>{const g=fotosOk(x);return galeria(x).length>1&&!gPend(x)&&g.length?furl(g[0],480):'';};
-const fotBtn=x=>{const g=galeria(x);if(g.length<2)return '';const o=fotosOk(x).length,v=naVit(x),p=gPend(x)&&v;return `<button type="button"${p?' class="fp"':''} data-act="fot" data-id="${e(x.id)}" title="${p?'Fotos novas: revise, exclua as que não quiser e publique para elas irem para a vitrine':v?'Ver e excluir fotos deste modelo antes de ir para a vitrine':'Ver e excluir fotos deste modelo. Ele não está na vitrine agora; as fotos ficam guardadas até ele ir para lá'}">${p?'Revisar fotos':'Fotos'} (${o==g.length?g.length:o+'/'+g.length})</button>`;};
+const fotBtn=x=>{const g=galeria(x);if(g.length<2)return '';const o=fotosOk(x).length,v=naVit(x),p=gPend(x)&&v;return `<button type="button"${p?' class="fp"':''} data-act="fot" data-id="${e(x.id)}" title="${p?'Fotos novas: escolha a capa, exclua as que não quiser e publique para elas irem para a vitrine':v?'Escolher a foto de capa e excluir as que não quiser na vitrine':'Escolher a foto de capa e excluir fotos deste modelo. Ele não está na vitrine agora; as fotos ficam guardadas até ele ir para lá'}">${p?'Revisar fotos':'Fotos e capa'} (${o==g.length?g.length:o+'/'+g.length})</button>`;};
 const shopItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:catDe(x),x:x.x||'',w:x.w,cl:x.cl,h:x.h,d:x.d||0,pr:price(x),u:x.u||'',i:capaFoto(x)||x.i||''};const g=fotosOk(x);if(galeria(x).length>1&&!gPend(x)&&g.length>1)o.ims=g;const sb=subDe(x);if(sb)o.sb=sb;return o;};
 const consultaItem=x=>{const o={id:x.id,t:x.t,c:x.src=='man'?'':x.c,lic:(S.lib[x.id]&&!baseOk(x))?'Comercial adquirida':x.lc,g:catDe(x),u:x.u||'',i:x.i||''};if(consulteVis(x)){o.v=1;o.d=x.d||0;const g=fotosOk(x);if(galeria(x).length>1&&!gPend(x)&&g.length){o.i=capaFoto(x);if(g.length>1)o.ims=g;}const sb=subDe(x);if(sb)o.sb=sb;}return o;};
 /* cores que a pessoa pode escolher: texto separado por vírgula; vazio = lista padrão da vitrine */
@@ -1419,18 +1432,19 @@ document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&!impm.hidden)impm.
 /* ===== fotos do modelo: excluir e restaurar antes de ir para a vitrine ===== */
 let FOTID=null;
 const fotm=$('fotm');
+const LIXO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
 function drawFot(){
  const x=ALL().find(d=>d.id==FOTID);if(!x){fotm.hidden=true;return;}
  const g=galeria(x),f=fotosFora(x),ok=fotosOk(x);
  $('fot_t').textContent=x.t;
  const pend=gPend(x),vit=naVit(x),rev=pend&&vit;
  const fs=$('fot_s');fs.classList.toggle('fot-n',rev);
- if(rev)fs.innerHTML=`<b>Estas fotos ainda não estão na vitrine.</b> Exclua as que não quiser e clique em <b>Publicar estas fotos</b>. ${ok.length} de ${g.length} serão publicadas; a primeira é a capa. Excluir não apaga nada no site de origem e dá para restaurar.`;
- else if(!vit)fs.textContent=`Este modelo não está na vitrine agora (${[isHid(x)?'está oculto':'',licOk(x)?'':'sem licença de venda'].filter(Boolean).join(' e ')}). ${ok.length} de ${g.length} fotos ficam guardadas; a primeira é a capa. Você já pode excluir as que não quiser${pend?'. Elas só vão para a vitrine quando o modelo estiver nela e você publicar as fotos':''}. Nada é apagado no site de origem e dá para restaurar.`;
- else fs.textContent=`${ok.length} de ${g.length} fotos vão para a vitrine; a primeira é a capa. Excluir só tira a foto da sua vitrine, nada é apagado no site de origem, e dá para restaurar.`;
+ if(rev)fs.innerHTML=`<b>Estas fotos ainda não estão na vitrine.</b> Exclua as que não quiser e clique em <b>Publicar estas fotos</b>. ${ok.length} de ${g.length} serão publicadas; a primeira é a capa. Excluir não apaga nada no site de origem e dá para restaurar. Para trocar a capa, clique em <b>Usar como capa</b> na foto que preferir.`;
+ else if(!vit)fs.textContent=`Este modelo não está na vitrine agora (${[isHid(x)?'está oculto':'',licOk(x)?'':'sem licença de venda'].filter(Boolean).join(' e ')}). ${ok.length} de ${g.length} fotos ficam guardadas; a primeira é a capa. Você já pode excluir as que não quiser${pend?'. Elas só vão para a vitrine quando o modelo estiver nela e você publicar as fotos':''}. Nada é apagado no site de origem e dá para restaurar. Para trocar a capa, clique em Usar como capa na foto que preferir.`;
+ else fs.textContent=`${ok.length} de ${g.length} fotos vão para a vitrine; a primeira é a capa. Excluir só tira a foto da sua vitrine, nada é apagado no site de origem, e dá para restaurar. Para trocar a capa, clique em Usar como capa na foto que preferir.`;
  $('fot_pub').hidden=!rev;$('fot_nx').hidden=!(rev&&proxFotos(x));$('fot_can').classList.toggle('pri',!rev);
  $('fot_g').innerHTML=g.map((k,i)=>{const fora=f.includes(k),capa=!fora&&ok[0]===k;
-  return `<figure class="ft${fora?' x':''}"><a href="${e(furl(k,1200))}" target="_blank" rel="noopener" aria-label="Abrir a foto ${i+1} em tamanho maior"><img loading="lazy" src="${e(furl(k,320))}" alt="Foto ${i+1} de ${g.length}" referrerpolicy="no-referrer"></a>${capa?'<span class="cv">Capa</span>':''}${fora?'<span class="cv ex">Excluída</span>':''}<button type="button" data-i="${i}" data-a="${fora?'r':'x'}"${!fora&&ok.length<2?' disabled title="Deixe pelo menos uma foto"':''}>${fora?'Restaurar':'Excluir'}</button></figure>`;}).join('');
+  return `<figure class="ft${fora?' x':capa?' cap':''}"><a href="${e(furl(k,1200))}" target="_blank" rel="noopener" aria-label="Abrir a foto ${i+1} em tamanho maior"><img loading="lazy" src="${e(furl(k,320))}" alt="Foto ${i+1} de ${g.length}" referrerpolicy="no-referrer"></a>${capa?'<span class="cv">Capa</span>':''}${fora?'<span class="cv ex">Excluída</span>':''}<div class="fbt">${fora?'':capa?'<button type="button" class="fca" disabled>É a capa</button>':`<button type="button" data-i="${i}" data-a="c" aria-label="Usar a foto ${i+1} como capa">Usar como capa</button>`}<button type="button"${fora?'':' class="fex"'} data-i="${i}" data-a="${fora?'r':'x'}" aria-label="${fora?'Restaurar':'Excluir'} a foto ${i+1}"${!fora&&ok.length<2?' disabled title="Deixe pelo menos uma foto"':''}>${fora?'Restaurar':LIXO+'Excluir'}</button></div></figure>`;}).join('');
 }
 function abrirFotos(x){FOTID=x.id;drawFot();fotm.hidden=false;const b=$('fot_pub').hidden?$('fot_can'):$('fot_pub');b.focus();}
 /* próximo modelo com fotos retidas (depois deste na lista; se não houver, volta ao primeiro) */
@@ -1445,8 +1459,13 @@ function trocaFoto(k,fora){const id=FOTID,antes=S.fx[id]?[...S.fx[id]]:null;
  const cur=new Set(S.fx[id]||[]);if(fora)cur.add(k);else cur.delete(k);
  if(cur.size)S.fx[id]=[...cur];else delete S.fx[id];
  return antes;}
+/* escolher a capa: a foto vai para o começo da galeria (a primeira mantida é a capa); as outras continuam na mesma ordem */
+function usarCapa(x,k){const id=x.id,antes=S.gl[id],nome=gPend(x)?(naVit(x)?'Capa escolhida. Ela vai para a vitrine quando você publicar as fotos.':'Capa escolhida e guardada. Ela só aparece depois que você publicar as fotos com o modelo na vitrine.'):naVit(x)?'Capa trocada. A vitrine atualiza em cerca de 1 minuto.':'Capa escolhida e guardada. Ela aparece quando o modelo estiver na vitrine.';
+ S.gl[id]=[k,...antes.filter(u=>u!==k)];refresh();drawFot();fotm.scrollTop=0;
+ say(nome,()=>{S.gl[id]=antes;refresh();if(!fotm.hidden)drawFot();});}
 $('fot_g').addEventListener('click',ev=>{const b=ev.target.closest('button[data-i]');if(!b||b.disabled)return;
  const x=ALL().find(d=>d.id==FOTID);if(!x)return;const k=galeria(x)[+b.dataset.i];if(!k)return;
+ if(b.dataset.a=='c'){usarCapa(x,k);return;}
  const fora=b.dataset.a=='x';
  if(fora&&fotosOk(x).length<2)return;
  const antes=trocaFoto(k,fora);refresh();drawFot();
@@ -1471,7 +1490,7 @@ const prsLer=async()=>{const r=await fetch(GH+'personalizados.json?ref='+BR+'&t=
 const prsNorm=j=>Object.fromEntries(PSL.map(([k])=>{const r=j[k]||{};return[k,{fotos:(Array.isArray(r.fotos)?r.fotos:[]).filter(u=>/^img\/pers\/[\w-]+\.jpg$/.test(u)),ilus:r.ilus!==false}];}));
 function drawPrs(){
  $('prs_pub').disabled=PRSB||!prsMudou();
- $('prs_l').innerHTML=PRS?PSL.map(([k,t])=>{const L=PRS[k].fotos;return `<section class="prs" data-k="${k}"><h3>${t}</h3>${L.length?`<div class="fgal">${L.map((u,i)=>`<figure class="ft"><a><img src="${e(u.startsWith('data:')?u:'https://raw.githubusercontent.com/'+REPO+'/'+BR+'/'+u)}" alt="Foto ${i+1} de ${L.length}" style="object-fit:contain"></a>${i?'':'<span class="cv">Capa</span>'}${i?`<button type="button" data-pa="capa" data-i="${i}">Tornar capa</button>`:''}<button type="button" data-pa="x" data-i="${i}">Excluir</button></figure>`).join('')}</div>`:'<p class="cn2">Sem fotos: a vitrine mostra o desenho.</p>'}
+ $('prs_l').innerHTML=PRS?PSL.map(([k,t])=>{const L=PRS[k].fotos;return `<section class="prs" data-k="${k}"><h3>${t}</h3>${L.length?`<div class="fgal">${L.map((u,i)=>`<figure class="ft${i?'':' cap'}"><a><img src="${e(u.startsWith('data:')?u:'https://raw.githubusercontent.com/'+REPO+'/'+BR+'/'+u)}" alt="Foto ${i+1} de ${L.length}" style="object-fit:contain"></a>${i?'':'<span class="cv">Capa</span>'}<div class="fbt">${i?`<button type="button" data-pa="capa" data-i="${i}">Usar como capa</button>`:'<button type="button" class="fca" disabled>É a capa</button>'}<button type="button" class="fex" data-pa="x" data-i="${i}">${LIXO}Excluir</button></div></figure>`).join('')}</div>`:'<p class="cn2">Sem fotos: a vitrine mostra o desenho.</p>'}
 <label class="bm">Adicionar fotos<input type="file" accept="image/*" multiple data-pf="1"></label>${L.length?`<label class="ck" style="margin-top:8px"><input type="checkbox" data-pi="1"${PRS[k].ilus?' checked':''}> Mostrar a etiqueta "Imagem ilustrativa" (desmarque se as fotos são de peças feitas por você)</label>`:''}</section>`;}).join(''):'';
 }
 async function abrirPrs(){
