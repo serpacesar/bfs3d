@@ -2,6 +2,580 @@
 "v": 1,
 "em": "2026-12-28",
 "itens": {
+"616ff86c0bfa2e82df7f7623": {
+"tp": "titulo",
+"m": "O título é só \"drill\", em inglês.",
+"o": "É um suporte de bancada para minifuradeira, em 10 partes (1.029 g). Sugestão de título: \"Suporte para minifuradeira\".",
+"k": "747e0577"
+},
+"61f427b5354bf56626573327": {
+"tp": "qtd",
+"m": "O peso conta duas versões do suporte.",
+"o": "O perfil (165 g) traz 1 par fechado e 1 par aberto. Outros perfis, com um par só, pesam cerca de 120 g.",
+"s": "1 par de suportes\nHá a versão fechada e a aberta. Diga qual você quer ao fazer o pedido. O notebook não acompanha.",
+"k": "b6e429f4"
+},
+"620b65006795ab36aaa1d8df": {
+"tp": "qtd",
+"m": "O anúncio diz 1 lagarto, mas o peso cobre 2.",
+"o": "O perfil (28 g) traz o lagarto reto e o enrolado. Um sozinho pesa cerca de 14 g.",
+"k": "9d2ce1dc"
+},
+"64e63e1e47473cf600386bbe": {
+"tp": "qtd",
+"m": "O anúncio diz 1 tambor, mas o peso cobre 2.",
+"o": "O perfil (30 g) traz 1 tambor fechado e 1 aberto com tampa.",
+"s": "2 tambores\n1 fechado e 1 aberto com tampa. A foto mostra mais unidades só como exemplo.",
+"k": "800c213d"
+},
+"65915c114cef50171fe3334d": {
+"tp": "titulo",
+"m": "O título fala em duas cobras, mas o preço cobre 1.",
+"o": "O perfil (93 g) traz só a cascavel e o chocalho. A outra cobra está em outro perfil.",
+"k": "b9957dc3"
+},
+"65e020f931e3b3484b3782af": {
+"tp": "titulo",
+"m": "O título está no plural, mas o preço cobre 1 vaso.",
+"o": "O perfil tem 141 g. O conjunto completo da foto pesa cerca de 900 g.",
+"k": "94bb8b85"
+},
+"66285a5a7cfe69c64d0e31fb": {
+"tp": "qtd",
+"m": "Não ficou claro quantas gavetas o preço cobre.",
+"o": "O perfil (303 g) traz 4 partes em 2 chapas. Outros perfis de 1 chapa pesam 208 e 191 g, e o conjunto da foto passa de 1 kg.",
+"k": "1bf67e06"
+},
+"665c2a94c6a6840e0ba89486": {
+"tp": "conteudo",
+"m": "O peso cobre só a base, e o anúncio promete a cúpula também.",
+"o": "O perfil se chama \"LAMP BODY\" (379 g). As cúpulas são perfis à parte, de 32 a 50 g cada, e ainda há o encaixe.",
+"k": "8d1c4f6b"
+},
+"670169c3c42fe1d59f3db2f1": {
+"tp": "qtd",
+"m": "O anúncio diz 1 suporte, mas o peso cobre 4.",
+"o": "O perfil (327 g) traz 4 caveiras, uma para cada tipo de controle.",
+"s": "1 suporte de caveira\nHá modelos para controles diferentes. Diga qual é o seu ao fazer o pedido. O controle não acompanha.",
+"k": "35a1e85c"
+},
+"67c3210cf6f79e05890dc118": {
+"tp": "qtd",
+"m": "O anúncio diz 1 nunchaku, mas o peso cobre 3.",
+"o": "O perfil (99 g) traz 3 modelos (espiral, recartilhado e quadriculado) e tampas extras.",
+"s": "1 nunchaku\nHá 3 texturas. Diga qual você quer ao fazer o pedido.",
+"k": "4741a7dd"
+},
+"6813e3c0bf737a7e52c79abc": {
+"tp": "qtd",
+"m": "O anúncio diz 1 boneco, mas o peso cobre 2.",
+"o": "O perfil (27 g) traz as peças de 2 Enderman: um com joelhos articulados e outro sem.",
+"k": "027a2075"
+},
+"681891f8bf737a7e52edd9d6": {
+"tp": "qtd",
+"m": "O anúncio diz 1 píton, mas o peso cobre 2.",
+"o": "O perfil (54 g) traz a versão com escamas e a lisa.",
+"k": "23d722b8"
+},
+"685673960731412304490b5a": {
+"tp": "qtd",
+"m": "O anúncio diz 1 vaso, mas o peso cobre 2.",
+"o": "O perfil (87 g) traz um vaso de 16 cm e um de 18 cm, os dois da foto.",
+"s": "Conjunto com 2 vasos\nUm de 16 cm e um de 18 cm.",
+"k": "0c46d852"
+},
+"686a645e7e1047767c1423b7": {
+"tp": "conteudo",
+"m": "O preço não inclui a maleta que a foto e a descrição mostram.",
+"o": "O arquivo (400 g) traz só 8 encaixes para bits, de tamanhos diferentes. A maleta é outro modelo do mesmo criador.",
+"k": "26edbdb4"
+},
+"68761d31f9c4c79f63e026f2": {
+"tp": "qtd",
+"m": "O anúncio diz 1 tubarão, mas o arquivo parece trazer 2.",
+"o": "O perfil (39 g) tem 3 partes, e a imagem mostra 2 tubarões na mesma chapa.",
+"k": "a01a0043"
+},
+"6883d6dca85d7a6a0cf58b1e": {
+"tp": "qtd",
+"m": "O anúncio diz 1, mas o peso cobre 7.",
+"o": "O perfil (288 g) traz 7 cobras, uma por chapa. Uma sozinha pesa cerca de 42 g. A R$ 79,90, o preço pode estar alto para 1.",
+"k": "20d29700"
+},
+"68893dccf08bd9ed445d5347": {
+"tp": "qtd",
+"m": "O anúncio diz 1 dragão, mas o peso parece cobrir 2.",
+"o": "O perfil (662 g) tem 2 chapas com 1 dragão cada. Os outros perfis, de 1 chapa, pesam de 223 a 300 g.",
+"k": "832ecf42"
+},
+"68a4cc346019a6ddc7bfbcbc": {
+"tp": "conteudo",
+"m": "O cliente escolhe o tamanho, mas o preço é o da menor.",
+"o": "O perfil (8 g) é o da cobra curta. As maiores pesam de 13 a 28 g.",
+"k": "2f21721f"
+},
+"68aab7926019a6ddc7f6dd3a": {
+"tp": "qtd",
+"m": "O peso cobre 1 ornitorrinco e mais 1 chaveiro.",
+"o": "O perfil (143 g) traz o ornitorrinco e a versão chaveiro, em 2 chapas.",
+"k": "c9af75f9"
+},
+"68b41f9e89205ae179c5f8ad": {
+"tp": "conteudo",
+"m": "O peso pode não incluir a base de areia da foto.",
+"o": "O perfil (174 g) traz só o corpo do caranguejo. Os olhos e a base estão em outros perfis.",
+"k": "bb2e4458"
+},
+"68e25e8eaaaa058eab5e2382": {
+"tp": "conteudo",
+"m": "O tamanho da descrição não bate com o do peso.",
+"o": "O perfil de 14 g é a versão a 50%. O cubo de 11,1 cm que a descrição promete pesa cerca de 81 g.",
+"k": "27b8f6fa"
+},
+"68f8d0142f05b9e979fa494c": {
+"tp": "qtd",
+"m": "O anúncio diz 1 dragão, mas o peso cobre 2.",
+"o": "O perfil (220 g) traz o dragão grande e o médio, os dois da foto.",
+"k": "b22e4308"
+},
+"6921f15c9ede8e22c7eae30e": {
+"tp": "qtd",
+"m": "O anúncio diz 1 cachorro, mas o peso cobre 2.",
+"o": "A imagem do arquivo (177 g) mostra 4 metades: 2 cachorros, um claro e um escuro.",
+"k": "a6ae3526"
+},
+"69233d069ede8e22c7fa4838": {
+"tp": "conteudo",
+"m": "O peso não cobre o jogo completo de xadrez.",
+"o": "O perfil (193 g) traz 1 peça de cada tipo e um quarto do tabuleiro. O jogo inteiro precisa de várias impressões.",
+"k": "bb57c654"
+},
+"6929b10cbab99c261cd308d4": {
+"tp": "qtd",
+"m": "O anúncio diz 1 vaso, mas o peso cobre 4.",
+"o": "O perfil (913 g) traz 4 vasos, um por chapa.",
+"k": "c8a1e62b"
+},
+"6929fcc6bab99c261cd7b774": {
+"tp": "qtd",
+"m": "O anúncio diz 1 vaso, mas o peso cobre 5.",
+"o": "O perfil (431 g) traz 5 chapas com 1 vaso cada. O de 15 cm pesa 27 g.",
+"k": "cff28654"
+},
+"692b5bfbfcb17cb158461c29": {
+"tp": "qtd",
+"m": "O peso cobre todos os painéis, e o anúncio entrega 1 modelo.",
+"o": "O perfil \"All Files\" (330 g) traz o suporte, 6 painéis, 3 encaixes flexíveis e o organizador.",
+"k": "12f1865d"
+},
+"69318490c00db622f3317ebb": {
+"tp": "qtd",
+"m": "O anúncio diz 1 lagarto, mas o peso parece cobrir 2.",
+"o": "O perfil (113 g) traz 2 lagartos, em 2 chapas.",
+"k": "95ef2be1"
+},
+"6948107bbab75d5bfdaeb7f5": {
+"tp": "qtd",
+"m": "O anúncio diz 1 pote, mas o peso cobre 2.",
+"o": "O perfil (218 g) traz 2 potes com tampa, o grande e o pequeno da foto.",
+"s": "Conjunto com 2 potes com tampa\nUm grande e um pequeno.",
+"k": "57bc13d5"
+},
+"698b7678b0e7f9130304f082": {
+"tp": "qtd",
+"m": "O peso pode contar o dente duas vezes.",
+"o": "O perfil (256 g) traz 3 chapas com partes para colar, e a página fala também em um modelo inteiro.",
+"k": "5670be57"
+},
+"69a43656bb1972ee3f3712b5": {
+"tp": "qtd",
+"m": "O anúncio diz 1 gancho, mas o peso cobre 2.",
+"o": "O perfil (54 g) tem 2 chapas, cada uma com as 3 partes de um gancho.",
+"k": "5a0f57cf"
+},
+"69a748067666bb3e94c9ae17": {
+"tp": "qtd",
+"m": "O anúncio diz 1 dragão, mas o peso cobre 4.",
+"o": "O perfil (240 g) traz 4 dragões, um por chapa. Um sozinho pesa cerca de 60 g.",
+"k": "9318df55"
+},
+"69abc9bddae8b5bf224b3f5a": {
+"tp": "conteudo",
+"m": "O peso é de só 1 g para um anúncio de R$ 24,90.",
+"o": "O arquivo está em tamanho mínimo. Confirme o tamanho que você quer vender.",
+"k": "15c18762"
+},
+"69b0f3fb166c9aed9220701a": {
+"tp": "conteudo",
+"m": "O arquivo traz mais do que o anúncio diz.",
+"o": "O perfil (129 g) tem as 3 tulipas com o vasinho, uma base de madeira e um regadorzinho.",
+"s": "1 vasinho com 3 tulipas\nA base e o regador em miniatura acompanham.",
+"k": "66cb2e5d"
+},
+"69bc28cdc7966e27df40cf3e": {
+"tp": "conteudo",
+"m": "O robô precisa de motor e parafusos, que não são impressos.",
+"o": "O criador pede um motor de 5 V, 4 parafusos e a parte elétrica. Confirme se você fornece ou se é só decorativo.",
+"k": "497cac79"
+},
+"69cbf6f3c9480193cea02259": {
+"tp": "qtd",
+"m": "O anúncio diz 1 pinguim, mas o peso cobre 3.",
+"o": "O perfil (52 g) traz 3 pinguins na mesma chapa, cerca de 17 g cada.",
+"k": "062628ca"
+},
+"69cebd36386f137a5eb66ba9": {
+"tp": "qtd",
+"m": "O preço parece ser de 2 peças grandes, e não de 1 chaveiro.",
+"o": "O perfil (282 g) traz 2 modelos em 2 chapas. O perfil simples, de 1 chaveiro, pesa 11 g.",
+"k": "84905562"
+},
+"6a0966bfd06a4787b7850fef": {
+"tp": "qtd",
+"m": "O anúncio diz 1 panda-vermelho, mas o peso cobre 3.",
+"o": "O perfil (445 g) traz 3 pandas em 3 chapas. Há perfil de 1 unidade com 18 g.",
+"k": "90eccb09"
+},
+"6a18577376a7e500235d3776": {
+"tp": "conteudo",
+"m": "O peso é da versão mini.",
+"o": "O perfil \"mini size\" tem 3 g. Os outros tamanhos pesam 6 e 16 g. Confirme qual você quer vender.",
+"k": "347b9d7b"
+},
+"6a228a6c0d3acdfa262202c9": {
+"tp": "qtd",
+"m": "O anúncio diz 1 golfinho, mas o peso cobre 2.",
+"o": "O perfil (47 g) traz 2 golfinhos, um por chapa.",
+"k": "c8d55987"
+},
+"6a318e73edc74a63312b3c78": {
+"tp": "qtd",
+"m": "O anúncio diz 1 lobinho, mas o peso cobre 10.",
+"o": "O perfil (709 g) traz 10 lobinhos em 4 chapas. Há perfil de 1 unidade com 15 g.",
+"k": "4a5df7c0"
+},
+"6a4ac876d8f1463f384f63c6": {
+"tp": "qtd",
+"m": "O anúncio diz 1 cobra, mas o peso parece cobrir 2.",
+"o": "O perfil (146 g) traz 2 cobras montadas, uma por chapa.",
+"k": "a71a9278"
+},
+"6a522b7034f979d35f0ddd2a": {
+"tp": "titulo",
+"m": "O título está em espanhol e não diz qual é a peça.",
+"o": "A peça é um dragão preto de asas abertas (81 g). Sugestão: \"Dragão preto de asas abertas (personagem)\".",
+"k": "a41dc6a5"
+},
+"6a54b793bb4919bd39ac3956": {
+"tp": "titulo",
+"m": "O título \"SABRE\" não diz que a peça é um crânio.",
+"o": "É um crânio de dente-de-sabre com mandíbula móvel (202 g). Já ajustei \"O que você recebe\".",
+"k": "44b20ff8"
+},
+"6a577dab7282b211a1cdb70d": {
+"tp": "conteudo",
+"m": "Os ímãs não são impressos.",
+"o": "O criador pede 8 ímãs de 4 × 2 mm. Confirme se você fornece.",
+"s": "1 dragão em 5 partes\nPara montar em superfície de metal. Os ímãs são combinados pelo WhatsApp.",
+"k": "d8967e94"
+},
+"6a647c13e7c56560f06b0968": {
+"tp": "qtd",
+"m": "O anúncio diz 1 espinossauro, mas o peso cobre 2.",
+"o": "O perfil (130 g) traz 2: um de uma cor e outro colorido, um por chapa.",
+"k": "510116eb"
+},
+"6a93c6a0239afa5e8043ebf0": {
+"tp": "qtd",
+"m": "O anúncio diz 1 polvo, mas o peso cobre muito mais.",
+"o": "O perfil (2.821 g) traz 6 cabeças e 5 versões de tentáculos, para escolher. O cliente leva 1 cabeça com 1 jogo de tentáculos.",
+"k": "dfebf391"
+},
+"6a97755acf7248d88b306961": {
+"tp": "qtd",
+"m": "O anúncio diz 1 peça, mas o peso cobre as 9.",
+"o": "O perfil (42 g) traz os 9 modelos juntos, cerca de 5 g cada.",
+"s": "Conjunto com 9 peças decorativas\nUma de cada modelo da foto.",
+"k": "03bae878"
+},
+"6aa6d40b47e36c784a8b8468": {
+"tp": "qtd",
+"m": "O anúncio diz 1 unidade, mas o peso cobre 4 animais.",
+"o": "O perfil (51 g) traz dragão-de-komodo, crocodilo, iguana e lagartixa.",
+"s": "Conjunto com 4 répteis\nDragão-de-komodo, crocodilo, iguana e lagartixa, um de cada.",
+"k": "4a92567c"
+},
+"6aab83d076fc4d8eeaf53fd6": {
+"tp": "qtd",
+"m": "O anúncio diz 1 chaveiro, mas o peso cobre 4 dragões.",
+"o": "O perfil (451 g) traz 4 dragões em 4 chapas. O título também leva a palavra \"GRÁTIS\".",
+"k": "0485e8ce"
+},
+"6aadd70276fc4d8eea1281dc": {
+"tp": "qtd",
+"m": "O anúncio diz 1 baleia, mas o peso cobre 6.",
+"o": "O perfil (441 g) traz 6 baleias em 4 chapas.",
+"k": "755fc311"
+},
+"6ab939dbf5ed98d327bc4273": {
+"tp": "titulo",
+"m": "O título está em turco.",
+"o": "A peça é uma cobra articulada (36 g). Sugestão de título: \"Cobra articulada flexível\".",
+"k": "a5e28721"
+},
+"6abaeeebfaee9c1a19eb63c4": {
+"tp": "titulo",
+"m": "O título diz \"GIGANTE\", mas o peso é de 32 g.",
+"o": "A foto mostra 3 tamanhos, e o preço cobre um dragão de 32 g. Confirme o tamanho.",
+"k": "1d2b2427"
+},
+"6ac0f160f5ed98d327328e41": {
+"tp": "qtd",
+"m": "O anúncio não diz quantos carrinhos cabem.",
+"o": "O perfil (690 g) traz 5 colunas: 2 de 6 nichos, 2 de 5 e 1 de 7. São 29 nichos.",
+"s": "1 expositor com 29 nichos\nSão 5 módulos para fixar na parede. Os carrinhos não acompanham.",
+"k": "cfaf59c3"
+},
+"6ac51562faee9c1a197b689f": {
+"tp": "conteudo",
+"m": "O cliente escolhe o tamanho, mas o preço é o do vaso menor.",
+"o": "O perfil \"smaller\" (401 g) é o de 17,6 cm de altura. O de 25 cm é outro perfil, com 695 g.",
+"k": "6ba33a53"
+},
+"6ac7af4cfaee9c1a199c3feb": {
+"tp": "qtd",
+"m": "O anúncio promete 3 peças, mas o peso cobre só o vaso.",
+"o": "O perfil (425 g) traz 1 objeto, o vaso. Os 2 porta-velas são arquivos à parte.",
+"k": "cd0c3944"
+},
+"6aca845d8a85cf05f9c47f31": {
+"tp": "conteudo",
+"m": "O peso é de só 1 g.",
+"o": "É uma cobra minúscula. Confirme o tamanho que você quer vender.",
+"k": "1a2d9ef9"
+},
+"6acc7ae08a85cf05f9e16fac": {
+"tp": "conteudo",
+"m": "Os olhos podem não ser impressos.",
+"o": "O modelo foi feito para olhos de vidro de 8 mm. Confirme se você fornece.",
+"k": "d13bb162"
+},
+"6ad385a66418247fd732a23b": {
+"tp": "conteudo",
+"m": "O peso é de só 2 g.",
+"o": "É uma peça minúscula. Confirme o tamanho que você quer vender.",
+"k": "9e32622d"
+},
+"6adf59abc057d81b963752fa": {
+"tp": "qtd",
+"m": "O peso parece contar mais de uma versão do panda.",
+"o": "O perfil (374 g) tem 4 chapas e 3 corpos de panda, além de cabeça e pernas.",
+"k": "86def3a3"
+},
+"6ae39bcdea9180a70f11c8bf": {
+"tp": "qtd",
+"m": "O anúncio diz 1 suporte, mas o peso cobre 3.",
+"o": "O perfil (28 g) traz a rena, a árvore e o Papai Noel, um de cada.",
+"s": "Conjunto com 3 suportes\nA árvore, a rena e o Papai Noel. As fotos não acompanham.",
+"k": "421434d6"
+},
+"6ae70f7a9ec5138bb62b536a": {
+"tp": "titulo",
+"m": "O título não diz o que é a peça.",
+"o": "É um enfeite redondo recortado, para árvore ou janela (41 g). Sugestão: \"Enfeite de Natal redondo com cena de inverno\".",
+"k": "d5d676ca"
+},
+"6afb37c8b9f4236a833f520d": {
+"tp": "conteudo",
+"m": "A foto mostra dezenas de animais, e o anúncio é de 1 baleia.",
+"o": "O arquivo (90 g) tem 4 partes, sem imagem que mostre a montagem. O ideal é trocar a foto.",
+"s": "1 baleia\nOs outros animais da foto não acompanham.",
+"k": "5e5f0423"
+},
+"6afdc435eb74b79c199afd1d": {
+"tp": "qtd",
+"m": "O anúncio diz 1, mas o peso cobre 2.",
+"o": "O perfil (994 g) traz a versão com bigodes e a sem bigodes, uma por chapa.",
+"s": "1 dragão-marinho\nHá a versão com bigodes e a sem. Diga qual você quer ao fazer o pedido.",
+"k": "77cdb6ac"
+},
+"6afe2268d103b68f8162ec57": {
+"tp": "titulo",
+"m": "O título está em inglês e parece nome de arquivo.",
+"o": "É um dragão-serpente fino e articulado, de 500 cm segundo o criador (165 g). Sugestão: \"Dragão-serpente articulado de 5 metros\".",
+"k": "64e79a83"
+},
+"6afe6933eb74b79c199f5a3d": {
+"tp": "conteudo",
+"m": "A foto principal é a tela do programa de impressão.",
+"o": "A página fala em um trio de Papais Noéis; o perfil (27 g) é de 1. O ideal é trocar a foto.",
+"k": "92f9db3b"
+},
+"6b059e132ed4c3d621a1e399": {
+"tp": "qtd",
+"m": "O anúncio diz 9 enfeites, mas o arquivo traz 11.",
+"o": "A foto e a página mostram 9, o título original diz \"set of 5\", e o perfil (82 g) tem 11 objetos.",
+"k": "9090a53b"
+},
+"6b0988e3fa717407415ddf99": {
+"tp": "qtd",
+"m": "O anúncio diz 1 canguru, mas o peso cobre 2.",
+"o": "O perfil (154 g) traz a versão lisa e a com textura, uma por chapa.",
+"k": "19732eba"
+},
+"6b0c6a405423948231f3152c": {
+"tp": "conteudo",
+"m": "O gancho dourado da foto não é impresso.",
+"o": "O arquivo (1 g) traz só os 2 anjos. Confirme se você fornece os ganchos.",
+"k": "2e194ba7"
+},
+"6b10f885436647c6b1fdfab2": {
+"tp": "conteudo",
+"m": "Enfeite e clicker têm pesos diferentes.",
+"o": "O preço cobre o clicker (134 g), que ainda precisa de uma tecla mecânica não impressa. A outra versão pesa 182 g.",
+"k": "6d4561ad"
+},
+"6b11a72a7ce50e26010263d1": {
+"tp": "titulo",
+"m": "O título não diz o que é a peça.",
+"o": "É um enfeite em forma de estrela, com casinha e pinheiros, para vela de LED (78 g).",
+"k": "222023bb"
+},
+"6b120116721d116836b15936": {
+"tp": "qtd",
+"m": "O anúncio diz 1 ímã, mas o peso cobre 3 tamanhos.",
+"o": "O perfil (81 g) traz o pequeno, o médio e o grande. Os ímãs de 5 × 2 mm não estão incluídos no arquivo.",
+"k": "a0f02303"
+},
+"6b12af43964df8cc5b2c7c71": {
+"tp": "qtd",
+"m": "O anúncio não diz quantas arvorezinhas vêm.",
+"o": "O perfil (102 g) não informa a quantidade. O perfil simples, de 12 g, indica umas 8. O cordão não é impresso.",
+"k": "dd4bd194"
+},
+"6b159f0496186f475d974d61": {
+"tp": "qtd",
+"m": "O anúncio diz 1 gatinho, mas o peso cobre 9.",
+"o": "O perfil (577 g) traz 9 gatinhos em 3 chapas. O título também leva a palavra \"GRÁTIS\".",
+"k": "17b9275e"
+},
+"6b1669dc553f987c91e27e37": {
+"tp": "titulo",
+"m": "O título diz \"Mamãe Noel\", mas a peça é uma caveira.",
+"o": "É uma caveira de parede com gorro de Natal e brincos (836 g). Sugestão: \"Caveira Mamãe Noel para parede\".",
+"k": "d3ad9fa9"
+},
+"6b19a3dd941555ba5dd0c21a": {
+"tp": "qtd",
+"m": "O anúncio diz 1 vaso, mas o peso cobre 2.",
+"o": "O perfil (109 g) traz os 2 tamanhos da foto, um por chapa.",
+"s": "Conjunto com 2 vasos\nUm grande e um pequeno, como na foto.",
+"k": "a2e588fe"
+},
+"6b19beec65da863375944b71": {
+"tp": "titulo",
+"m": "O título \"Decoração de Casa\" não diz o que é a peça.",
+"o": "É um letreiro HOME em peça única (48 g). Sugestão: \"Letreiro HOME de mesa\".",
+"k": "def07525"
+},
+"6b1d94d75dbc26b498233f17": {
+"tp": "qtd",
+"m": "O peso inclui o molde, que não vai para o cliente.",
+"o": "O perfil (30 g) traz a frente, o verso, a rosca, a presilha e as 2 partes do molde.",
+"k": "2e666c06"
+},
+"69f54b54bd080ef0d33a4cf5": {
+"tp": "titulo",
+"m": "O título diz \"escultura\", mas a peça é um porta-lápis.",
+"o": "O criador descreve um porta-lápis de metal torcido (114 g). Sugestão: \"Porta-lápis torcido\".",
+"k": "1b9102c1"
+},
+"6b08669504a0f1e087736d03": {
+"tp": "titulo",
+"m": "O título está em inglês.",
+"o": "Sugestão de título: \"Baleia-azul articulada\".",
+"k": "ff8b17ab"
+},
+"6aeb4f02dfe325c0693958b9": {
+"tp": "qtd",
+"m": "O anúncio diz 1 pato, mas o peso cobre 2.",
+"o": "O perfil (543 g) traz 2 patos, um por chapa.",
+"k": "58b2bb66"
+},
+"6aeb566bc9d8cb65b1ee24cc": {
+"tp": "qtd",
+"m": "O anúncio diz 1 pato, mas o peso cobre 2.",
+"o": "O perfil (556 g) traz 2 patos, um por chapa.",
+"k": "4c37c243"
+},
+"6aeb57681f10a8375871b022": {
+"tp": "qtd",
+"m": "O anúncio diz 1 pato, mas o peso cobre 2.",
+"o": "O perfil (442 g) traz 2 patos, um por chapa.",
+"k": "6b5e15b4"
+},
+"6aeb5888c9d8cb65b1ee39ad": {
+"tp": "qtd",
+"m": "O anúncio diz 1 pato, mas o peso cobre 2.",
+"o": "O perfil (530 g) traz 2 patos, um por chapa.",
+"k": "1e15385b"
+},
+"6aeb5b0558e9ebd62ea4238c": {
+"tp": "qtd",
+"m": "O anúncio diz 1 pato, mas o peso cobre 2.",
+"o": "O perfil (341 g) traz 2 patos, um por chapa.",
+"k": "aae5bac7"
+},
+"6aeb5bb758e9ebd62ea42ae6": {
+"tp": "qtd",
+"m": "O anúncio diz 1 pato, mas o peso cobre 2.",
+"o": "O perfil (383 g) traz 2 patos, um por chapa.",
+"k": "7d5df338"
+},
+"6aeb6c6e1f10a83758728a7c": {
+"tp": "qtd",
+"m": "O anúncio diz 1 pato, mas o peso cobre 2.",
+"o": "O perfil (652 g) traz 2 patos, um por chapa.",
+"k": "d3ca246a"
+},
+"6aeb6cedc9d8cb65b1ef0f1b": {
+"tp": "qtd",
+"m": "O anúncio diz 1 pato, mas o peso cobre 2.",
+"o": "O perfil (758 g) traz 2 patos, um por chapa.",
+"k": "bc435d31"
+},
+"6aeb5a0e58e9ebd62ea41938": {
+"tp": "qtd",
+"m": "O anúncio diz 1 pato, mas o peso e a foto são de 6.",
+"o": "O perfil (195 g) traz 6 patos de cores e frases diferentes, um por chapa.",
+"s": "Conjunto com 6 patos\nCada um com uma frase diferente.",
+"k": "14a2ef1a"
+},
+"693441cf1d09900e7deb845c": {
+"tp": "origem",
+"m": "Não consegui conferir: a página do modelo não existe mais.",
+"o": "A Creality Cloud responde \"não encontrada\". Sem o arquivo, não dá para confirmar quantidade nem peso.",
+"k": "dadbda95"
+},
+"6aebf0dc58e9ebd62ea99ffc": {
+"tp": "origem",
+"m": "Não consegui conferir: a página do modelo não existe mais.",
+"o": "A Creality Cloud responde \"não encontrada\". Sem o arquivo, não dá para confirmar quantidade nem peso.",
+"k": "dadbda95"
+},
+"63c01511c4dce386225aab9d": {
+"tp": "origem",
+"m": "O anúncio não tem endereço do arquivo de origem.",
+"o": "Sem o endereço, não dá para comparar a peça com o arquivo.",
+"k": "59649622"
+},
+"65d3181ef512c0a97f82e326": {
+"tp": "origem",
+"m": "O anúncio não tem endereço do arquivo de origem.",
+"o": "Sem o endereço, não dá para comparar a peça com o arquivo.",
+"k": "59649622"
+},
 "1025892": {
 "tp": "qtd",
 "m": "O anúncio não diz quantos andares o preço cobre.",
@@ -248,6 +822,25 @@
 "m": "O peso pode não incluir a hélice.",
 "o": "O perfil padrão se chama \"Base Parts Only\" (38 g) e mostra só a alça e a haste. O conjunto completo pesa 46 g.",
 "k": "4f9645cf"
+},
+"pr1586701": {
+"tp": "origem",
+"m": "Confirme se o preço cobre os 4 animais.",
+"o": "O Printables bloqueia a leitura automática, então não abri o arquivo. O texto do criador fala em 4 figuras de 7 a 10 cm, e o peso é de 126 g, cerca de 31 g cada.",
+"k": "9f62bf8e"
+},
+"pr290766": {
+"tp": "origem",
+"m": "Confirme se o preço cobre as 2 peças.",
+"o": "O Printables bloqueia a leitura automática, então não abri o arquivo. O título fala em conjunto de vaso e cachepô, e o peso é de 66 g para os dois.",
+"k": "73aed450"
+},
+"pr98623": {
+"tp": "origem",
+"m": "O anúncio não diz quantas estrelas são.",
+"o": "O Printables bloqueia a leitura automática, então não abri o arquivo. O arquivo pronto do criador faz 21 estrelas e 2 luas.",
+"s": "Conjunto com 21 estrelas e 2 luas\nA massa adesiva não acompanha.",
+"k": "beca87d4"
 }
 }
 }
