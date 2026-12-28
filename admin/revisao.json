@@ -1,0 +1,253 @@
+{
+"v": 1,
+"em": "2026-12-28",
+"itens": {
+"1025892": {
+"tp": "qtd",
+"m": "O anúncio não diz quantos andares o preço cobre.",
+"o": "O perfil padrão (225 g) tem 1 andar com hastes e 1 tampo. Cada andar a mais soma 142 g.",
+"s": "1 sapateira com 2 prateleiras\nPara mais andares, combine pelo WhatsApp.",
+"k": "f8e737a8"
+},
+"1147458": {
+"tp": "titulo",
+"m": "O título \"Jogo Americano\" (BFS 3D) não bate com a peça.",
+"o": "O modelo se chama \"Tree of Life Coaster\": é 1 porta-copos de 28 g.",
+"k": "03b6b0b6"
+},
+"1313053": {
+"tp": "qtd",
+"m": "O anúncio diz 1 ovo, mas o peso cobre 3.",
+"o": "O perfil padrão traz 3 ovos de 11 cm na mesma chapa, 98 g no total.",
+"k": "ca960fd5"
+},
+"1339226": {
+"tp": "qtd",
+"m": "O anúncio diz 1 vaso, mas o peso cobre os 3 modelos.",
+"o": "O perfil (760 g) traz 3 vasos externos diferentes (238, 253 e 206 g) e 1 base (63 g).",
+"k": "d4c16453"
+},
+"1713710": {
+"tp": "qtd",
+"m": "O peso soma a versão simples e a dupla.",
+"o": "O perfil (80 g) traz 1 suporte simples (27 g) e 1 suporte duplo (53 g). A foto mostra mais unidades.",
+"s": "1 suporte\nHá a versão simples e a dupla. Diga qual você quer ao fazer o pedido. A vassoura não acompanha.",
+"k": "c4697a4b"
+},
+"1772809": {
+"tp": "qtd",
+"m": "O anúncio diz 1 mão, mas o peso cobre 2.",
+"o": "O perfil padrão traz a mão direita e a esquerda, 56 g cada.",
+"s": "1 mão mecânica\nHá a mão direita e a esquerda. Diga qual você quer ao fazer o pedido.",
+"k": "ad6e6633"
+},
+"1867830": {
+"tp": "qtd",
+"m": "O preço parece cobrir 2 duplas, e o anúncio promete 1.",
+"o": "O arquivo (318 g) traz 4 elefantes: um grande e um filhote em claro, e outro par em escuro. Uma dupla pesa cerca de 159 g.",
+"k": "42cd8c9b"
+},
+"189281": {
+"tp": "qtd",
+"m": "O peso parece cobrir 2 brinquedos.",
+"o": "O perfil (356 g) traz 2 anéis: um com bolinha (187 g) e outro sem (169 g).",
+"k": "78c25d5e"
+},
+"2021710": {
+"tp": "qtd",
+"m": "O peso conta o presépio duas vezes.",
+"o": "O perfil (884 g) traz a cena já montada (744 g) e as mesmas figuras em partes para colar (140 g).",
+"k": "51e9b3ca"
+},
+"2054245": {
+"tp": "qtd",
+"m": "O anúncio diz 1, mas o peso cobre 15.",
+"o": "O perfil (350 g) traz chapas com 1, 2, 3, 4 e 5 unidades. Uma sozinha pesa 24 g.",
+"k": "5b3b9ba2"
+},
+"2081246": {
+"tp": "qtd",
+"m": "O peso cobre dois jogos, e a contagem não fecha.",
+"o": "A página fala em 7 bolas diferentes, mas o arquivo tem 8 desenhos, e o perfil (686 g) repete todas. Um jogo pesa cerca de 345 g.",
+"k": "fd6ac973"
+},
+"2232134": {
+"tp": "conteudo",
+"m": "O anúncio não diz quais silhuetas acompanham o aro.",
+"o": "O arquivo (214 g) traz o aro de 25 cm, os suportes, a palavra HOME e 3 grupos de flores e folhas. O cliente escolhe o que montar.",
+"k": "fe930a4b"
+},
+"2484289": {
+"tp": "origem",
+"m": "Não consegui conferir: a página do modelo não traz mais nenhum arquivo.",
+"o": "A resposta do MakerWorld veio vazia. O modelo pode ter saído do ar.",
+"k": "9c59b60c"
+},
+"2540334": {
+"tp": "titulo",
+"m": "O título diz \"Tigela\", mas a peça é uma bandeja rasa.",
+"o": "Tem 23,5 cm de diâmetro e só 2 cm de altura. Já troquei o texto de \"O que você recebe\".",
+"k": "6d972f3c"
+},
+"2734467": {
+"tp": "qtd",
+"m": "O anúncio diz 1 módulo, mas o peso cobre vários.",
+"o": "O perfil \"Small Drawers\" (1.224 g) traz 5 gavetas e 3 corpos. Um corpo com gaveta pesa cerca de 335 g.",
+"k": "9b1fca58"
+},
+"2814241": {
+"tp": "conteudo",
+"m": "A caneta só esguicha com uma peça que não é impressa.",
+"o": "O criador usa a válvula de um borrifador de 30 ml dentro da caneta. Confirme se você fornece.",
+"k": "dc071eb9"
+},
+"2975192": {
+"tp": "qtd",
+"m": "O anúncio não diz quantos porta-copos o preço cobre.",
+"o": "A caneca guarda até 10. O perfil padrão (162 g) traz a caneca e 2 porta-copos de 10 cm; o que a NUMA usa (261 g) traz a caneca e 5.",
+"s": "1 caneca com 5 porta-copos\nCabem até 10. Para mais unidades, combine pelo WhatsApp.",
+"k": "091ad815"
+},
+"2993762": {
+"tp": "titulo",
+"m": "O título diz \"Conjunto\", mas o peso é de 1 vaso só.",
+"o": "São 3 tamanhos: 349 g, 609 g e 1.349 g, cada um com o vaso e o reservatório.",
+"k": "0e164f9e"
+},
+"3005774": {
+"tp": "qtd",
+"m": "O peso conta o vaso externo duas vezes.",
+"o": "O perfil (516 g) traz 2 versões do vaso (uma delas para parede), o prato, a grelha e o vaso interno. Um vaso completo pesa cerca de 316 g.",
+"s": "1 vaso com vaso interno, grelha e prato\nA versão de parede é combinada pelo WhatsApp. A planta não acompanha.",
+"k": "7cf9f57a"
+},
+"3128751": {
+"tp": "conteudo",
+"m": "O peso cobre só o cesto, e o anúncio promete cesto com bandeja.",
+"o": "Cada parte é um arquivo: cesto baixo 54 g, base 100 a 120 g, escoador 32 g, porta-talheres 97 g. O conjunto básico passa de 185 g.",
+"k": "644c30a8"
+},
+"3133239": {
+"tp": "qtd",
+"m": "O anúncio não diz a altura da torre.",
+"o": "O perfil (200 g) traz 2 módulos e o arremate do topo. Cada módulo a mais soma cerca de 74 g.",
+"s": "1 torre com 2 módulos e o topo\nPara mais andares, combine pelo WhatsApp. Os carretéis não acompanham.",
+"k": "5ee1719c"
+},
+"3198342": {
+"tp": "qtd",
+"m": "O título diz \"Conjunto\" e a origem fala em trio, mas o anúncio entrega 1.",
+"o": "O perfil padrão (80 g) é de 1 abóbora. O trio completo está em outro perfil, com 241 g.",
+"k": "f180d992"
+},
+"3201473": {
+"tp": "conteudo",
+"m": "O peso cobre só o carro, sem o quadro da foto.",
+"o": "O perfil \"Porsche GT3 RS Body\" (486 g) traz a carroceria. O quadro é outro perfil, com 246 g; o completo pesa 744 g.",
+"k": "76014cec"
+},
+"3212936": {
+"tp": "conteudo",
+"m": "O relógio precisa de um mecanismo que não é impresso.",
+"o": "O criador pede um mecanismo de 56 × 56 mm. Confirme se você fornece. São mais de 10 marcas à escolha.",
+"k": "8525cdca"
+},
+"3466807": {
+"tp": "conteudo",
+"m": "A bandeja pode não estar no arquivo.",
+"o": "A página fala em suporte e bandeja \"Home\", mas a única chapa (41 g) mostra só o suporte.",
+"k": "e39cb9ac"
+},
+"3483612": {
+"tp": "qtd",
+"m": "O peso inclui o molde, que não vai para o cliente.",
+"o": "Dos 73 g, 54 g são o molde. A árvore pesa menos de 19 g.",
+"k": "ae7727aa"
+},
+"3508326": {
+"tp": "qtd",
+"m": "O peso inclui o molde, que não vai para o cliente.",
+"o": "Dos 147 g, 129 g são o molde. A bola pesa 18 g.",
+"k": "ab1b9059"
+},
+"3572485": {
+"tp": "qtd",
+"m": "O peso inclui o molde, que não vai para o cliente.",
+"o": "Dos 142 g, 125 g são o molde. A bola pesa 17 g.",
+"k": "915a253c"
+},
+"3632221": {
+"tp": "qtd",
+"m": "O peso inclui o molde, que não vai para o cliente.",
+"o": "Dos 128 g, 99 g são o molde. A caixinha pesa 29 g.",
+"k": "69fa5f65"
+},
+"3733692": {
+"tp": "qtd",
+"m": "O peso inclui o molde e 3 renas.",
+"o": "Dos 145 g, 57 g são o molde. As outras chapas trazem 3 renas de cerca de 30 g.",
+"k": "62ebad92"
+},
+"3780657": {
+"tp": "qtd",
+"m": "O peso inclui o molde, que não vai para o cliente.",
+"o": "Dos 194 g, 163 g são o molde. A capa pesa 31 g.",
+"k": "65659ffc"
+},
+"3764732": {
+"tp": "qtd",
+"m": "O anúncio diz 1 painel, mas o peso cobre mais.",
+"o": "O perfil (279 g) traz 1 painel inteiro (97 g), 1 meio painel (50 g), presilhas e fixadores para parede e mesa.",
+"k": "adcb1ebf"
+},
+"3797978": {
+"tp": "qtd",
+"m": "O anúncio diz 1 etiqueta, mas o peso cobre 4.",
+"o": "O arquivo (13 g) traz 4 nomes na mesma chapa. Uma etiqueta pesa cerca de 3 g.",
+"k": "dfbc62ba"
+},
+"3804886": {
+"tp": "qtd",
+"m": "O anúncio diz 1 suporte, mas o peso cobre os 5 modelos.",
+"o": "O perfil (1.812 g) traz 5 mãos-francesas diferentes, de 177 a 508 g cada.",
+"s": "1 suporte de parede\nHá 3 tamanhos: 19,2 cm, 24 cm e 28,8 cm. Diga qual você quer ao fazer o pedido. Os parafusos não acompanham.",
+"k": "94b59b21"
+},
+"3819043": {
+"tp": "qtd",
+"m": "O anúncio diz 1 chaveiro, mas o preço cobre 3.",
+"o": "O arquivo (57 g) traz 3 pugs na mesma chapa, cerca de 19 g cada.",
+"k": "32e3dd85"
+},
+"3826795": {
+"tp": "qtd",
+"m": "O anúncio diz 1 chaveiro, mas o preço cobre 2.",
+"o": "O arquivo (11 g) traz 2 suculentas; o perfil se chama \"Succulent Earrings\" (brincos).",
+"k": "90f77264"
+},
+"486768": {
+"tp": "conteudo",
+"m": "A montagem pede peças que não são impressas.",
+"o": "O criador pede 5 parafusos e 5 porcas M3. Confirme se você fornece e entrega montado.",
+"k": "b9bd694b"
+},
+"498713": {
+"tp": "conteudo",
+"m": "O tamanho da descrição pode não ser o do peso.",
+"o": "O perfil padrão é de uma bola de handebol (122 g). A bola de 21,5 cm que a descrição cita pesa 455 g.",
+"k": "35ed071d"
+},
+"547051": {
+"tp": "qtd",
+"m": "O anúncio não diz quantos porta-copos o preço cobre.",
+"o": "O perfil padrão (258 g) traz 5 chapas com 4 porta-copos cada (20 no total) e 2 suportes, para 4 e para 8.",
+"k": "55ceccc0"
+},
+"62388": {
+"tp": "conteudo",
+"m": "O peso pode não incluir a hélice.",
+"o": "O perfil padrão se chama \"Base Parts Only\" (38 g) e mostra só a alça e a haste. O conjunto completo pesa 46 g.",
+"k": "4f9645cf"
+}
+}
+}
