@@ -522,7 +522,10 @@ $('df').addEventListener('submit',ev=>{ev.preventDefault();
  say('Abrimos o WhatsApp com a sua encomenda. Se não abriu, tente de novo.');
 });
 
+/* categorias fora do site (pedido do César, 28/12/2026): nem na vitrine, nem na busca, nem por link. Para trazer de volta, tirar o nome daqui e do CATFORA do painel */
+const CATFORA=['Casa e decoração','Arte e esculturas'];
 function setItems(list,cons,cores,nova){
+ {const f=x=>x&&!CATFORA.includes(x.g);list=list.filter(f);if(Array.isArray(cons))cons=cons.filter(f);}
  /* ordem padrão da vitrine: mais baixados primeiro (d = downloads no site de origem) */
  IT=[...list].sort((a,b)=>(b.d||0)-(a.d||0));CS=Array.isArray(cons)?cons.filter(x=>x&&x.id):[];{const vend=new Set(IT.map(x=>x.id));CV=CS.filter(x=>x.v&&x.t&&!vend.has(x.id));}
  byId=Object.assign(Object.create(null),Object.fromEntries(IT.map(x=>[x.id,x])));
